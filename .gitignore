@@ -1,0 +1,33 @@
+.vs
+bin
+obj
+**/bin/
+**/obj/
+# Rust axum modules: OpenAPI dump lives under src/swagger_dump (and historically src/bin).
+# Never let **/bin/ omit those trees from GitHub — Docker/CI include_str needs the JSON.
+!**/src/bin/
+!**/src/bin/**
+!**/src/swagger_dump/
+!**/src/swagger_dump/**
+QuickCode.Demo.Api/bin
+QuickCode.Demo.Api/obj
+QuickCode.Demo.Portal/bin
+QuickCode.Demo.Portal/obj
+QuickCode.Demo.Web/bin
+QuickCode.Demo.Web/obj
+QuickCode.Demo.DataLayer/bin
+QuickCode.Demo.DataLayer/obj
+.DS_Store
+/src/.idea
+/src/.run
+.env
+**/.env
+node_modules/
+.quickcode-npm-install.sha256
+
+# iOS / SPM + Rust cargo build artifacts
+**/.build/
+**/DerivedData/
+**/xcuserdata/
+**/*.xcuserstate
+**/target/

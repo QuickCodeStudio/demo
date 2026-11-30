@@ -1,0 +1,390 @@
+﻿{
+  "exportedAt": "2026-11-30T14:15:11.4717005Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000012",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "SellerManagementModule",
+  "moduleName": "SellerManagementModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": null,
+  "lastGeneratedAt": null,
+  "sourceProjectAnalysisId": null,
+  "sourceModuleAnalysisId": null,
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-11-28T23:32:23.35",
+  "payload": {
+    "module": {
+      "id": "SellerManagementModule",
+      "name": "SellerManagementModule",
+      "description": "Manages seller onboarding, store profiles, legal documents, and performance metrics. This module is the central hub for all seller-related information and administrative tasks.",
+      "suggestedTables": [
+        "SELLERS",
+        "STORES",
+        "SELLER_DOCUMENTS",
+        "SELLER_BANK_ACCOUNTS",
+        "SELLER_TIERS",
+        "SELLER_PERFORMANCE_REVIEWS"
+      ],
+      "screens": [
+        {
+          "name": "Sellers",
+          "application": "Marketplace Admin",
+          "template": "list",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on sellers filtered by status, ordered by the date they joined. The admin selects rows and approves them together, or suspends or rejects one seller.",
+          "purpose": "Added because the admin lists sellers by status, sorts them by join date, and approves a selection.",
+          "filters": [
+            "STATUS"
+          ],
+          "columns": [
+            "COMPANY_NAME",
+            "CONTACT_EMAIL",
+            "STATUS",
+            "JOINED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_STATUS",
+              "kind": "Query",
+              "table": "SELLERS",
+              "parameters": [
+                "STATUS"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "COMPANY_NAME",
+                "CONTACT_EMAIL",
+                "JOINED_DATE"
+              ]
+            },
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "SELLERS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[ACTIVE]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "SUSPEND",
+              "kind": "Update",
+              "table": "SELLERS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[SUSPENDED]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Suspend",
+              "confirm": true,
+              "destructive": true
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "SELLERS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[REJECTED]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Suspend",
+              "endpoint": "SUSPEND"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            }
+          ],
+          "sort": "JOINED_DATE",
+          "selection": "multiple"
+        },
+        {
+          "name": "Store",
+          "application": "Seller Portal",
+          "template": "list",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s store, ordered by name. The seller edits the name, description, and logo.",
+          "purpose": "Added because the seller lists their store in name order and updates its profile.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "columns": [
+            "NAME",
+            "SLUG",
+            "IS_ACTIVE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "STORES",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "SLUG",
+                "IS_ACTIVE"
+              ]
+            },
+            {
+              "name": "UPDATE_PROFILE",
+              "kind": "Update",
+              "table": "STORES",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "NAME",
+                "DESCRIPTION",
+                "LOGO_URL"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Update profile",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Update profile",
+              "endpoint": "UPDATE_PROFILE"
+            }
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "sort": "NAME"
+        },
+        {
+          "name": "Seller documents",
+          "application": "Marketplace Admin",
+          "template": "list",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on documents still pending. The admin selects rows and verifies them together, or rejects one document with a reason.",
+          "purpose": "Added because the admin verifies several pending documents at once, and can still reject one.",
+          "filters": [],
+          "columns": [
+            "SELLER_ID",
+            "DOCUMENT_TYPE",
+            "STATUS",
+            "UPLOADED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_PENDING_DOCUMENTS",
+              "kind": "Query",
+              "table": "SELLER_DOCUMENTS",
+              "parameters": [],
+              "fixed": [
+                "STATUS[PENDING]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "DOCUMENT_TYPE",
+                "UPLOADED_DATE"
+              ]
+            },
+            {
+              "name": "VERIFY",
+              "kind": "Update",
+              "table": "SELLER_DOCUMENTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[VERIFIED]",
+                "REVIEWED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Verify",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "SELLER_DOCUMENTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[REJECTED]",
+                "REVIEWED_DATE[Now]",
+                "REJECTION_REASON"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Verify",
+              "endpoint": "VERIFY"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            }
+          ],
+          "selection": "multiple"
+        },
+        {
+          "name": "Bank accounts",
+          "application": "Seller Portal",
+          "template": "list",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s bank accounts, ordered by bank name. The seller reads the list before a payout.",
+          "purpose": "Added because the seller lists their bank accounts in bank-name order.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "columns": [
+            "BANK_NAME",
+            "ACCOUNT_HOLDER_NAME",
+            "IBAN",
+            "IS_DEFAULT",
+            "IS_VERIFIED"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "SELLER_BANK_ACCOUNTS",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "BANK_NAME",
+                "ACCOUNT_HOLDER_NAME",
+                "IBAN",
+                "IS_DEFAULT",
+                "IS_VERIFIED"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "sort": "BANK_NAME"
+        }
+      ]
+    },
+    "domainConcepts": [
+      {
+        "name": "Seller Status"
+      },
+      {
+        "name": "Document Type"
+      },
+      {
+        "name": "Verification Status"
+      },
+      {
+        "name": "Seller"
+      },
+      {
+        "name": "Store"
+      },
+      {
+        "name": "Seller Document"
+      },
+      {
+        "name": "Seller Bank Account"
+      },
+      {
+        "name": "Seller Tier"
+      },
+      {
+        "name": "Seller Performance Review"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "sellermanagementmodule-crud",
+        "name": "Manage SellerManagement data",
+        "description": "CRUD and queries over SellerManagementModule tables."
+      }
+    ],
+    "processes": [
+      {
+        "id": "sellermanagementmodule-read",
+        "name": "Query SellerManagementModule",
+        "description": "Read-only access to SellerManagementModule schema for Ask AI."
+      }
+    ]
+  }
+}

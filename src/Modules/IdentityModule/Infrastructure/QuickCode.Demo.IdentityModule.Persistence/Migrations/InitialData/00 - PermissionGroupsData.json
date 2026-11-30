@@ -1,0 +1,21 @@
+{
+"PermissionGroups": [
+	{
+		"Name" : "Admin",
+		"Description" : "Admin",
+		"Kind" : "Portal",
+		"ApplicationName" : null
+	},
+	{
+		"Name" : "Viewer",
+		"Description" : "Viewer",
+		"Kind" : "Portal",
+		"ApplicationName" : null
+	},
+	{
+		"Name" : "Public",
+		"Description" : "Storefront anonymous — assign only selected catalog GET methods; Gateway hard-denies identity-module and auth management",
+		"Kind" : "Guest",
+		"ApplicationName" : null
+	}
+]}

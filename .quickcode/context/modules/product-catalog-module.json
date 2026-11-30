@@ -1,0 +1,592 @@
+﻿{
+  "exportedAt": "2026-11-30T14:15:11.4717005Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000011",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "ProductCatalogModule",
+  "moduleName": "ProductCatalogModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": null,
+  "lastGeneratedAt": null,
+  "sourceProjectAnalysisId": null,
+  "sourceModuleAnalysisId": null,
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-11-28T23:32:23.35",
+  "payload": {
+    "module": {
+      "id": "ProductCatalogModule",
+      "name": "ProductCatalogModule",
+      "description": "Manages all aspects of products, including categorization, variants, attributes, and brand information. This module serves as the central source of truth for all product data available on the marketplace.",
+      "suggestedTables": [
+        "PRODUCTS",
+        "PRODUCT_VARIANTS",
+        "CATEGORIES",
+        "PRODUCT_CATEGORIES",
+        "BRANDS",
+        "ATTRIBUTE_DEFINITIONS",
+        "ATTRIBUTE_VALUES",
+        "PRODUCT_VARIANT_ATTRIBUTES"
+      ],
+      "screens": [
+        {
+          "name": "Shop",
+          "application": "Customer site",
+          "template": "dashboard",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on featured products. Each card shows the photo, name, and SKU. The buyer opens one product.",
+          "purpose": "Added because the buyer starts in the shop on featured products and opens one.",
+          "filters": [],
+          "columns": [
+            "NAME",
+            "SKU",
+            "PHOTO"
+          ],
+          "cards": [],
+          "endpoints": [
+            {
+              "name": "GET_FEATURED",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "parameters": [],
+              "fixed": [
+                "IS_FEATURED[true]",
+                "STATUS[ACTIVE]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "PHOTO"
+              ],
+              "role": "primary",
+              "label": "",
+              "confirm": null,
+              "destructive": null
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "face": "storefront"
+        },
+        {
+          "name": "Products",
+          "application": "Customer site",
+          "template": "list",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on featured products, each row showing the photo, name, and SKU. Rows are ordered by name. The buyer types a name and the loaded rows narrow. On a wide screen the product stays beside the list.",
+          "purpose": "Added because the buyer browses featured products, sorts them by name, and opens one product beside the list.",
+          "filters": [
+            "NAME"
+          ],
+          "columns": [
+            "NAME",
+            "SKU",
+            "PHOTO",
+            "STATUS"
+          ],
+          "endpoints": [
+            {
+              "name": "SEARCH_PRODUCTS",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "parameters": [
+                "NAME[Contains]"
+              ],
+              "fixed": [
+                "STATUS[ACTIVE]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "PHOTO",
+                "VIDEO"
+              ]
+            },
+            {
+              "name": "GET_FEATURED",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "parameters": [],
+              "fixed": [
+                "IS_FEATURED[true]",
+                "STATUS[ACTIVE]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "PHOTO",
+                "VIDEO"
+              ],
+              "role": "primary"
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Search",
+              "endpoint": "SEARCH_PRODUCTS"
+            }
+          ],
+          "sort": "NAME",
+          "layout": "split",
+          "face": "storefront",
+          "span": 2,
+          "quantity": true
+        },
+        {
+          "name": "Product",
+          "application": "Customer site",
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "Products",
+              "via": "row"
+            },
+            {
+              "screen": "Shop",
+              "via": "row"
+            }
+          ],
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on one product: name, SKU, description, photo, and status. Active variants for that product are listed with price and stock. The buyer reads the listing before ordering.",
+          "purpose": "Added because the buyer opens one catalog product: list its active variants.",
+          "filters": [
+            "SKU"
+          ],
+          "columns": [
+            "NAME",
+            "SKU",
+            "DESCRIPTION",
+            "PHOTO",
+            "STATUS"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SKU",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "parameters": [
+                "SKU"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "STATUS",
+                "SELLER_ID",
+                "PHOTO",
+                "VIDEO",
+                "DATASHEET"
+              ],
+              "role": "primary"
+            },
+            {
+              "name": "GET_ACTIVE_BY_PRODUCT_ID",
+              "kind": "Query",
+              "table": "PRODUCT_VARIANTS",
+              "parameters": [
+                "PRODUCT_ID"
+              ],
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "PRICE",
+                "STOCK_QUANTITY"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "related": [
+            {
+              "name": "Variants",
+              "endpoint": "GET_ACTIVE_BY_PRODUCT_ID"
+            }
+          ]
+        },
+        {
+          "name": "Seller products",
+          "application": "Seller Portal",
+          "template": "list",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the seller\u0027s active products, with SKU, name, status, and photo. The seller picks a variant and changes its stock or its price. The row updates to the new stock or price.",
+          "purpose": "Added because the seller manages their own listings: list, update stock, and update price.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "columns": [
+            "SKU",
+            "NAME",
+            "STATUS",
+            "PHOTO"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE_BY_SELLER",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [
+                "STATUS[ACTIVE]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "STATUS",
+                "PHOTO",
+                "VIDEO"
+              ]
+            },
+            {
+              "name": "UPDATE_STOCK",
+              "kind": "Update",
+              "table": "PRODUCT_VARIANTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STOCK_QUANTITY"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Update stock",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "UPDATE_PRICE",
+              "kind": "Update",
+              "table": "PRODUCT_VARIANTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "PRICE"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Update price",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Update stock",
+              "endpoint": "UPDATE_STOCK"
+            },
+            {
+              "name": "Update price",
+              "endpoint": "UPDATE_PRICE"
+            }
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ]
+        },
+        {
+          "name": "Product approval",
+          "application": "Marketplace Admin",
+          "template": "list",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on products waiting for approval, with SKU, name, seller, and photo. The admin selects rows and approves them together, or rejects one row.",
+          "purpose": "Added because the admin approves several pending products at once, and can still reject one row.",
+          "filters": [],
+          "columns": [
+            "SKU",
+            "NAME",
+            "SELLER_ID",
+            "STATUS",
+            "PHOTO"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_PENDING_APPROVAL",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "parameters": [],
+              "fixed": [
+                "STATUS[PENDING_APPROVAL]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "SELLER_ID",
+                "PHOTO",
+                "VIDEO",
+                "DATASHEET"
+              ]
+            },
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "PRODUCTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[ACTIVE]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "PRODUCTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[INACTIVE]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            }
+          ],
+          "selection": "multiple"
+        },
+        {
+          "name": "Brands",
+          "application": "Customer site",
+          "template": "list",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on active brands, ordered by name, each row showing the name and logo. The buyer types a name and the loaded rows narrow.",
+          "purpose": "Added because catalog browse lists active brands in name order and narrows them in the search field.",
+          "filters": [
+            "NAME"
+          ],
+          "columns": [
+            "NAME",
+            "LOGO",
+            "PHOTO"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE",
+              "kind": "Query",
+              "table": "BRANDS",
+              "parameters": [],
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "LOGO",
+                "PHOTO",
+                "BRAND_VIDEO",
+                "CATALOG_PDF"
+              ]
+            },
+            {
+              "name": "SEARCH_BY_NAME",
+              "kind": "Query",
+              "table": "BRANDS",
+              "parameters": [
+                "NAME[Contains]"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "LOGO",
+                "PHOTO",
+                "BRAND_VIDEO",
+                "CATALOG_PDF"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Search",
+              "endpoint": "SEARCH_BY_NAME"
+            }
+          ],
+          "sort": "NAME",
+          "face": "storefront",
+          "span": 2
+        },
+        {
+          "name": "Categories",
+          "application": "Customer site",
+          "template": "list",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on active categories on one page. Rows with the same parent sit under that parent as a heading. The buyer reads the tree without leaving the list.",
+          "purpose": "Added because catalog browse groups categories by their parent on one page.",
+          "filters": [
+            "PARENT_CATEGORY_ID"
+          ],
+          "columns": [
+            "NAME",
+            "SLUG",
+            "ICON",
+            "PARENT_CATEGORY_ID"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE",
+              "kind": "Query",
+              "table": "CATEGORIES",
+              "parameters": [],
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "SLUG",
+                "ICON",
+                "BANNER",
+                "INTRO_VIDEO",
+                "PARENT_CATEGORY_ID"
+              ]
+            },
+            {
+              "name": "GET_SUB_CATEGORIES",
+              "kind": "Query",
+              "table": "CATEGORIES",
+              "parameters": [
+                "PARENT_CATEGORY_ID"
+              ],
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "SLUG",
+                "ICON",
+                "BANNER",
+                "INTRO_VIDEO"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "groupBy": "PARENT_CATEGORY_ID",
+          "span": 2,
+          "face": "storefront"
+        }
+      ]
+    },
+    "domainConcepts": [
+      {
+        "name": "Attribute"
+      },
+      {
+        "name": "Category"
+      },
+      {
+        "name": "Product Status"
+      },
+      {
+        "name": "Product"
+      },
+      {
+        "name": "Product Variant"
+      },
+      {
+        "name": "Categorie"
+      },
+      {
+        "name": "Product Categorie"
+      },
+      {
+        "name": "Brand"
+      },
+      {
+        "name": "Attribute Definition"
+      },
+      {
+        "name": "Attribute Value"
+      },
+      {
+        "name": "Product Variant Attribute"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "productcatalogmodule-crud",
+        "name": "Manage ProductCatalog data",
+        "description": "CRUD and queries over ProductCatalogModule tables."
+      }
+    ],
+    "processes": [
+      {
+        "id": "productcatalogmodule-read",
+        "name": "Query ProductCatalogModule",
+        "description": "Read-only access to ProductCatalogModule schema for Ask AI."
+      }
+    ]
+  }
+}

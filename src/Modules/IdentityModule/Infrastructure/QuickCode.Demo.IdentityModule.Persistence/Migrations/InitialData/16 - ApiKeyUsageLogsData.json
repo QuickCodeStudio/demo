@@ -1,0 +1,51 @@
+{
+  "ApiKeyUsageLogs": [
+    {
+      "ApiKeyId": "bd9576fc-3e61-176a-083a-701e2654874c",
+      "HttpMethod": "Patch",
+      "UrlPath": "Internal Format 1",
+      "StatusCode": 875,
+      "IpAddress": "1205 Pasture Lane",
+      "CreatedDate": "2023-11-26T14:24:53.7059569Z"
+    },
+    {
+      "ApiKeyId": "3107063a-b5dd-9bb4-a4e6-02e9f6f571a1",
+      "HttpMethod": "Post",
+      "UrlPath": "Basic Template 2",
+      "StatusCode": 688,
+      "IpAddress": "5200 Church Street",
+      "CreatedDate": "2024-08-22T07:29:05.5208069Z"
+    },
+    {
+      "ApiKeyId": "bd9576fc-3e61-176a-083a-701e2654874c",
+      "HttpMethod": "Delete",
+      "UrlPath": "Preferred Format 3",
+      "StatusCode": 979,
+      "IpAddress": "2965 Commerce Parkway",
+      "CreatedDate": "2024-07-03T05:17:52.9306339Z"
+    },
+    {
+      "ApiKeyId": "abe419f4-66e1-84de-3e91-02c2772e6f8c",
+      "HttpMethod": "Put",
+      "UrlPath": "Shared Record 4",
+      "StatusCode": 921,
+      "IpAddress": "908 Coast Trail",
+      "CreatedDate": "2023-06-14T23:23:38.4002851Z"
+    },
+    {
+      "ApiKeyId": "ed102383-96f4-acaf-7501-b5d7d816f560",
+      "HttpMethod": "Delete",
+      "UrlPath": "Recommended Class 5",
+      "StatusCode": 913,
+      "IpAddress": "4997 Lake Way",
+      "CreatedDate": "2022-09-10T00:29:53.2415717Z"
+    },
+    {
+      "ApiKeyId": "b64c1617-00d0-46df-23f5-32e64272720c",
+      "HttpMethod": "Patch",
+      "UrlPath": "Internal State 6",
+      "StatusCode": 7,
+      "CreatedDate": "2022-04-06T00:23:53.0903968Z"
+    }
+  ]
+}

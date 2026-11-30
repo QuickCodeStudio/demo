@@ -1,0 +1,574 @@
+﻿{
+  "exportedAt": "2026-11-30T14:15:11.4717005Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000013",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "OrderManagementModule",
+  "moduleName": "OrderManagementModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": null,
+  "lastGeneratedAt": null,
+  "sourceProjectAnalysisId": null,
+  "sourceModuleAnalysisId": null,
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-11-28T23:32:23.3466667",
+  "payload": {
+    "module": {
+      "id": "OrderManagementModule",
+      "name": "OrderManagementModule",
+      "description": "Customer orders, order items, shipments, shipping methods, and return requests.",
+      "suggestedTables": [
+        "ORDERS",
+        "ORDER_ITEMS",
+        "SHIPMENTS",
+        "SHIPPING_METHODS",
+        "ORDER_STATUS_HISTORY",
+        "ORDER_STATUS_MANAGER",
+        "RETURN_REQUESTS"
+      ],
+      "screens": [
+        {
+          "name": "My orders",
+          "application": "Customer site",
+          "template": "list",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on the signed-in buyer\u0027s orders, ordered by date, with order number, status, total, and date. On a wide screen the order stays beside the list.",
+          "purpose": "Added because the buyer tracks their own orders, sorted by date, and opens one beside the list.",
+          "filters": [
+            "CUSTOMER_ID"
+          ],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT",
+            "ORDER_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_CUSTOMER_ID",
+              "kind": "Query",
+              "table": "ORDERS",
+              "parameters": [
+                "CUSTOMER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "sort": "ORDER_DATE",
+          "layout": "split",
+          "filterBindings": [
+            {
+              "parameter": "CUSTOMER_ID",
+              "source": "session"
+            }
+          ]
+        },
+        {
+          "name": "All orders",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens with a customer picker. Choosing a customer reloads that customer\u0027s orders, ordered by date. On a wide screen the order stays beside the list.",
+          "purpose": "Added because support browses orders by customer, sorts them by date, and opens one beside the list.",
+          "filters": [
+            "CUSTOMER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "CUSTOMER_ID",
+              "source": "picker",
+              "options": {
+                "name": "LIST",
+                "kind": "Query",
+                "table": "ORDERS",
+                "parameters": [],
+                "fixed": [],
+                "select": [
+                  "CUSTOMER_ID"
+                ],
+                "value": "CUSTOMER_ID",
+                "label": "CUSTOMER_ID"
+              }
+            }
+          ],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT",
+            "ORDER_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_CUSTOMER_ID",
+              "kind": "Query",
+              "table": "ORDERS",
+              "role": "primary",
+              "parameters": [
+                "CUSTOMER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ]
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "ORDERS",
+              "role": "lookup",
+              "parameters": [],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "CUSTOMER_ID"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "template": "list",
+          "sort": "ORDER_DATE",
+          "layout": "split"
+        },
+        {
+          "name": "Seller orders",
+          "application": "Seller Portal",
+          "template": "list",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s orders, ordered by date. On a wide screen the order stays beside the list. The seller uses this list to start fulfillment.",
+          "purpose": "Added because the seller fulfills their own orders, sorted by date, and opens one beside the list.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT",
+            "ORDER_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "ORDERS",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "sort": "ORDER_DATE",
+          "layout": "split",
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ]
+        },
+        {
+          "name": "Order",
+          "application": "Customer site",
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "My orders",
+              "via": "row"
+            },
+            {
+              "screen": "Seller orders",
+              "via": "row"
+            },
+            {
+              "screen": "All orders",
+              "via": "row"
+            }
+          ],
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on one order found by order number, with status and total. Line items show product name, SKU, quantity, and price. The buyer or seller cancels the order and the status becomes cancelled.",
+          "purpose": "Added because an order is opened and cancelled: list the order, list its items, and cancel.",
+          "filters": [
+            "ORDER_NUMBER"
+          ],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_ORDER_NUMBER",
+              "kind": "Query",
+              "table": "ORDERS",
+              "parameters": [
+                "ORDER_NUMBER"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "STATUS",
+                "TOTAL_AMOUNT"
+              ],
+              "role": "primary"
+            },
+            {
+              "name": "GET_BY_ORDER_ID",
+              "kind": "Query",
+              "table": "ORDER_ITEMS",
+              "parameters": [
+                "ORDER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "PRODUCT_NAME",
+                "SKU",
+                "QUANTITY",
+                "UNIT_PRICE",
+                "TOTAL_PRICE"
+              ]
+            },
+            {
+              "name": "CANCEL_ORDER",
+              "kind": "Update",
+              "table": "ORDERS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[CANCELLED]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Cancel order",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Cancel order",
+              "endpoint": "CANCEL_ORDER"
+            }
+          ],
+          "related": [
+            {
+              "name": "Items",
+              "endpoint": "GET_BY_ORDER_ID"
+            }
+          ]
+        },
+        {
+          "name": "Checkout",
+          "application": "Customer site",
+          "template": "list",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on active shipping methods, ordered by cost, with name and cost. The buyer picks one method. Creating the order itself is the default create and is not a separate locked call.",
+          "purpose": "Added because checkout lists active shipping methods, cheapest first.",
+          "filters": [],
+          "columns": [
+            "NAME",
+            "COST"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE",
+              "kind": "Query",
+              "table": "SHIPPING_METHODS",
+              "parameters": [],
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "COST"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "sort": "COST"
+        },
+        {
+          "name": "Shipment",
+          "application": "Seller Portal",
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "Seller orders",
+              "via": "row"
+            }
+          ],
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the shipment for an order. Mark as shipped opens the camera, reads a QR code into the tracking number, then marks the shipment in transit. Mark as delivered sets the status to delivered.",
+          "purpose": "Added because the seller scans a parcel code into the tracking number, then marks the shipment shipped or delivered.",
+          "filters": [
+            "ORDER_ID"
+          ],
+          "columns": [
+            "TRACKING_NUMBER",
+            "STATUS",
+            "SHIPPED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_ORDER_ID",
+              "kind": "Query",
+              "table": "SHIPMENTS",
+              "parameters": [
+                "ORDER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "TRACKING_NUMBER",
+                "STATUS",
+                "SHIPPED_DATE"
+              ]
+            },
+            {
+              "name": "MARK_AS_SHIPPED",
+              "kind": "Update",
+              "table": "SHIPMENTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[IN_TRANSIT]",
+                "SHIPPED_DATE[Now]",
+                "TRACKING_NUMBER"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Mark as shipped",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "MARK_AS_DELIVERED",
+              "kind": "Update",
+              "table": "SHIPMENTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[DELIVERED]",
+                "DELIVERED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Mark as delivered",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Mark as shipped",
+              "endpoint": "MARK_AS_SHIPPED",
+              "behavior": "scan",
+              "into": "TRACKING_NUMBER"
+            },
+            {
+              "name": "Mark as delivered",
+              "endpoint": "MARK_AS_DELIVERED"
+            }
+          ]
+        },
+        {
+          "name": "Returns",
+          "application": "Seller Portal",
+          "template": "list",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s return requests that are still requested. The seller selects rows and approves them together, or rejects one request.",
+          "purpose": "Added because the seller approves several pending returns at once, and can still reject one.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "columns": [
+            "ORDER_ID",
+            "REASON",
+            "STATUS",
+            "REQUESTED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_PENDING_RETURNS_BY_SELLER",
+              "kind": "Query",
+              "table": "RETURN_REQUESTS",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [
+                "STATUS[REQUESTED]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_ID",
+                "REASON",
+                "REQUESTED_DATE"
+              ]
+            },
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "RETURN_REQUESTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[APPROVED]",
+                "UPDATED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "RETURN_REQUESTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[REJECTED]",
+                "UPDATED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            }
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "selection": "multiple"
+        }
+      ]
+    },
+    "domainConcepts": [
+      {
+        "name": "Order Status"
+      },
+      {
+        "name": "Shipment Status"
+      },
+      {
+        "name": "Return Status"
+      },
+      {
+        "name": "Order"
+      },
+      {
+        "name": "Order Item"
+      },
+      {
+        "name": "Shipment"
+      },
+      {
+        "name": "Shipping Method"
+      },
+      {
+        "name": "Order Status History"
+      },
+      {
+        "name": "Order Status Manager"
+      },
+      {
+        "name": "Return Request"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "ordermanagementmodule-crud",
+        "name": "Manage OrderManagement data",
+        "description": "CRUD and queries over OrderManagementModule tables."
+      }
+    ],
+    "processes": [
+      {
+        "id": "ordermanagementmodule-read",
+        "name": "Query OrderManagementModule",
+        "description": "Read-only access to OrderManagementModule schema for Ask AI."
+      }
+    ]
+  }
+}

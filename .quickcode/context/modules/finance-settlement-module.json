@@ -1,0 +1,382 @@
+﻿{
+  "exportedAt": "2026-11-30T14:15:11.4717005Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000015",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "FinanceSettlementModule",
+  "moduleName": "FinanceSettlementModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": null,
+  "lastGeneratedAt": null,
+  "sourceProjectAnalysisId": null,
+  "sourceModuleAnalysisId": null,
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-11-28T23:32:23.3466667",
+  "payload": {
+    "module": {
+      "id": "FinanceSettlementModule",
+      "name": "FinanceSettlementModule",
+      "description": "Seller payouts, commission entries, transaction ledger, and financial adjustments for marketplace settlement.",
+      "suggestedTables": [
+        "PAYOUT_PERIODS",
+        "COMMISSION_MODELS",
+        "COMMISSION_RULES",
+        "SELLER_PAYOUTS",
+        "PAYOUT_LINE_ITEMS",
+        "COMMISSION_ENTRIES",
+        "TRANSACTION_LEDGER",
+        "FINANCIAL_ADJUSTMENTS",
+        "PAYOUT_REPORTS"
+      ],
+      "screens": [
+        {
+          "name": "Payouts",
+          "application": "Marketplace Admin",
+          "template": "list",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on pending payouts, ordered by the date they were requested. The admin selects rows and approves them together, then marks one payout paid. A separate call lists one seller\u0027s payouts.",
+          "purpose": "Added because the admin approves several pending payouts at once, in request-date order.",
+          "filters": [],
+          "columns": [
+            "SELLER_ID",
+            "NET_PAYOUT_AMOUNT",
+            "STATUS",
+            "REQUESTED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_PENDING_PAYOUTS",
+              "kind": "Query",
+              "table": "SELLER_PAYOUTS",
+              "parameters": [],
+              "fixed": [
+                "STATUS[PENDING]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "NET_PAYOUT_AMOUNT",
+                "REQUESTED_DATE"
+              ]
+            },
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "SELLER_PAYOUTS",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NET_PAYOUT_AMOUNT",
+                "STATUS",
+                "REQUESTED_DATE",
+                "CREATED_DATE"
+              ]
+            },
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "SELLER_PAYOUTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[APPROVED]",
+                "APPROVED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "MARK_AS_PAID",
+              "kind": "Update",
+              "table": "SELLER_PAYOUTS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "STATUS[PAID]",
+                "PAID_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Mark as paid",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Mark as paid",
+              "endpoint": "MARK_AS_PAID"
+            }
+          ],
+          "sort": "REQUESTED_DATE",
+          "selection": "multiple"
+        },
+        {
+          "name": "Commission entries",
+          "application": "Marketplace Admin",
+          "template": "list",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on pending commission entries, with seller, order, and amount. A separate call lists entries for one seller.",
+          "purpose": "Added because settlement starts from the pending commission list. One seller\u0027s entries stay a separate call.",
+          "filters": [],
+          "columns": [
+            "SELLER_ID",
+            "ORDER_ID",
+            "COMMISSION_AMOUNT",
+            "STATUS"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_PENDING_COMMISSIONS",
+              "kind": "Query",
+              "table": "COMMISSION_ENTRIES",
+              "parameters": [],
+              "fixed": [
+                "STATUS[PENDING]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "ORDER_ID",
+                "COMMISSION_AMOUNT"
+              ]
+            },
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "COMMISSION_ENTRIES",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_ID",
+                "COMMISSION_AMOUNT",
+                "CALCULATED_DATE"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "name": "Ledger",
+          "application": "Seller Portal",
+          "template": "list",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s ledger. Rows are grouped by transaction type and ordered by date. A separate call limits that ledger to a date range.",
+          "purpose": "Added because the seller reads the ledger in sections by type, ordered by date.",
+          "filters": [
+            "SELLER_ID",
+            "TRANSACTION_DATE"
+          ],
+          "columns": [
+            "TRANSACTION_TYPE",
+            "AMOUNT",
+            "DESCRIPTION",
+            "TRANSACTION_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "TRANSACTION_LEDGER",
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "TRANSACTION_TYPE",
+                "AMOUNT",
+                "DESCRIPTION",
+                "TRANSACTION_DATE"
+              ]
+            },
+            {
+              "name": "GET_TRANSACTIONS_BY_DATE_RANGE",
+              "kind": "Query",
+              "table": "TRANSACTION_LEDGER",
+              "parameters": [
+                "SELLER_ID",
+                "TRANSACTION_DATE[Between]"
+              ],
+              "fixed": [],
+              "set": [],
+              "select": [
+                "ID",
+                "TRANSACTION_TYPE",
+                "AMOUNT",
+                "DESCRIPTION",
+                "TRANSACTION_DATE"
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "groupBy": "TRANSACTION_TYPE",
+          "sort": "TRANSACTION_DATE"
+        },
+        {
+          "name": "Payout periods",
+          "application": "Marketplace Admin",
+          "template": "list",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on the open payout period, ordered by start date. The admin closes that period and it is no longer the open period.",
+          "purpose": "Added because the admin lists the open period in start-date order and closes it.",
+          "filters": [],
+          "columns": [
+            "PERIOD_NAME",
+            "START_DATE",
+            "END_DATE",
+            "IS_CLOSED"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_OPEN_PERIOD",
+              "kind": "Query",
+              "table": "PAYOUT_PERIODS",
+              "parameters": [],
+              "fixed": [
+                "IS_CLOSED[false]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "PERIOD_NAME",
+                "START_DATE",
+                "END_DATE"
+              ]
+            },
+            {
+              "name": "CLOSE_PERIOD",
+              "kind": "Update",
+              "table": "PAYOUT_PERIODS",
+              "parameters": [
+                "ID"
+              ],
+              "fixed": [],
+              "set": [
+                "IS_CLOSED[true]",
+                "CLOSED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Close period",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "origin": "analysis",
+          "source": "marketplace-brief.txt",
+          "ctas": [
+            {
+              "name": "Close period",
+              "endpoint": "CLOSE_PERIOD"
+            }
+          ],
+          "sort": "START_DATE"
+        }
+      ]
+    },
+    "domainConcepts": [
+      {
+        "name": "Commission Entry"
+      },
+      {
+        "name": "Payout Status"
+      },
+      {
+        "name": "Transaction Type"
+      },
+      {
+        "name": "Adjustment Reason"
+      },
+      {
+        "name": "Commission Status"
+      },
+      {
+        "name": "Payout Period"
+      },
+      {
+        "name": "Commission Model"
+      },
+      {
+        "name": "Commission Rule"
+      },
+      {
+        "name": "Seller Payout"
+      },
+      {
+        "name": "Payout Line Item"
+      },
+      {
+        "name": "Commission Entrie"
+      },
+      {
+        "name": "Transaction Ledger"
+      },
+      {
+        "name": "Financial Adjustment"
+      },
+      {
+        "name": "Payout Report"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "financesettlementmodule-crud",
+        "name": "Manage FinanceSettlement data",
+        "description": "CRUD and queries over FinanceSettlementModule tables."
+      }
+    ],
+    "processes": [
+      {
+        "id": "financesettlementmodule-read",
+        "name": "Query FinanceSettlementModule",
+        "description": "Read-only access to FinanceSettlementModule schema for Ask AI."
+      }
+    ]
+  }
+}
