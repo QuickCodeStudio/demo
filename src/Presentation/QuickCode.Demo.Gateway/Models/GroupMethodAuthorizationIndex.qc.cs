@@ -64,6 +64,8 @@ public sealed class GroupMethodAuthorizationIndex
             || path.StartsWith("/api/auth/logout", StringComparison.OrdinalIgnoreCase)
             || path.StartsWith("/api/auth/change-password", StringComparison.OrdinalIgnoreCase)
             || path.StartsWith("/api/auth/manage", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWith("/api/auth/switch-group", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWith("/api/auth/exchange", StringComparison.OrdinalIgnoreCase)
             || (path.StartsWith("/api/auth/validate", StringComparison.OrdinalIgnoreCase)
                 && !path.StartsWith("/api/auth/validate-api-key", StringComparison.OrdinalIgnoreCase)))
             return true;
@@ -150,6 +152,7 @@ public sealed class GroupMethodAuthorizationIndex
     private sealed class CompiledGroupRoutes
     {
         private readonly HashSet<string> _exact = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _namedActions = new(StringComparer.OrdinalIgnoreCase);
         private readonly List<RouteTemplate> _templates = [];
 
         public void Add(string routePath)
@@ -157,6 +160,7 @@ public sealed class GroupMethodAuthorizationIndex
             var canonical = CanonicalPath(StripRouteConstraints(routePath));
             if (canonical.Contains('{', StringComparison.Ordinal))
             {
+                RememberNamedAction(canonical);
                 try
                 {
                     _templates.Add(TemplateParser.Parse(canonical));
@@ -181,6 +185,9 @@ public sealed class GroupMethodAuthorizationIndex
             if (_exact.Contains(canonical) || _exact.Contains(ToKebabPath(canonical)))
                 return true;
 
+            if (_namedActions.Contains(canonical) || _namedActions.Contains(ToKebabPath(canonical)))
+                return true;
+
             foreach (var template in _templates)
             {
                 var matcher = new TemplateMatcher(template, new RouteValueDictionary());
@@ -190,6 +197,36 @@ public sealed class GroupMethodAuthorizationIndex
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Screen filters are granted as /get-by-sku/{productSku}. The published API serves
+        /// that same operation at /get-by-sku and reads the value from the query string.
+        /// /products/{id} is left unchanged so an item grant does not open the collection.
+        /// </summary>
+        private void RememberNamedAction(string canonical)
+        {
+            var parts = canonical.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 5)
+                return;
+
+            var kept = new List<string>(parts.Length);
+            var named = false;
+            for (var i = 0; i < parts.Length; i++)
+            {
+                if (parts[i].Contains('{', StringComparison.Ordinal))
+                    continue;
+                if (i >= 3)
+                    named = true;
+                kept.Add(parts[i]);
+            }
+
+            if (!named)
+                return;
+
+            var bare = "/" + string.Join('/', kept);
+            _namedActions.Add(bare);
+            _namedActions.Add(ToKebabPath(bare));
         }
 
         private void AddExact(string canonical)

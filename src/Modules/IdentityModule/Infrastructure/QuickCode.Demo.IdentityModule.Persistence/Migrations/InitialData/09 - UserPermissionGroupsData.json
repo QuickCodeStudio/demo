@@ -1,11 +1,36 @@
 {
-"UserPermissionGroups": [
-	{
-		"UserId" : "f9bffa09-dae7-4fe2-a145-89110bb84611",
-		"PermissionGroupName" : "Admin"
-	},
-	{
-		"UserId" : "6dc95356-04a1-4a46-ba39-df026d4391c0",
-		"PermissionGroupName" : "Admin"
-	}
-]}
+  "UserPermissionGroups": [
+    {
+      "UserId": "f9bffa09-dae7-4fe2-a145-89110bb84611",
+      "PermissionGroupName": "Admin"
+    },
+    {
+      "UserId": "6dc95356-04a1-4a46-ba39-df026d4391c0",
+      "PermissionGroupName": "Admin"
+    },
+    {
+      "UserId": "f9bffa09-dae7-4fe2-a145-89110bb84611",
+      "PermissionGroupName": "Platform Admin"
+    },
+    {
+      "UserId": "f9bffa09-dae7-4fe2-a145-89110bb84611",
+      "PermissionGroupName": "Seller"
+    },
+    {
+      "UserId": "f9bffa09-dae7-4fe2-a145-89110bb84611",
+      "PermissionGroupName": "Buyer"
+    },
+    {
+      "UserId": "6dc95356-04a1-4a46-ba39-df026d4391c0",
+      "PermissionGroupName": "Platform Admin"
+    },
+    {
+      "UserId": "6dc95356-04a1-4a46-ba39-df026d4391c0",
+      "PermissionGroupName": "Seller"
+    },
+    {
+      "UserId": "6dc95356-04a1-4a46-ba39-df026d4391c0",
+      "PermissionGroupName": "Buyer"
+    }
+  ]
+}

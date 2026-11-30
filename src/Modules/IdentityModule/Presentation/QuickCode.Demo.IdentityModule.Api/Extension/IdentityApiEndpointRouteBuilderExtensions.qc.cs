@@ -213,14 +213,14 @@ public static class IdentityApiEndpointRouteBuilderExtensions
              [FromServices] IMediator mediator,
              [FromServices] IConfiguration configuration) =>
         {
-            var header = httpContext.Request.Headers.Authorization.ToString();
-            if (!header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+            var userToken = IncomingUserToken(httpContext);
+            if (string.IsNullOrWhiteSpace(userToken))
             {
                 return TypedResults.Unauthorized();
             }
 
             var jwtSettings = configuration.GetSection("JwtSettings");
-            var principal = ValidateJwtToken(header["Bearer ".Length..].Trim(), jwtSettings);
+            var principal = ValidateJwtToken(userToken, jwtSettings);
             var userId = principal?.FindFirstValue(JwtRegisteredClaimNames.Sub)
                 ?? principal?.FindFirstValue(ClaimTypes.NameIdentifier);
             if (string.IsNullOrWhiteSpace(userId))
@@ -843,6 +843,22 @@ public static class IdentityApiEndpointRouteBuilderExtensions
         TypedResults.ValidationProblem(new Dictionary<string, string[]> {
             { errorCode, [errorDescription] }
         });
+
+    /// <summary>
+    /// Gateway replaces Authorization with a service token and keeps the user JWT here.
+    /// </summary>
+    private static string IncomingUserToken(HttpContext httpContext)
+    {
+        var forwarded = httpContext.Request.Headers["X-Forwarded-Authorization"].ToString();
+        if (forwarded.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+            return forwarded["Bearer ".Length..].Trim();
+
+        var header = httpContext.Request.Headers.Authorization.ToString();
+        if (header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+            return header["Bearer ".Length..].Trim();
+
+        return "";
+    }
 
     private static string GenerateJwtToken(ApiUser user, IConfigurationSection jwtSettings, string? guestClientId = null, string? memberships = null)
     {
