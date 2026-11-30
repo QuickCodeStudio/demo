@@ -8675,6 +8675,396 @@
     "PermissionGroupName": "Public",
     "ModifiedBy": "System",
     "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulesellerpayoutsgetpendingpayoutsSellerPayoutsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulesellerpayoutsgetpendingpayoutssummarySellerPayoutsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulesellerpayoutsgetbyselleridsellerpayoutselleridintSellerPayoutsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulesellerpayoutsgetapprovedpayoutsSellerPayoutsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapifinancesettlementmodulesellerpayoutsapprovesellerpayoutidintSellerPayoutsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapifinancesettlementmodulesellerpayoutsmarkaspaidsellerpayoutidintSellerPayoutsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulecommissionentriesgetpendingcommissionsCommissionEntriesController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulecommissionentriesgetbyselleridcommissionentryselleridintCommissionEntriesController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmoduletransactionledgersgetbyselleridtransactionledgerselleridintTransactionLedgersController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmoduletransactionledgersgettransactionsbydaterangetransactionledgerselleridinttransactionledgertransactiondatefromdatetimetransactionledgertransactiondatetodatetimeTransactionLedgersController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulepayoutperiodsgetopenperiodPayoutPeriodsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapifinancesettlementmodulepayoutperiodscloseperiodpayoutperiodidintPayoutPeriodsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleordersgetbycustomeridordercustomeridintOrdersController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleordersgetbycustomeridordercustomeridintOrdersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleordersOrdersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleorderstatushistoriesOrderStatusHistoriesController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleorderstatusmanagersOrderStatusManagersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleordersgetbyselleridorderselleridintOrdersController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleordersgetbyordernumberorderordernumberOrdersController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleordersgetbyordernumberorderordernumberOrdersController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleordersgetbyordernumberorderordernumberOrdersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleorderitemsgetbyorderidorderitemorderidintOrderItemsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleorderitemsgetbyorderidorderitemorderidintOrderItemsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleorderitemsgetbyorderidorderitemorderidintOrderItemsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiordermanagementmoduleorderscancelorderorderidintOrdersController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleshippingmethodsgetactiveShippingMethodsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmoduleshipmentsgetbyorderidshipmentorderidintShipmentsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiordermanagementmoduleshipmentsmarkasshippedshipmentidintShipmentsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiordermanagementmoduleshipmentsmarkasdeliveredshipmentidintShipmentsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiordermanagementmodulereturnrequestsgetpendingreturnsbysellerordersselleridintReturnRequestsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiordermanagementmodulereturnrequestsapprovereturnrequestidintReturnRequestsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiordermanagementmodulereturnrequestsrejectreturnrequestidintReturnRequestsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapifinancesettlementmodulecommissionmodelsgetactiveCommissionModelsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapipricingenginemodulecommissionmodelsgetactiveCommissionModelsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapipricingenginemodulecommissionmodelsgetbynamecommissionmodelnameCommissionModelsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapifinancesettlementmodulecommissionmodelsdeactivatecommissionmodelidintCommissionModelsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapipricingenginemodulecommissionmodelsdeactivatecommissionmodelidintCommissionModelsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapipricingenginemodulecommissionrulesgetactiverulesbymodelcommissionrulecommissionmodelidintCommissionRulesController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapipricingenginemodulesellercommissionassignmentsgetbyselleridsellercommissionassignmentselleridintSellerCommissionAssignmentsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapipricingenginemodulepromotionalcampaignsgetactivecampaignsPromotionalCampaignsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapipricingenginemodulepromotionalcampaignsgetcampaignsindaterangepromotionalcampaignstartdatefromdatetimepromotionalcampaignstartdatetodatetimePromotionalCampaignsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmoduleproductsgetfeaturedProductsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmoduleproductssearchproductsproductnameProductsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmoduleproductsgetbyskuproductskuProductsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmoduleproductvariantsgetactivebyproductidproductvariantproductidintProductVariantsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmoduleproductsgetactivebysellerproductselleridintProductsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiproductcatalogmoduleproductvariantsupdatestockproductvariantidintProductVariantsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiproductcatalogmoduleproductvariantsupdatepriceproductvariantidintProductVariantsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmoduleproductsgetpendingapprovalProductsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiproductcatalogmoduleproductsapproveproductidintProductsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapiproductcatalogmoduleproductsrejectproductidintProductsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmodulebrandsgetactiveBrandsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmodulebrandssearchbynamebrandnameBrandsController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmodulecategoriesgetactiveCategoriesController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapiproductcatalogmodulecategoriesgetsubcategoriescategoryparentcategoryidintCategoriesController",
+    "PermissionGroupName": "Buyer",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapisellermanagementmodulesellersgetbystatussellerstatusSellersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapisellermanagementmodulesellersapproveselleridintSellersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapisellermanagementmodulesellerssuspendselleridintSellersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapisellermanagementmodulesellersrejectselleridintSellersController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapisellermanagementmodulestoresgetbyselleridStoresController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapisellermanagementmodulestoresupdateprofilestoreidintStoresController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapisellermanagementmodulesellerdocumentsgetpendingdocumentsSellerDocumentsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapisellermanagementmodulesellerdocumentsverifysellerdocumentidintSellerDocumentsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "PatchapisellermanagementmodulesellerdocumentsrejectsellerdocumentidintSellerDocumentsController",
+    "PermissionGroupName": "Platform Admin",
+    "ModifiedBy": "System",
+    "IsActive": true
+  },
+  {
+    "ApiMethodDefinitionKey": "GetapisellermanagementmodulesellerbankaccountsgetbyselleridsellerbankaccountselleridintSellerBankAccountsController",
+    "PermissionGroupName": "Seller",
+    "ModifiedBy": "System",
+    "IsActive": true
   }
 ]
 }

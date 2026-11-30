@@ -1,21 +1,40 @@
 {
-"PermissionGroups": [
-	{
-		"Name" : "Admin",
-		"Description" : "Admin",
-		"Kind" : "Portal",
-		"ApplicationName" : null
-	},
-	{
-		"Name" : "Viewer",
-		"Description" : "Viewer",
-		"Kind" : "Portal",
-		"ApplicationName" : null
-	},
-	{
-		"Name" : "Public",
-		"Description" : "Storefront anonymous — assign only selected catalog GET methods; Gateway hard-denies identity-module and auth management",
-		"Kind" : "Guest",
-		"ApplicationName" : null
-	}
-]}
+  "PermissionGroups": [
+    {
+      "Name": "Admin",
+      "Description": "Admin",
+      "Kind": "Portal",
+      "ApplicationName": null
+    },
+    {
+      "Name": "Viewer",
+      "Description": "Viewer",
+      "Kind": "Portal",
+      "ApplicationName": null
+    },
+    {
+      "Name": "Public",
+      "Description": "Storefront anonymous — assign only selected catalog GET methods; Gateway hard-denies identity-module and auth management",
+      "Kind": "Guest",
+      "ApplicationName": null
+    },
+    {
+      "Name": "Platform Admin",
+      "Description": "Platform Admin",
+      "Kind": "Application",
+      "ApplicationName": "Marketplace Admin"
+    },
+    {
+      "Name": "Seller",
+      "Description": "Seller",
+      "Kind": "Application",
+      "ApplicationName": "Seller Portal"
+    },
+    {
+      "Name": "Buyer",
+      "Description": "Self-register",
+      "Kind": "Application",
+      "ApplicationName": "Customer site"
+    }
+  ]
+}
