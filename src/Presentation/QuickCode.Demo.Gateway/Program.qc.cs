@@ -47,6 +47,8 @@ Log.Information($"Started({environmentName})...");
 ConfigureEnvironmentVariables(builder.Configuration);
 
 builder.Services.AddSingleton<IMemoryCache, MemoryCache>();
+builder.Services.ConfigureHttpClientDefaults(http =>
+    http.AddHttpMessageHandler(() => new CloudRunAuthDelegatingHandler()));
 
 builder.Services
     .AddReverseProxy()
@@ -58,6 +60,16 @@ builder.Services
     .AddTransforms(context =>
     {
         context.RequestTransforms.Add(new RequestHeaderRemoveTransform("Cookie"));
+        context.AddRequestTransform(async transformContext =>
+        {
+            if (Uri.TryCreate(transformContext.DestinationPrefix, UriKind.Absolute, out var destUri))
+            {
+                await CloudRunIdTokenProvider.ApplyHeaderAsync(
+                    transformContext.ProxyRequest.Headers,
+                    destUri,
+                    transformContext.HttpContext.RequestAborted);
+            }
+        });
     });
 
 builder.Services.AddControllers().AddJsonOptions(jsonOptions =>

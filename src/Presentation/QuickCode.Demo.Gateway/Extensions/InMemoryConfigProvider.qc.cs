@@ -143,7 +143,7 @@ namespace QuickCode.Demo.Gateway.Extensions
 
         private async Task<bool> IsValidUrlAsync(string url)
         {
-            using var client = new HttpClient();
+            using var client = QuickCode.Demo.Gateway.Helpers.CloudRunIdTokenProvider.CreateHttpClient();
             var result = await client.GetAsync(new Uri(url));
             var statusCode = result.StatusCode;
 
