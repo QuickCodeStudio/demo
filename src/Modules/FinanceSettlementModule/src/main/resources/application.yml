@@ -15,6 +15,8 @@ spring:
 springdoc:
   api-docs:
     path: /v3/api-docs
+    # Gateway (Microsoft.OpenApi 1.x) reads downstream specs and only supports OpenAPI 3.0.
+    version: OPENAPI_3_0
   swagger-ui:
     path: /swagger
 
