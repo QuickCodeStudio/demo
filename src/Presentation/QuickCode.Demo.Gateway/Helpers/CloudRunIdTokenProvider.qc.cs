@@ -93,7 +93,7 @@ public static class CloudRunIdTokenProvider
 
     public static HttpClient CreateHttpClient()
     {
-        return new HttpClient(new CloudRunAuthDelegatingHandler(new HttpClientHandler()));
+        return new HttpClient(new CloudRunAuthHttpClientHandler());
     }
 }
 
@@ -113,3 +113,13 @@ public sealed class CloudRunAuthDelegatingHandler : DelegatingHandler
         return await base.SendAsync(request, cancellationToken);
     }
 }
+
+public sealed class CloudRunAuthHttpClientHandler : HttpClientHandler
+{
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        await CloudRunIdTokenProvider.ApplyHeaderAsync(request.Headers, request.RequestUri, cancellationToken);
+        return await base.SendAsync(request, cancellationToken);
+    }
+}
+
