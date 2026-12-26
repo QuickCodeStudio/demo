@@ -40,6 +40,7 @@ public static class GatewayServiceTokenExtensions
                 ? GatewayServiceTokenSettings.DefaultIssuer
                 : settings.Issuer,
             ValidateAudience = true,
+            ValidAudience = audiences[0],
             ValidAudiences = audiences,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
