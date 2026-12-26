@@ -57,17 +57,19 @@ public sealed class GatewayServiceTokenGenerator : IGatewayServiceTokenGenerator
         }
     }
 
-    public ClaimsPrincipal? ValidateDelegation(string jwt, string caller)
+    public ClaimsPrincipal? ValidateDelegation(string jwt, string callerModuleName)
     {
         try
         {
+            // Delegation JWT was issued for the calling module; accept scoped and (optionally) legacy aud.
+            var audiences = GatewayServiceTokenAudience.ResolveValidAudiences(_configuration, callerModuleName);
             return new JwtSecurityTokenHandler { MapInboundClaims = false }.ValidateToken(jwt, new TokenValidationParameters
             {
                 IssuerSigningKey = SigningKey,
                 ValidateIssuerSigningKey = true,
                 ValidAlgorithms = [SecurityAlgorithms.RsaSha256],
                 ValidIssuer = string.IsNullOrWhiteSpace(_settings.Issuer) ? GatewayServiceTokenSettings.DefaultIssuer : _settings.Issuer,
-                ValidAudience = caller,
+                ValidAudiences = audiences,
                 ValidateIssuer = true, ValidateAudience = true, ValidateLifetime = true,
                 IgnoreTrailingSlashWhenValidatingAudience = false,
                 ClockSkew = TimeSpan.FromSeconds(2)
@@ -83,11 +85,15 @@ public sealed class GatewayServiceTokenGenerator : IGatewayServiceTokenGenerator
         string? userEmail = null,
         IReadOnlyDictionary<string, string>? extraClaims = null)
     {
+        // Callers pass module only; Gateway stamps project + environment so the target cannot be forged.
+        var audience = GatewayServiceTokenAudience.Format(_configuration, targetModuleName);
+
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, userId ?? "gateway"),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new("PermissionGroupName", permissionGroup ?? "InternalService")
+            new("PermissionGroupName", permissionGroup ?? "InternalService"),
+            new("qc_target_module", targetModuleName.Trim())
         };
 
         if (!string.IsNullOrWhiteSpace(userId)
@@ -117,7 +123,7 @@ public sealed class GatewayServiceTokenGenerator : IGatewayServiceTokenGenerator
         var credentials = new SigningCredentials(SigningKey, SecurityAlgorithms.RsaSha256);
         var token = new JwtSecurityToken(
             issuer: string.IsNullOrWhiteSpace(_settings.Issuer) ? GatewayServiceTokenSettings.DefaultIssuer : _settings.Issuer,
-            audience: targetModuleName,
+            audience: audience,
             claims: claims,
             expires: DateTime.UtcNow.AddSeconds(_settings.ExpirationSeconds <= 0 ? 60 : _settings.ExpirationSeconds),
             signingCredentials: credentials);

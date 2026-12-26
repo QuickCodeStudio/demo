@@ -17,17 +17,18 @@ export class GatewayJwtMiddleware implements NestMiddleware {
   private readonly logger = new Logger(GatewayJwtMiddleware.name);
   private readonly publicKey: KeyObject | null;
   private readonly issuer: string;
-  private readonly audience: string;
+  private readonly audiences: string[];
 
   constructor() {
     this.issuer =
       process.env.GATEWAY_JWT_ISSUER ||
       process.env.GatewayServiceTokenSettings__Issuer ||
       DEFAULT_ISSUER;
-    this.audience =
+    const moduleName =
       process.env.MODULE_NAME ||
       process.env.AppSettings__ModuleName ||
       'PricingEngineModule';
+    this.audiences = resolveValidAudiences(moduleName);
     this.publicKey = loadPublicKey();
     if (!this.publicKey && process.env.SWAGGER_DUMP !== '1' && process.env.NODE_ENV !== 'test') {
       throw new Error(
@@ -56,10 +57,12 @@ export class GatewayJwtMiddleware implements NestMiddleware {
 
     const token = header.slice('Bearer '.length).trim();
     try {
+      // @types/jsonwebtoken requires a non-empty tuple, not string[].
+      const audience = toJwtAudience(this.audiences);
       const payload = jwt.verify(token, this.publicKey, {
         algorithms: ['RS256'],
         issuer: this.issuer,
-        audience: this.audience,
+        ...(audience !== undefined ? { audience } : {}),
         clockTolerance: 2,
       }) as jwt.JwtPayload;
 
@@ -81,6 +84,72 @@ export class GatewayJwtMiddleware implements NestMiddleware {
     }
 
     recordCaller.run((req as any).user.claims, () => next());
+  }
+}
+
+/** Matches VerifyOptions.audience: string | non-empty tuple (not plain string[]). */
+export function toJwtAudience(
+  audiences: string[],
+): string | [string, ...string[]] | undefined {
+  if (audiences.length === 0) return undefined;
+  if (audiences.length === 1) return audiences[0];
+  return audiences as [string, ...string[]];
+}
+
+/** Audience: {projectKey}:{environment}:{ModuleName}. Legacy module-only accepted during cutover. */
+export function resolveValidAudiences(moduleName: string): string[] {
+  const projectKey = (
+    process.env.QUICKCODE_PROJECT_KEY ||
+    process.env.GatewayServiceTokenSettings__ProjectKey ||
+    ''
+  )
+    .trim()
+    .toLowerCase();
+  const environment = (
+    process.env.QC_DEPLOYMENT_ENVIRONMENT ||
+    process.env.GatewayServiceTokenSettings__Environment ||
+    mapAspNetEnvironment(process.env.ASPNETCORE_ENVIRONMENT || process.env.NODE_ENV) ||
+    'local'
+  )
+    .trim()
+    .toLowerCase();
+  const audiences: string[] = [];
+  if (projectKey && environment && moduleName?.trim()) {
+    audiences.push(`${projectKey}:${environment}:${moduleName.trim()}`);
+  }
+  if (acceptLegacyAudience() && moduleName?.trim()) {
+    audiences.push(moduleName.trim());
+  }
+  return audiences;
+}
+
+function acceptLegacyAudience(): boolean {
+  const raw = (
+    process.env.GATEWAY_JWT_ACCEPT_LEGACY_AUDIENCE ||
+    process.env.GatewayServiceTokenSettings__AcceptLegacyAudience ||
+    'true'
+  ).trim();
+  return /^(1|true|yes)$/i.test(raw);
+}
+
+function mapAspNetEnvironment(aspNet?: string): string {
+  if (!aspNet?.trim()) return 'local';
+  switch (aspNet.trim()) {
+    case 'CloudRun':
+    case 'Production':
+    case 'production':
+      return 'prod';
+    case 'Staging':
+    case 'staging':
+      return 'staging';
+    case 'Development':
+    case 'Local':
+    case 'Docker':
+    case 'Debug':
+    case 'test':
+      return 'local';
+    default:
+      return aspNet.trim().toLowerCase();
   }
 }
 

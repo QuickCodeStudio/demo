@@ -20,6 +20,7 @@ public static class GatewayServiceTokenExtensions
     public static IServiceCollection AddGatewayServiceTokenGenerator(this IServiceCollection services)
     {
         services.AddHttpContextAccessor();
+        services.AddCloudRunPrivateServiceAuth();
         services.AddSingleton<IGatewayServiceTokenGenerator, GatewayTokenClient>();
         return services;
     }
@@ -30,6 +31,7 @@ public static class GatewayServiceTokenExtensions
             .Get<GatewayServiceTokenSettings>() ?? new GatewayServiceTokenSettings();
         var moduleName = GatewayServiceTokenModuleNameResolver.Resolve(configuration);
         var publicKey = GatewayServiceTokenGenerator.ResolvePublicKey(configuration);
+        var audiences = GatewayServiceTokenAudience.ResolveValidAudiences(configuration, moduleName);
 
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -38,7 +40,7 @@ public static class GatewayServiceTokenExtensions
                 ? GatewayServiceTokenSettings.DefaultIssuer
                 : settings.Issuer,
             ValidateAudience = true,
-            ValidAudience = moduleName,
+            ValidAudiences = audiences,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = publicKey,

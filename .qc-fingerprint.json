@@ -1,20 +1,20 @@
 {
   "ModuleDbmlHashes": {
     "IdentityModule": "RGXB6QFpw3t4\u002Bk/DVBAe6w==",
-    "EmailModule": "500jEduGt3aVg9GOoZBNiA==",
+    "EmailModule": "PSArTx2vZni\u002BltaAFuSeew==",
     "FinanceSettlementModule": "WMOQqlScoLiaPU51UuW4RQ==",
     "OrderManagementModule": "u6QxVFiLdj8sDyFOKGgPVQ==",
     "PricingEngineModule": "L1CBG\u002Br8cmT5yMrg9FH3GQ==",
     "ProductCatalogModule": "Wd2LKdLSh1HBqmHbFpgx5Q==",
     "SellerManagementModule": "gEtKeJfAK35c5KZatgJwMQ==",
-    "SmsModule": "23c2ltgQh69EoLFdsOQJNw=="
+    "SmsModule": "brM7tmJFOxXDBv8cveaYdQ=="
   },
-  "TemplateDirHash": "fa2528b2a25c6c57d491e8e80b2851b582b90ec4b6f3255ba9f5667cb5ff265a",
-  "GeneratorHash": "2026-12-26T04:46:33.0000000Z",
-  "EndpointWorkflowHash": "b3db1e75f4ba40ee14f59a62ea9220370c492269b217f8148a987dd53d6028e4",
+  "TemplateDirHash": "1c886db98edca93fe43cdee79dc640666752b86f932fdf968172ef9b46d39f85",
+  "GeneratorHash": "2026-12-26T12:09:54.0000000Z",
+  "EndpointWorkflowHash": "053cd59eafc747ded423c1e4df090cbdedea3dde22c9b617c0d02c4bb005122e",
   "ScreensHash": "2bf1a9148898d15425118903c0d56f0fc261facbffc55fd7daf88cd2e5245a5d",
-  "GeneratedAt": "2026-12-26T05:14:10.4301081Z",
+  "GeneratedAt": "2026-12-26T13:10:04.8039152Z",
   "LastBuildSucceeded": true,
-  "LastBuildAt": "2026-12-26T05:17:34.579269Z",
+  "LastBuildAt": "2026-12-26T13:13:46.193914Z",
   "LastBuildError": ""
 }

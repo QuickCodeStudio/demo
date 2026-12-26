@@ -32,3 +32,9 @@ node_modules/
 **/*.xcuserstate
 **/target/
 **/.env.*-module
+
+# QuickCode: keep Rust OpenAPI dump tracked
+!**/src/bin/
+!**/src/bin/**
+!**/src/swagger_dump/
+!**/src/swagger_dump/**

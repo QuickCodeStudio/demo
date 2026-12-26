@@ -48,6 +48,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpClient();
+builder.Services.AddCloudRunPrivateServiceAuth();
 
 builder.Services.AddSiteCustomizations();
 

@@ -132,7 +132,7 @@ public static class Extensions
             configuration!.TryGetCluster(clusterId, out var cluster);
 
             // get first destination open api specs
-            using var client = QuickCode.Demo.Gateway.Helpers.CloudRunIdTokenProvider.CreateHttpClient();
+            using var client = QuickCode.Demo.Infrastructure.Integration.Security.CloudRunIdTokenProvider.CreateHttpClient();
             var root = cluster!.Destinations.First().Value.Model.Config.Address;
             var stream = await client.GetStreamAsync($"{root.TrimEnd('/')}/{options.Spec.TrimStart('/')}");
 
@@ -169,7 +169,7 @@ public static class Extensions
     public static void MapSwaggerSpecs(this IEndpointRouteBuilder endpoints, List<RouteConfig> config, ClusterConfig cluster, GatewaySwaggerSpec swagger)
     {
         endpoints.Map(swagger.Endpoint, async context => {
-            using var client = QuickCode.Demo.Gateway.Helpers.CloudRunIdTokenProvider.CreateHttpClient();
+            using var client = QuickCode.Demo.Infrastructure.Integration.Security.CloudRunIdTokenProvider.CreateHttpClient();
             var stream = await client.GetStreamAsync(swagger.Spec);
 
             var document = new OpenApiStreamReader().Read(stream, out var diagnostic);

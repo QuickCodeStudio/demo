@@ -44,6 +44,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var GatewayJwtMiddleware_1;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GatewayJwtMiddleware = void 0;
+exports.toJwtAudience = toJwtAudience;
+exports.resolveValidAudiences = resolveValidAudiences;
 exports.loadPublicKey = loadPublicKey;
 exports.createGatewayServiceToken = createGatewayServiceToken;
 const record_access_1 = require("../db/record-access");
@@ -59,10 +61,10 @@ let GatewayJwtMiddleware = GatewayJwtMiddleware_1 = class GatewayJwtMiddleware {
             process.env.GATEWAY_JWT_ISSUER ||
                 process.env.GatewayServiceTokenSettings__Issuer ||
                 DEFAULT_ISSUER;
-        this.audience =
-            process.env.MODULE_NAME ||
-                process.env.AppSettings__ModuleName ||
-                'PricingEngineModule';
+        const moduleName = process.env.MODULE_NAME ||
+            process.env.AppSettings__ModuleName ||
+            'PricingEngineModule';
+        this.audiences = resolveValidAudiences(moduleName);
         this.publicKey = loadPublicKey();
         if (!this.publicKey && process.env.SWAGGER_DUMP !== '1' && process.env.NODE_ENV !== 'test') {
             throw new Error('GATEWAY_JWT_PUBLIC_KEY or QUICKCODE_GATEWAY_JWT_PUBLIC_KEY must be configured');
@@ -85,10 +87,11 @@ let GatewayJwtMiddleware = GatewayJwtMiddleware_1 = class GatewayJwtMiddleware {
         }
         const token = header.slice('Bearer '.length).trim();
         try {
+            const audience = toJwtAudience(this.audiences);
             const payload = jwt.verify(token, this.publicKey, {
                 algorithms: ['RS256'],
                 issuer: this.issuer,
-                audience: this.audience,
+                ...(audience !== undefined ? { audience } : {}),
                 clockTolerance: 2,
             });
             if (typeof payload.exp !== "number")
@@ -114,6 +117,61 @@ exports.GatewayJwtMiddleware = GatewayJwtMiddleware = GatewayJwtMiddleware_1 = _
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [])
 ], GatewayJwtMiddleware);
+function toJwtAudience(audiences) {
+    if (audiences.length === 0)
+        return undefined;
+    if (audiences.length === 1)
+        return audiences[0];
+    return audiences;
+}
+function resolveValidAudiences(moduleName) {
+    const projectKey = (process.env.QUICKCODE_PROJECT_KEY ||
+        process.env.GatewayServiceTokenSettings__ProjectKey ||
+        '')
+        .trim()
+        .toLowerCase();
+    const environment = (process.env.QC_DEPLOYMENT_ENVIRONMENT ||
+        process.env.GatewayServiceTokenSettings__Environment ||
+        mapAspNetEnvironment(process.env.ASPNETCORE_ENVIRONMENT || process.env.NODE_ENV) ||
+        'local')
+        .trim()
+        .toLowerCase();
+    const audiences = [];
+    if (projectKey && environment && moduleName?.trim()) {
+        audiences.push(`${projectKey}:${environment}:${moduleName.trim()}`);
+    }
+    if (acceptLegacyAudience() && moduleName?.trim()) {
+        audiences.push(moduleName.trim());
+    }
+    return audiences;
+}
+function acceptLegacyAudience() {
+    const raw = (process.env.GATEWAY_JWT_ACCEPT_LEGACY_AUDIENCE ||
+        process.env.GatewayServiceTokenSettings__AcceptLegacyAudience ||
+        'true').trim();
+    return /^(1|true|yes)$/i.test(raw);
+}
+function mapAspNetEnvironment(aspNet) {
+    if (!aspNet?.trim())
+        return 'local';
+    switch (aspNet.trim()) {
+        case 'CloudRun':
+        case 'Production':
+        case 'production':
+            return 'prod';
+        case 'Staging':
+        case 'staging':
+            return 'staging';
+        case 'Development':
+        case 'Local':
+        case 'Docker':
+        case 'Debug':
+        case 'test':
+            return 'local';
+        default:
+            return aspNet.trim().toLowerCase();
+    }
+}
 function loadPublicKey() {
     const b64 = process.env.GATEWAY_JWT_PUBLIC_KEY ||
         process.env.QUICKCODE_GATEWAY_JWT_PUBLIC_KEY;

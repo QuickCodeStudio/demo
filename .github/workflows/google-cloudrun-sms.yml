@@ -205,11 +205,14 @@ jobs:
             DB_DATABASE=demo__sms
             MODULE_NAME=SmsModule
             QC_SERVICE_NAME=SmsModule
+            QUICKCODE_PROJECT_KEY=${{ env.PROJECT_NAME }}
+            QC_DEPLOYMENT_ENVIRONMENT=prod
             QC_GATEWAY_URL=https://demo-gateway-821209474183.europe-west1.run.app
             GATEWAY_INTERNAL_TOKEN_KEY=${{ secrets.QC_SERVICE_SMSMODULE }}
             ELASTIC_CONNECTION_STRING=${{env.ELASTIC_CONNECTION_STRING}}
             DOTNET_SYSTEM_NET_HTTP_SOCKETSHTTPHANDLER_HTTP3SUPPORT=false 
             QUICKCODE_PROJECT_KEY=${{env.PROJECT_NAME}}
+            QC_DEPLOYMENT_ENVIRONMENT=prod
             QUICKCODE_PORTAL_URL=https://${{env.PROJECT_NAME}}-portal.quickcode.net
             QUICKCODE_GATEWAY_JWT_PUBLIC_KEY=${{env.QUICKCODE_GATEWAY_JWT_PUBLIC_KEY}}
             BLOB_PROVIDER=${{env.BLOB_PROVIDER}}
@@ -227,7 +230,7 @@ jobs:
           image: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO }}/${{ env.DOCKER_REPO_NAME }}:${{ env.DOCKER_IMAGE_NAME }}${{ github.sha }}
           flags: |
             --port=80
-            --allow-unauthenticated
+            --no-allow-unauthenticated
             --min=0
             --max=1
             --min-instances=0
@@ -235,6 +238,16 @@ jobs:
             --cpu=1
             --memory=512Mi
             --timeout=300
+      - name: Grant Gateway Cloud Run invoker
+        if: steps.deploy.outcome == 'success'
+        run: |
+          PROJECT_NUMBER=$(gcloud projects describe "${{ env.PROJECT_ID }}" --format='value(projectNumber)')
+          gcloud run services add-iam-policy-binding "${{ env.SERVICE }}" \
+            --project="${{ env.PROJECT_ID }}" \
+            --region="${{ env.REGION }}" \
+            --member="serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com" \
+            --role="roles/run.invoker" \
+            --quiet
       - name: Deploy to Cloud Run Finished
         id: notify_deploy_done
         env:

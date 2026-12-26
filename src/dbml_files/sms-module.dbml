@@ -47,7 +47,7 @@ Table "MESSAGE" {
   "LAST_ATTEMPT_DATE" datetime [null]
   "SENT_DATE" datetime [null]
   Note: '''
-    Access:INTERNAL_ONLY
+    Access:READ_ONLY Admin
     Query:GET_BY_CAMPAIGN[] Where:CAMPAIGN_ID
     Query:GET_BY_STATUS[] Where:STATUS
     Query:GET_PENDING_MESSAGES[] Where:STATUS[PENDING]
@@ -114,7 +114,7 @@ Table "OTP_MESSAGE_LOG" {
   "ERROR_CODE" string [null]
   "ATTEMPT_DATE" datetime [not null]
   Note: '''
-    Access:INTERNAL_ONLY
+    Access:READ_ONLY Admin
     Query:GET_BY_OTP_MESSAGE[] Where:OTP_MESSAGE_ID
     Query:GET_BY_SENDER[] Where:SENDER_ID
     Query:GET_BY_STATUS[] Where:STATUS
@@ -135,7 +135,7 @@ Table "OTP_MESSAGE" {
   "EXPIRES_DATE" datetime [not null]
   "ATTEMPT_COUNT" integer [not null, default: 0]
   Note: '''
-    Access:INTERNAL_ONLY
+    Access:READ_ONLY Admin
     Query:GET_BY_TRANSACTION[] Where:TRANSACTION_REF
     Query:GET_BY_STATUS[] Where:STATUS
     Query:EXISTS_BY_DELIVERY_KEY[?] Where:DELIVERY_KEY
@@ -183,7 +183,7 @@ Table "OTP_MESSAGE_QUEUE" {
   "LOCKED_UNTIL_DATE" datetime [null]
   "PROCESS_DATE" datetime [null]
   Note: '''
-    Access:INTERNAL_ONLY
+    Access:READ_ONLY Admin
     Query:GET_BY_OTP_MESSAGE[] Where:OTP_MESSAGE_ID
     Query:GET_BY_STATUS[] Where:STATUS
     Query:GET_PENDING_QUEUE[] Where:STATUS[PENDING]

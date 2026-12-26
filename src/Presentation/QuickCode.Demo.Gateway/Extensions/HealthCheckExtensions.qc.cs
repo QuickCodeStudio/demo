@@ -26,7 +26,7 @@ public static partial class HealthCheckExtensions
                 settings.MaximumHistoryEntriesPerEndpoint(60);
                 settings.SetApiMaxActiveRequests(1);
                 settings.UseApiEndpointHttpMessageHandler(_ =>
-                    new QuickCode.Demo.Gateway.Helpers.CloudRunAuthHttpClientHandler());
+                    new QuickCode.Demo.Infrastructure.Integration.Security.CloudRunAuthHttpClientHandler());
 
                 foreach (var cluster in InMemoryConfigProvider.proxyConfig.Clusters
                              .Where(i => !i.ClusterId.Equals("auth-api")).OrderBy(i => i.ClusterId))

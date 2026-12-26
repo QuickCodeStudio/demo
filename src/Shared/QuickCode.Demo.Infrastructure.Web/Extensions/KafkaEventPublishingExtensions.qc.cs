@@ -6,6 +6,7 @@
 using Microsoft.AspNetCore.Mvc;
 using QuickCode.Demo.Infrastructure.Integration.Kafka;
 using QuickCode.Demo.Infrastructure.Integration.Saga;
+using QuickCode.Demo.Infrastructure.Integration.Security;
 using QuickCode.Demo.Infrastructure.Web.Filters;
 
 namespace QuickCode.Demo.Infrastructure.Web.Extensions;
@@ -21,6 +22,7 @@ public static class KafkaEventPublishingExtensions
     {
         services.AddMemoryCache();
         services.AddHttpClient();
+        services.AddCloudRunPrivateServiceAuth();
         services.AddSingleton<IKafkaProducerWrapper, KafkaProducerWrapper>();
         services.AddSingleton<IKafkaEventCatalog, KafkaEventCatalog>();
         services.AddSagaReliability();

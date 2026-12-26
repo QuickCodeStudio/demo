@@ -30,4 +30,16 @@ public class GatewayServiceTokenSettings
 
     public string Issuer { get; set; } = DefaultIssuer;
     public int ExpirationSeconds { get; set; } = 60;
+
+    /// <summary>Stable project key used in token audience (display name may change).</summary>
+    public string ProjectKey { get; set; } = string.Empty;
+
+    /// <summary>Deployment environment segment in token audience (e.g. prod, staging, local).</summary>
+    public string Environment { get; set; } = string.Empty;
+
+    /// <summary>
+    /// When true (default during cutover), modules also accept legacy module-only audiences
+    /// such as <c>OrderModule</c> alongside <c>project:env:OrderModule</c>.
+    /// </summary>
+    public bool AcceptLegacyAudience { get; set; } = true;
 }

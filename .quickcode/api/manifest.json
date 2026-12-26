@@ -1,5 +1,5 @@
 ﻿{
-  "exportedAt": "2026-12-26T05:17:35.4216844Z",
+  "exportedAt": "2026-12-26T13:13:47.0369739Z",
   "notSourceOfTruth": true,
   "note": "OpenAPI snapshot copied from src/swagger_files at generate time. Local/CI builds update swagger_files only; this folder refreshes on the next generate.",
   "projectName": "demo",
