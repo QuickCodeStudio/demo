@@ -1,0 +1,3426 @@
+{
+  "PortalMenus": [
+    {
+      "Key": "IdentityModule_IdentityModule",
+      "Name": "IdentityModule",
+      "Text": "IdentityModule",
+      "Tooltip": "IdentityModule",
+      "ActionName": "",
+      "OrderNo": 100,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_ApiKeys",
+      "Name": "ApiKeys",
+      "Text": "ApiKeys",
+      "Tooltip": "ApiKeys",
+      "ActionName": "/IdentityModuleApiKeys/List",
+      "OrderNo": 100,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeys_ApiKeyNameIsExists",
+      "Name": "ApiKeysApiKeyNameIsExists",
+      "Text": "ApiKeysApiKeyNameIsExists",
+      "Tooltip": "ApiKeys ApiKeyNameIsExists",
+      "ActionName": "/IdentityModuleApiKeys/Queries/ApiKeyNameIsExists",
+      "OrderNo": 101,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeys_GetActive",
+      "Name": "ApiKeysGetActive",
+      "Text": "ApiKeysGetActive",
+      "Tooltip": "ApiKeys GetActive",
+      "ActionName": "/IdentityModuleApiKeys/Queries/GetActive",
+      "OrderNo": 102,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeys_GetApiKeyByPrefix",
+      "Name": "ApiKeysGetApiKeyByPrefix",
+      "Text": "ApiKeysGetApiKeyByPrefix",
+      "Tooltip": "ApiKeys GetApiKeyByPrefix",
+      "ActionName": "/IdentityModuleApiKeys/Queries/GetApiKeyByPrefix",
+      "OrderNo": 103,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeys_GetByName",
+      "Name": "ApiKeysGetByName",
+      "Text": "ApiKeysGetByName",
+      "Tooltip": "ApiKeys GetByName",
+      "ActionName": "/IdentityModuleApiKeys/Queries/GetByName",
+      "OrderNo": 104,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeys_GetByPermissionGroup",
+      "Name": "ApiKeysGetByPermissionGroup",
+      "Text": "ApiKeysGetByPermissionGroup",
+      "Tooltip": "ApiKeys GetByPermissionGroup",
+      "ActionName": "/IdentityModuleApiKeys/Queries/GetByPermissionGroup",
+      "OrderNo": 105,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeys_GetByPrefix",
+      "Name": "ApiKeysGetByPrefix",
+      "Text": "ApiKeysGetByPrefix",
+      "Tooltip": "ApiKeys GetByPrefix",
+      "ActionName": "/IdentityModuleApiKeys/Queries/GetByPrefix",
+      "OrderNo": 106,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeys_GetByStatus",
+      "Name": "ApiKeysGetByStatus",
+      "Text": "ApiKeysGetByStatus",
+      "Tooltip": "ApiKeys GetByStatus",
+      "ActionName": "/IdentityModuleApiKeys/Queries/GetByStatus",
+      "OrderNo": 107,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_ApiKeyUsageLogs",
+      "Name": "ApiKeyUsageLogs",
+      "Text": "ApiKeyUsageLogs",
+      "Tooltip": "ApiKeyUsageLogs",
+      "ActionName": "/IdentityModuleApiKeyUsageLogs/List",
+      "OrderNo": 108,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeyUsageLogs_GetByApiKey",
+      "Name": "ApiKeyUsageLogsGetByApiKey",
+      "Text": "ApiKeyUsageLogsGetByApiKey",
+      "Tooltip": "ApiKeyUsageLogs GetByApiKey",
+      "ActionName": "/IdentityModuleApiKeyUsageLogs/Queries/GetByApiKey",
+      "OrderNo": 109,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiKeyUsageLogs_GetByStatusCode",
+      "Name": "ApiKeyUsageLogsGetByStatusCode",
+      "Text": "ApiKeyUsageLogsGetByStatusCode",
+      "Tooltip": "ApiKeyUsageLogs GetByStatusCode",
+      "ActionName": "/IdentityModuleApiKeyUsageLogs/Queries/GetByStatusCode",
+      "OrderNo": 110,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_ApiMethodAccessGrants",
+      "Name": "ApiMethodAccessGrants",
+      "Text": "ApiMethodAccessGrants",
+      "Tooltip": "ApiMethodAccessGrants",
+      "ActionName": "/IdentityModuleApiMethodAccessGrants/List",
+      "OrderNo": 111,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodAccessGrants_GetActiveApiMethodAccessGrants",
+      "Name": "ApiMethodAccessGrantsGetActiveApiMethodAccessGrants",
+      "Text": "ApiMethodAccessGrantsGetActiveApiMethodAccessGrants",
+      "Tooltip": "ApiMethodAccessGrants GetActiveApiMethodAccessGrants",
+      "ActionName": "/IdentityModuleApiMethodAccessGrants/Queries/GetActiveApiMethodAccessGrants",
+      "OrderNo": 112,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodAccessGrants_GetApiMethodAccessGrantNames",
+      "Name": "ApiMethodAccessGrantsGetApiMethodAccessGrantNames",
+      "Text": "ApiMethodAccessGrantsGetApiMethodAccessGrantNames",
+      "Tooltip": "ApiMethodAccessGrants GetApiMethodAccessGrantNames",
+      "ActionName": "/IdentityModuleApiMethodAccessGrants/Queries/GetApiMethodAccessGrantNames",
+      "OrderNo": 113,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_ApiMethodDefinitions",
+      "Name": "ApiMethodDefinitions",
+      "Text": "ApiMethodDefinitions",
+      "Tooltip": "ApiMethodDefinitions",
+      "ActionName": "/IdentityModuleApiMethodDefinitions/List",
+      "OrderNo": 114,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodDefinitions_ExistsApiMethodDefinitionsWithModelName",
+      "Name": "ApiMethodDefinitionsExistsApiMethodDefinitionsWithModelName",
+      "Text": "ApiMethodDefinitionsExistsApiMethodDefinitionsWithModelName",
+      "Tooltip": "ApiMethodDefinitions ExistsApiMethodDefinitionsWithModelName",
+      "ActionName": "/IdentityModuleApiMethodDefinitions/Queries/ExistsApiMethodDefinitionsWithModelName",
+      "OrderNo": 115,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodDefinitions_ExistsApiMethodDefinitionsWithModuleName",
+      "Name": "ApiMethodDefinitionsExistsApiMethodDefinitionsWithModuleName",
+      "Text": "ApiMethodDefinitionsExistsApiMethodDefinitionsWithModuleName",
+      "Tooltip": "ApiMethodDefinitions ExistsApiMethodDefinitionsWithModuleName",
+      "ActionName": "/IdentityModuleApiMethodDefinitions/Queries/ExistsApiMethodDefinitionsWithModuleName",
+      "OrderNo": 116,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodDefinitions_GetApiMethodDefinitionsByUrl",
+      "Name": "ApiMethodDefinitionsGetApiMethodDefinitionsByUrl",
+      "Text": "ApiMethodDefinitionsGetApiMethodDefinitionsByUrl",
+      "Tooltip": "ApiMethodDefinitions GetApiMethodDefinitionsByUrl",
+      "ActionName": "/IdentityModuleApiMethodDefinitions/Queries/GetApiMethodDefinitionsByUrl",
+      "OrderNo": 117,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodDefinitions_GetApiMethodDefinitionsWithModelName",
+      "Name": "ApiMethodDefinitionsGetApiMethodDefinitionsWithModelName",
+      "Text": "ApiMethodDefinitionsGetApiMethodDefinitionsWithModelName",
+      "Tooltip": "ApiMethodDefinitions GetApiMethodDefinitionsWithModelName",
+      "ActionName": "/IdentityModuleApiMethodDefinitions/Queries/GetApiMethodDefinitionsWithModelName",
+      "OrderNo": 118,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodDefinitions_GetApiMethodDefinitionsWithModuleName",
+      "Name": "ApiMethodDefinitionsGetApiMethodDefinitionsWithModuleName",
+      "Text": "ApiMethodDefinitionsGetApiMethodDefinitionsWithModuleName",
+      "Tooltip": "ApiMethodDefinitions GetApiMethodDefinitionsWithModuleName",
+      "ActionName": "/IdentityModuleApiMethodDefinitions/Queries/GetApiMethodDefinitionsWithModuleName",
+      "OrderNo": 119,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_ApiMethodDefinitions_GetKafkaEventsApiMethodDefinitions",
+      "Name": "ApiMethodDefinitionsGetKafkaEventsApiMethodDefinitions",
+      "Text": "ApiMethodDefinitionsGetKafkaEventsApiMethodDefinitions",
+      "Tooltip": "ApiMethodDefinitions GetKafkaEventsApiMethodDefinitions",
+      "ActionName": "/IdentityModuleApiMethodDefinitions/Queries/GetKafkaEventsApiMethodDefinitions",
+      "OrderNo": 120,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_AspNetRoles",
+      "Name": "AspNetRoles",
+      "Text": "AspNetRoles",
+      "Tooltip": "AspNetRoles",
+      "ActionName": "/IdentityModuleAspNetRoles/List",
+      "OrderNo": 121,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_AspNetRoleClaims",
+      "Name": "AspNetRoleClaims",
+      "Text": "AspNetRoleClaims",
+      "Tooltip": "AspNetRoleClaims",
+      "ActionName": "/IdentityModuleAspNetRoleClaims/List",
+      "OrderNo": 122,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_AspNetUsers",
+      "Name": "AspNetUsers",
+      "Text": "AspNetUsers",
+      "Tooltip": "AspNetUsers",
+      "ActionName": "/IdentityModuleAspNetUsers/List",
+      "OrderNo": 123,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_AspNetUsers_GetPhoto",
+      "Name": "AspNetUsersGetPhoto",
+      "Text": "AspNetUsersGetPhoto",
+      "Tooltip": "AspNetUsers GetPhoto",
+      "ActionName": "/IdentityModuleAspNetUsers/Queries/GetPhoto",
+      "OrderNo": 124,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_AspNetUsers_GetUser",
+      "Name": "AspNetUsersGetUser",
+      "Text": "AspNetUsersGetUser",
+      "Tooltip": "AspNetUsers GetUser",
+      "ActionName": "/IdentityModuleAspNetUsers/Queries/GetUser",
+      "OrderNo": 125,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_AspNetUsers_IdentityUserById",
+      "Name": "AspNetUsersIdentityUserById",
+      "Text": "AspNetUsersIdentityUserById",
+      "Tooltip": "AspNetUsers IdentityUserById",
+      "ActionName": "/IdentityModuleAspNetUsers/Queries/IdentityUserById",
+      "OrderNo": 126,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_AspNetUsers_IdentityUserByNormalizedEmail",
+      "Name": "AspNetUsersIdentityUserByNormalizedEmail",
+      "Text": "AspNetUsersIdentityUserByNormalizedEmail",
+      "Tooltip": "AspNetUsers IdentityUserByNormalizedEmail",
+      "ActionName": "/IdentityModuleAspNetUsers/Queries/IdentityUserByNormalizedEmail",
+      "OrderNo": 127,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_AspNetUsers_IdentityUserByNormalizedUsername",
+      "Name": "AspNetUsersIdentityUserByNormalizedUsername",
+      "Text": "AspNetUsersIdentityUserByNormalizedUsername",
+      "Tooltip": "AspNetUsers IdentityUserByNormalizedUsername",
+      "ActionName": "/IdentityModuleAspNetUsers/Queries/IdentityUserByNormalizedUsername",
+      "OrderNo": 128,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_AspNetUserClaims",
+      "Name": "AspNetUserClaims",
+      "Text": "AspNetUserClaims",
+      "Tooltip": "AspNetUserClaims",
+      "ActionName": "/IdentityModuleAspNetUserClaims/List",
+      "OrderNo": 129,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_AspNetUserLogins",
+      "Name": "AspNetUserLogins",
+      "Text": "AspNetUserLogins",
+      "Tooltip": "AspNetUserLogins",
+      "ActionName": "/IdentityModuleAspNetUserLogins/List",
+      "OrderNo": 130,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_AspNetUserRoles",
+      "Name": "AspNetUserRoles",
+      "Text": "AspNetUserRoles",
+      "Tooltip": "AspNetUserRoles",
+      "ActionName": "/IdentityModuleAspNetUserRoles/List",
+      "OrderNo": 131,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_AspNetUserTokens",
+      "Name": "AspNetUserTokens",
+      "Text": "AspNetUserTokens",
+      "Tooltip": "AspNetUserTokens",
+      "ActionName": "/IdentityModuleAspNetUserTokens/List",
+      "OrderNo": 132,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/IdentityModuleAuditLogs/List",
+      "OrderNo": 133,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_ColumnTypes",
+      "Name": "ColumnTypes",
+      "Text": "ColumnTypes",
+      "Tooltip": "ColumnTypes",
+      "ActionName": "/IdentityModuleColumnTypes/List",
+      "OrderNo": 134,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_EndpointWorkflows",
+      "Name": "EndpointWorkflows",
+      "Text": "EndpointWorkflows",
+      "Tooltip": "EndpointWorkflows",
+      "ActionName": "/IdentityModuleEndpointWorkflows/List",
+      "OrderNo": 135,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_EndpointWorkflows_GetActiveEndpointWorkflows",
+      "Name": "EndpointWorkflowsGetActiveEndpointWorkflows",
+      "Text": "EndpointWorkflowsGetActiveEndpointWorkflows",
+      "Tooltip": "EndpointWorkflows GetActiveEndpointWorkflows",
+      "ActionName": "/IdentityModuleEndpointWorkflows/Queries/GetActiveEndpointWorkflows",
+      "OrderNo": 136,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_EndpointWorkflows_GetEndpointWorkflows",
+      "Name": "EndpointWorkflowsGetEndpointWorkflows",
+      "Text": "EndpointWorkflowsGetEndpointWorkflows",
+      "Tooltip": "EndpointWorkflows GetEndpointWorkflows",
+      "ActionName": "/IdentityModuleEndpointWorkflows/Queries/GetEndpointWorkflows",
+      "OrderNo": 137,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_KafkaEvents",
+      "Name": "KafkaEvents",
+      "Text": "KafkaEvents",
+      "Tooltip": "KafkaEvents",
+      "ActionName": "/IdentityModuleKafkaEvents/List",
+      "OrderNo": 138,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_KafkaEvents_GetActiveKafkaEvents",
+      "Name": "KafkaEventsGetActiveKafkaEvents",
+      "Text": "KafkaEventsGetActiveKafkaEvents",
+      "Tooltip": "KafkaEvents GetActiveKafkaEvents",
+      "ActionName": "/IdentityModuleKafkaEvents/Queries/GetActiveKafkaEvents",
+      "OrderNo": 139,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_KafkaEvents_GetKafkaEvents",
+      "Name": "KafkaEventsGetKafkaEvents",
+      "Text": "KafkaEventsGetKafkaEvents",
+      "Tooltip": "KafkaEvents GetKafkaEvents",
+      "ActionName": "/IdentityModuleKafkaEvents/Queries/GetKafkaEvents",
+      "OrderNo": 140,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_KafkaEvents_GetTopicWorkflows",
+      "Name": "KafkaEventsGetTopicWorkflows",
+      "Text": "KafkaEventsGetTopicWorkflows",
+      "Tooltip": "KafkaEvents GetTopicWorkflows",
+      "ActionName": "/IdentityModuleKafkaEvents/Queries/GetTopicWorkflows",
+      "OrderNo": 141,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_KafkaEvents_GetTopicWorkflowsKafkaEvents",
+      "Name": "KafkaEventsGetTopicWorkflowsKafkaEvents",
+      "Text": "KafkaEventsGetTopicWorkflowsKafkaEvents",
+      "Tooltip": "KafkaEvents GetTopicWorkflowsKafkaEvents",
+      "ActionName": "/IdentityModuleKafkaEvents/Queries/GetTopicWorkflowsKafkaEvents",
+      "OrderNo": 142,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_Models",
+      "Name": "Models",
+      "Text": "Models",
+      "Tooltip": "Models",
+      "ActionName": "/IdentityModuleModels/List",
+      "OrderNo": 143,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_Models_ModuleNameIsExists",
+      "Name": "ModelsModuleNameIsExists",
+      "Text": "ModelsModuleNameIsExists",
+      "Tooltip": "Models ModuleNameIsExists",
+      "ActionName": "/IdentityModuleModels/Queries/ModuleNameIsExists",
+      "OrderNo": 144,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_Modules",
+      "Name": "Modules",
+      "Text": "Modules",
+      "Tooltip": "Modules",
+      "ActionName": "/IdentityModuleModules/List",
+      "OrderNo": 145,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_Modules_ModuleNameIsExists",
+      "Name": "ModulesModuleNameIsExists",
+      "Text": "ModulesModuleNameIsExists",
+      "Tooltip": "Modules ModuleNameIsExists",
+      "ActionName": "/IdentityModuleModules/Queries/ModuleNameIsExists",
+      "OrderNo": 146,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_PermissionGroups",
+      "Name": "PermissionGroups",
+      "Text": "PermissionGroups",
+      "Tooltip": "PermissionGroups",
+      "ActionName": "/IdentityModulePermissionGroups/List",
+      "OrderNo": 147,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_PermissionGroups_GetByKind",
+      "Name": "PermissionGroupsGetByKind",
+      "Text": "PermissionGroupsGetByKind",
+      "Tooltip": "PermissionGroups GetByKind",
+      "ActionName": "/IdentityModulePermissionGroups/Queries/GetByKind",
+      "OrderNo": 148,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_PortalMenus",
+      "Name": "PortalMenus",
+      "Text": "PortalMenus",
+      "Tooltip": "PortalMenus",
+      "ActionName": "/IdentityModulePortalMenus/List",
+      "OrderNo": 149,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalMenus_GetPortalMenus",
+      "Name": "PortalMenusGetPortalMenus",
+      "Text": "PortalMenusGetPortalMenus",
+      "Tooltip": "PortalMenus GetPortalMenus",
+      "ActionName": "/IdentityModulePortalMenus/Queries/GetPortalMenus",
+      "OrderNo": 150,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_PortalPageAccessGrants",
+      "Name": "PortalPageAccessGrants",
+      "Text": "PortalPageAccessGrants",
+      "Tooltip": "PortalPageAccessGrants",
+      "ActionName": "/IdentityModulePortalPageAccessGrants/List",
+      "OrderNo": 151,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageAccessGrants_GetPortalPageAccessGrant",
+      "Name": "PortalPageAccessGrantsGetPortalPageAccessGrant",
+      "Text": "PortalPageAccessGrantsGetPortalPageAccessGrant",
+      "Tooltip": "PortalPageAccessGrants GetPortalPageAccessGrant",
+      "ActionName": "/IdentityModulePortalPageAccessGrants/Queries/GetPortalPageAccessGrant",
+      "OrderNo": 152,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageAccessGrants_GetPortalPageAccessGrants",
+      "Name": "PortalPageAccessGrantsGetPortalPageAccessGrants",
+      "Text": "PortalPageAccessGrantsGetPortalPageAccessGrants",
+      "Tooltip": "PortalPageAccessGrants GetPortalPageAccessGrants",
+      "ActionName": "/IdentityModulePortalPageAccessGrants/Queries/GetPortalPageAccessGrants",
+      "OrderNo": 153,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_PortalPageDefinitions",
+      "Name": "PortalPageDefinitions",
+      "Text": "PortalPageDefinitions",
+      "Tooltip": "PortalPageDefinitions",
+      "ActionName": "/IdentityModulePortalPageDefinitions/List",
+      "OrderNo": 154,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageDefinitions_ExistsPortalPageDefinitionsWithModelName",
+      "Name": "PortalPageDefinitionsExistsPortalPageDefinitionsWithModelName",
+      "Text": "PortalPageDefinitionsExistsPortalPageDefinitionsWithModelName",
+      "Tooltip": "PortalPageDefinitions ExistsPortalPageDefinitionsWithModelName",
+      "ActionName": "/IdentityModulePortalPageDefinitions/Queries/ExistsPortalPageDefinitionsWithModelName",
+      "OrderNo": 155,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageDefinitions_ExistsPortalPageDefinitionsWithModuleName",
+      "Name": "PortalPageDefinitionsExistsPortalPageDefinitionsWithModuleName",
+      "Text": "PortalPageDefinitionsExistsPortalPageDefinitionsWithModuleName",
+      "Tooltip": "PortalPageDefinitions ExistsPortalPageDefinitionsWithModuleName",
+      "ActionName": "/IdentityModulePortalPageDefinitions/Queries/ExistsPortalPageDefinitionsWithModuleName",
+      "OrderNo": 156,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageDefinitions_GetListPortalPageDefinitions",
+      "Name": "PortalPageDefinitionsGetListPortalPageDefinitions",
+      "Text": "PortalPageDefinitionsGetListPortalPageDefinitions",
+      "Tooltip": "PortalPageDefinitions GetListPortalPageDefinitions",
+      "ActionName": "/IdentityModulePortalPageDefinitions/Queries/GetListPortalPageDefinitions",
+      "OrderNo": 157,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageDefinitions_GetPortalPageDefinitionsByKey",
+      "Name": "PortalPageDefinitionsGetPortalPageDefinitionsByKey",
+      "Text": "PortalPageDefinitionsGetPortalPageDefinitionsByKey",
+      "Tooltip": "PortalPageDefinitions GetPortalPageDefinitionsByKey",
+      "ActionName": "/IdentityModulePortalPageDefinitions/Queries/GetPortalPageDefinitionsByKey",
+      "OrderNo": 158,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageDefinitions_GetPortalPageDefinitionsWithModelName",
+      "Name": "PortalPageDefinitionsGetPortalPageDefinitionsWithModelName",
+      "Text": "PortalPageDefinitionsGetPortalPageDefinitionsWithModelName",
+      "Tooltip": "PortalPageDefinitions GetPortalPageDefinitionsWithModelName",
+      "ActionName": "/IdentityModulePortalPageDefinitions/Queries/GetPortalPageDefinitionsWithModelName",
+      "OrderNo": 159,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_PortalPageDefinitions_GetPortalPageDefinitionsWithModuleName",
+      "Name": "PortalPageDefinitionsGetPortalPageDefinitionsWithModuleName",
+      "Text": "PortalPageDefinitionsGetPortalPageDefinitionsWithModuleName",
+      "Tooltip": "PortalPageDefinitions GetPortalPageDefinitionsWithModuleName",
+      "ActionName": "/IdentityModulePortalPageDefinitions/Queries/GetPortalPageDefinitionsWithModuleName",
+      "OrderNo": 160,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_RefreshTokens",
+      "Name": "RefreshTokens",
+      "Text": "RefreshTokens",
+      "Tooltip": "RefreshTokens",
+      "ActionName": "/IdentityModuleRefreshTokens/List",
+      "OrderNo": 161,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_RefreshTokens_GetRefreshToken",
+      "Name": "RefreshTokensGetRefreshToken",
+      "Text": "RefreshTokensGetRefreshToken",
+      "Tooltip": "RefreshTokens GetRefreshToken",
+      "ActionName": "/IdentityModuleRefreshTokens/Queries/GetRefreshToken",
+      "OrderNo": 162,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_TableComboboxSettings",
+      "Name": "TableComboboxSettings",
+      "Text": "TableComboboxSettings",
+      "Tooltip": "TableComboboxSettings",
+      "ActionName": "/IdentityModuleTableComboboxSettings/List",
+      "OrderNo": 163,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "IdentityModule_TopicWorkflows",
+      "Name": "TopicWorkflows",
+      "Text": "TopicWorkflows",
+      "Tooltip": "TopicWorkflows",
+      "ActionName": "/IdentityModuleTopicWorkflows/List",
+      "OrderNo": 164,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_TopicWorkflows_GetTopicWorkflows",
+      "Name": "TopicWorkflowsGetTopicWorkflows",
+      "Text": "TopicWorkflowsGetTopicWorkflows",
+      "Tooltip": "TopicWorkflows GetTopicWorkflows",
+      "ActionName": "/IdentityModuleTopicWorkflows/Queries/GetTopicWorkflows",
+      "OrderNo": 165,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_TopicWorkflows_GetWorkflows",
+      "Name": "TopicWorkflowsGetWorkflows",
+      "Text": "TopicWorkflowsGetWorkflows",
+      "Tooltip": "TopicWorkflows GetWorkflows",
+      "ActionName": "/IdentityModuleTopicWorkflows/Queries/GetWorkflows",
+      "OrderNo": 166,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_TopicWorkflows_GetWorkflows2",
+      "Name": "TopicWorkflowsGetWorkflows2",
+      "Text": "TopicWorkflowsGetWorkflows2",
+      "Tooltip": "TopicWorkflows GetWorkflows2",
+      "ActionName": "/IdentityModuleTopicWorkflows/Queries/GetWorkflows2",
+      "OrderNo": 167,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "IdentityModule_UserPermissionGroups",
+      "Name": "UserPermissionGroups",
+      "Text": "UserPermissionGroups",
+      "Tooltip": "UserPermissionGroups",
+      "ActionName": "/IdentityModuleUserPermissionGroups/List",
+      "OrderNo": 168,
+      "ParentName": "IdentityModule"
+    },
+    {
+      "Key": "Queries_IdentityModule_UserPermissionGroups_GetByPermissionGroup",
+      "Name": "UserPermissionGroupsGetByPermissionGroup",
+      "Text": "UserPermissionGroupsGetByPermissionGroup",
+      "Tooltip": "UserPermissionGroups GetByPermissionGroup",
+      "ActionName": "/IdentityModuleUserPermissionGroups/Queries/GetByPermissionGroup",
+      "OrderNo": 169,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_UserPermissionGroups_GetByUser",
+      "Name": "UserPermissionGroupsGetByUser",
+      "Text": "UserPermissionGroupsGetByUser",
+      "Tooltip": "UserPermissionGroups GetByUser",
+      "ActionName": "/IdentityModuleUserPermissionGroups/Queries/GetByUser",
+      "OrderNo": 170,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "Queries_IdentityModule_UserPermissionGroups_GetUserGroups",
+      "Name": "UserPermissionGroupsGetUserGroups",
+      "Text": "UserPermissionGroupsGetUserGroups",
+      "Tooltip": "UserPermissionGroups GetUserGroups",
+      "ActionName": "/IdentityModuleUserPermissionGroups/Queries/GetUserGroups",
+      "OrderNo": 171,
+      "ParentName": "IdentityModuleQueries"
+    },
+    {
+      "Key": "EmailModule_EmailModule",
+      "Name": "EmailModule",
+      "Text": "EmailModule",
+      "Tooltip": "EmailModule",
+      "ActionName": "",
+      "OrderNo": 172,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "EmailModule_Delivery",
+      "Name": "Delivery",
+      "Text": "Delivery",
+      "Tooltip": "Provider status and test message",
+      "ActionName": "/EmailModuleDelivery/List",
+      "OrderNo": 172,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "EmailModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/EmailModuleAuditLogs/List",
+      "OrderNo": 173,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "EmailModule_BlackLists",
+      "Name": "BlackLists",
+      "Text": "BlackLists",
+      "Tooltip": "BlackLists",
+      "ActionName": "/EmailModuleBlackLists/List",
+      "OrderNo": 174,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_BlackLists_ExistsByRecipient",
+      "Name": "BlackListsExistsByRecipient",
+      "Text": "BlackListsExistsByRecipient",
+      "Tooltip": "BlackLists ExistsByRecipient",
+      "ActionName": "/EmailModuleBlackLists/Queries/ExistsByRecipient",
+      "OrderNo": 175,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_BlackLists_GetBlacklistCount",
+      "Name": "BlackListsGetBlacklistCount",
+      "Text": "BlackListsGetBlacklistCount",
+      "Tooltip": "BlackLists GetBlacklistCount",
+      "ActionName": "/EmailModuleBlackLists/Queries/GetBlacklistCount",
+      "OrderNo": 176,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_BlackLists_GetByRecipient",
+      "Name": "BlackListsGetByRecipient",
+      "Text": "BlackListsGetByRecipient",
+      "Tooltip": "BlackLists GetByRecipient",
+      "ActionName": "/EmailModuleBlackLists/Queries/GetByRecipient",
+      "OrderNo": 177,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_Campaigns",
+      "Name": "Campaigns",
+      "Text": "Campaigns",
+      "Tooltip": "Campaigns",
+      "ActionName": "/EmailModuleCampaigns/List",
+      "OrderNo": 178,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_Campaigns_ExistsByName",
+      "Name": "CampaignsExistsByName",
+      "Text": "CampaignsExistsByName",
+      "Tooltip": "Campaigns ExistsByName",
+      "ActionName": "/EmailModuleCampaigns/Queries/ExistsByName",
+      "OrderNo": 179,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Campaigns_GetActiveCampaigns",
+      "Name": "CampaignsGetActiveCampaigns",
+      "Text": "CampaignsGetActiveCampaigns",
+      "Tooltip": "Campaigns GetActiveCampaigns",
+      "ActionName": "/EmailModuleCampaigns/Queries/GetActiveCampaigns",
+      "OrderNo": 180,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Campaigns_GetByName",
+      "Name": "CampaignsGetByName",
+      "Text": "CampaignsGetByName",
+      "Tooltip": "Campaigns GetByName",
+      "ActionName": "/EmailModuleCampaigns/Queries/GetByName",
+      "OrderNo": 181,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Campaigns_GetCampaignsCount",
+      "Name": "CampaignsGetCampaignsCount",
+      "Text": "CampaignsGetCampaignsCount",
+      "Tooltip": "Campaigns GetCampaignsCount",
+      "ActionName": "/EmailModuleCampaigns/Queries/GetCampaignsCount",
+      "OrderNo": 182,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_Messages",
+      "Name": "Messages",
+      "Text": "Messages",
+      "Tooltip": "Messages",
+      "ActionName": "/EmailModuleMessages/List",
+      "OrderNo": 183,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_Messages_GetByCampaign",
+      "Name": "MessagesGetByCampaign",
+      "Text": "MessagesGetByCampaign",
+      "Tooltip": "Messages GetByCampaign",
+      "ActionName": "/EmailModuleMessages/Queries/GetByCampaign",
+      "OrderNo": 184,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Messages_GetByStatus",
+      "Name": "MessagesGetByStatus",
+      "Text": "MessagesGetByStatus",
+      "Tooltip": "Messages GetByStatus",
+      "ActionName": "/EmailModuleMessages/Queries/GetByStatus",
+      "OrderNo": 185,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Messages_GetMessagesCount",
+      "Name": "MessagesGetMessagesCount",
+      "Text": "MessagesGetMessagesCount",
+      "Tooltip": "Messages GetMessagesCount",
+      "ActionName": "/EmailModuleMessages/Queries/GetMessagesCount",
+      "OrderNo": 186,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Messages_GetMessagesWithCampaign",
+      "Name": "MessagesGetMessagesWithCampaign",
+      "Text": "MessagesGetMessagesWithCampaign",
+      "Tooltip": "Messages GetMessagesWithCampaign",
+      "ActionName": "/EmailModuleMessages/Queries/GetMessagesWithCampaign",
+      "OrderNo": 187,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Messages_GetPendingMessages",
+      "Name": "MessagesGetPendingMessages",
+      "Text": "MessagesGetPendingMessages",
+      "Tooltip": "Messages GetPendingMessages",
+      "ActionName": "/EmailModuleMessages/Queries/GetPendingMessages",
+      "OrderNo": 188,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_MessageLogs",
+      "Name": "MessageLogs",
+      "Text": "MessageLogs",
+      "Tooltip": "MessageLogs",
+      "ActionName": "/EmailModuleMessageLogs/List",
+      "OrderNo": 189,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageLogs_GetByCampaign",
+      "Name": "MessageLogsGetByCampaign",
+      "Text": "MessageLogsGetByCampaign",
+      "Tooltip": "MessageLogs GetByCampaign",
+      "ActionName": "/EmailModuleMessageLogs/Queries/GetByCampaign",
+      "OrderNo": 190,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageLogs_GetByMessage",
+      "Name": "MessageLogsGetByMessage",
+      "Text": "MessageLogsGetByMessage",
+      "Tooltip": "MessageLogs GetByMessage",
+      "ActionName": "/EmailModuleMessageLogs/Queries/GetByMessage",
+      "OrderNo": 191,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageLogs_GetBySender",
+      "Name": "MessageLogsGetBySender",
+      "Text": "MessageLogsGetBySender",
+      "Tooltip": "MessageLogs GetBySender",
+      "ActionName": "/EmailModuleMessageLogs/Queries/GetBySender",
+      "OrderNo": 192,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageLogs_GetByStatus",
+      "Name": "MessageLogsGetByStatus",
+      "Text": "MessageLogsGetByStatus",
+      "Tooltip": "MessageLogs GetByStatus",
+      "ActionName": "/EmailModuleMessageLogs/Queries/GetByStatus",
+      "OrderNo": 193,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageLogs_GetLogsCount",
+      "Name": "MessageLogsGetLogsCount",
+      "Text": "MessageLogsGetLogsCount",
+      "Tooltip": "MessageLogs GetLogsCount",
+      "ActionName": "/EmailModuleMessageLogs/Queries/GetLogsCount",
+      "OrderNo": 194,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageLogs_GetLogsWithSender",
+      "Name": "MessageLogsGetLogsWithSender",
+      "Text": "MessageLogsGetLogsWithSender",
+      "Tooltip": "MessageLogs GetLogsWithSender",
+      "ActionName": "/EmailModuleMessageLogs/Queries/GetLogsWithSender",
+      "OrderNo": 195,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_MessageQueues",
+      "Name": "MessageQueues",
+      "Text": "MessageQueues",
+      "Tooltip": "MessageQueues",
+      "ActionName": "/EmailModuleMessageQueues/List",
+      "OrderNo": 196,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageQueues_GetByCampaign",
+      "Name": "MessageQueuesGetByCampaign",
+      "Text": "MessageQueuesGetByCampaign",
+      "Tooltip": "MessageQueues GetByCampaign",
+      "ActionName": "/EmailModuleMessageQueues/Queries/GetByCampaign",
+      "OrderNo": 197,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageQueues_GetByStatus",
+      "Name": "MessageQueuesGetByStatus",
+      "Text": "MessageQueuesGetByStatus",
+      "Tooltip": "MessageQueues GetByStatus",
+      "ActionName": "/EmailModuleMessageQueues/Queries/GetByStatus",
+      "OrderNo": 198,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageQueues_GetCampaignQueueDetails",
+      "Name": "MessageQueuesGetCampaignQueueDetails",
+      "Text": "MessageQueuesGetCampaignQueueDetails",
+      "Tooltip": "MessageQueues GetCampaignQueueDetails",
+      "ActionName": "/EmailModuleMessageQueues/Queries/GetCampaignQueueDetails",
+      "OrderNo": 199,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageQueues_GetPendingQueue",
+      "Name": "MessageQueuesGetPendingQueue",
+      "Text": "MessageQueuesGetPendingQueue",
+      "Tooltip": "MessageQueues GetPendingQueue",
+      "ActionName": "/EmailModuleMessageQueues/Queries/GetPendingQueue",
+      "OrderNo": 200,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageQueues_GetQueueCount",
+      "Name": "MessageQueuesGetQueueCount",
+      "Text": "MessageQueuesGetQueueCount",
+      "Tooltip": "MessageQueues GetQueueCount",
+      "ActionName": "/EmailModuleMessageQueues/Queries/GetQueueCount",
+      "OrderNo": 201,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageQueues_GetQueueDetails",
+      "Name": "MessageQueuesGetQueueDetails",
+      "Text": "MessageQueuesGetQueueDetails",
+      "Tooltip": "MessageQueues GetQueueDetails",
+      "ActionName": "/EmailModuleMessageQueues/Queries/GetQueueDetails",
+      "OrderNo": 202,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_MessageTemplates",
+      "Name": "MessageTemplates",
+      "Text": "MessageTemplates",
+      "Tooltip": "MessageTemplates",
+      "ActionName": "/EmailModuleMessageTemplates/List",
+      "OrderNo": 203,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageTemplates_ExistsByName",
+      "Name": "MessageTemplatesExistsByName",
+      "Text": "MessageTemplatesExistsByName",
+      "Tooltip": "MessageTemplates ExistsByName",
+      "ActionName": "/EmailModuleMessageTemplates/Queries/ExistsByName",
+      "OrderNo": 204,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageTemplates_GetByName",
+      "Name": "MessageTemplatesGetByName",
+      "Text": "MessageTemplatesGetByName",
+      "Tooltip": "MessageTemplates GetByName",
+      "ActionName": "/EmailModuleMessageTemplates/Queries/GetByName",
+      "OrderNo": 205,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageTemplates_GetByType",
+      "Name": "MessageTemplatesGetByType",
+      "Text": "MessageTemplatesGetByType",
+      "Tooltip": "MessageTemplates GetByType",
+      "ActionName": "/EmailModuleMessageTemplates/Queries/GetByType",
+      "OrderNo": 206,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_MessageTemplateTranslations",
+      "Name": "MessageTemplateTranslations",
+      "Text": "MessageTemplateTranslations",
+      "Tooltip": "MessageTemplateTranslations",
+      "ActionName": "/EmailModuleMessageTemplateTranslations/List",
+      "OrderNo": 207,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageTemplateTranslations_GetByTemplate",
+      "Name": "MessageTemplateTranslationsGetByTemplate",
+      "Text": "MessageTemplateTranslationsGetByTemplate",
+      "Tooltip": "MessageTemplateTranslations GetByTemplate",
+      "ActionName": "/EmailModuleMessageTemplateTranslations/Queries/GetByTemplate",
+      "OrderNo": 208,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageTemplateTranslations_GetByTemplateAndLanguage",
+      "Name": "MessageTemplateTranslationsGetByTemplateAndLanguage",
+      "Text": "MessageTemplateTranslationsGetByTemplateAndLanguage",
+      "Tooltip": "MessageTemplateTranslations GetByTemplateAndLanguage",
+      "ActionName": "/EmailModuleMessageTemplateTranslations/Queries/GetByTemplateAndLanguage",
+      "OrderNo": 209,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_MessageTemplateTranslations_GetTranslationsWithTemplate",
+      "Name": "MessageTemplateTranslationsGetTranslationsWithTemplate",
+      "Text": "MessageTemplateTranslationsGetTranslationsWithTemplate",
+      "Tooltip": "MessageTemplateTranslations GetTranslationsWithTemplate",
+      "ActionName": "/EmailModuleMessageTemplateTranslations/Queries/GetTranslationsWithTemplate",
+      "OrderNo": 210,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_OtpMessages",
+      "Name": "OtpMessages",
+      "Text": "OtpMessages",
+      "Tooltip": "OtpMessages",
+      "ActionName": "/EmailModuleOtpMessages/List",
+      "OrderNo": 211,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessages_ExistsByDeliveryKey",
+      "Name": "OtpMessagesExistsByDeliveryKey",
+      "Text": "OtpMessagesExistsByDeliveryKey",
+      "Tooltip": "OtpMessages ExistsByDeliveryKey",
+      "ActionName": "/EmailModuleOtpMessages/Queries/ExistsByDeliveryKey",
+      "OrderNo": 212,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessages_GetByStatus",
+      "Name": "OtpMessagesGetByStatus",
+      "Text": "OtpMessagesGetByStatus",
+      "Tooltip": "OtpMessages GetByStatus",
+      "ActionName": "/EmailModuleOtpMessages/Queries/GetByStatus",
+      "OrderNo": 213,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessages_GetByTransaction",
+      "Name": "OtpMessagesGetByTransaction",
+      "Text": "OtpMessagesGetByTransaction",
+      "Tooltip": "OtpMessages GetByTransaction",
+      "ActionName": "/EmailModuleOtpMessages/Queries/GetByTransaction",
+      "OrderNo": 214,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_OtpMessageLogs",
+      "Name": "OtpMessageLogs",
+      "Text": "OtpMessageLogs",
+      "Tooltip": "OtpMessageLogs",
+      "ActionName": "/EmailModuleOtpMessageLogs/List",
+      "OrderNo": 215,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageLogs_GetByOtpMessage",
+      "Name": "OtpMessageLogsGetByOtpMessage",
+      "Text": "OtpMessageLogsGetByOtpMessage",
+      "Tooltip": "OtpMessageLogs GetByOtpMessage",
+      "ActionName": "/EmailModuleOtpMessageLogs/Queries/GetByOtpMessage",
+      "OrderNo": 216,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageLogs_GetBySender",
+      "Name": "OtpMessageLogsGetBySender",
+      "Text": "OtpMessageLogsGetBySender",
+      "Tooltip": "OtpMessageLogs GetBySender",
+      "ActionName": "/EmailModuleOtpMessageLogs/Queries/GetBySender",
+      "OrderNo": 217,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageLogs_GetByStatus",
+      "Name": "OtpMessageLogsGetByStatus",
+      "Text": "OtpMessageLogsGetByStatus",
+      "Tooltip": "OtpMessageLogs GetByStatus",
+      "ActionName": "/EmailModuleOtpMessageLogs/Queries/GetByStatus",
+      "OrderNo": 218,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageLogs_GetByTransaction",
+      "Name": "OtpMessageLogsGetByTransaction",
+      "Text": "OtpMessageLogsGetByTransaction",
+      "Tooltip": "OtpMessageLogs GetByTransaction",
+      "ActionName": "/EmailModuleOtpMessageLogs/Queries/GetByTransaction",
+      "OrderNo": 219,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageLogs_GetOtpLogsWithMessage",
+      "Name": "OtpMessageLogsGetOtpLogsWithMessage",
+      "Text": "OtpMessageLogsGetOtpLogsWithMessage",
+      "Tooltip": "OtpMessageLogs GetOtpLogsWithMessage",
+      "ActionName": "/EmailModuleOtpMessageLogs/Queries/GetOtpLogsWithMessage",
+      "OrderNo": 220,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_OtpMessageQueues",
+      "Name": "OtpMessageQueues",
+      "Text": "OtpMessageQueues",
+      "Tooltip": "OtpMessageQueues",
+      "ActionName": "/EmailModuleOtpMessageQueues/List",
+      "OrderNo": 221,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageQueues_GetByOtpMessage",
+      "Name": "OtpMessageQueuesGetByOtpMessage",
+      "Text": "OtpMessageQueuesGetByOtpMessage",
+      "Tooltip": "OtpMessageQueues GetByOtpMessage",
+      "ActionName": "/EmailModuleOtpMessageQueues/Queries/GetByOtpMessage",
+      "OrderNo": 222,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageQueues_GetByStatus",
+      "Name": "OtpMessageQueuesGetByStatus",
+      "Text": "OtpMessageQueuesGetByStatus",
+      "Tooltip": "OtpMessageQueues GetByStatus",
+      "ActionName": "/EmailModuleOtpMessageQueues/Queries/GetByStatus",
+      "OrderNo": 223,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_OtpMessageQueues_GetPendingQueue",
+      "Name": "OtpMessageQueuesGetPendingQueue",
+      "Text": "OtpMessageQueuesGetPendingQueue",
+      "Tooltip": "OtpMessageQueues GetPendingQueue",
+      "ActionName": "/EmailModuleOtpMessageQueues/Queries/GetPendingQueue",
+      "OrderNo": 224,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_Senders",
+      "Name": "Senders",
+      "Text": "Senders",
+      "Tooltip": "Senders",
+      "ActionName": "/EmailModuleSenders/List",
+      "OrderNo": 225,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_Senders_ExistsByEmail",
+      "Name": "SendersExistsByEmail",
+      "Text": "SendersExistsByEmail",
+      "Tooltip": "Senders ExistsByEmail",
+      "ActionName": "/EmailModuleSenders/Queries/ExistsByEmail",
+      "OrderNo": 226,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Senders_GetActiveSenders",
+      "Name": "SendersGetActiveSenders",
+      "Text": "SendersGetActiveSenders",
+      "Tooltip": "Senders GetActiveSenders",
+      "ActionName": "/EmailModuleSenders/Queries/GetActiveSenders",
+      "OrderNo": 227,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Senders_GetByName",
+      "Name": "SendersGetByName",
+      "Text": "SendersGetByName",
+      "Tooltip": "Senders GetByName",
+      "ActionName": "/EmailModuleSenders/Queries/GetByName",
+      "OrderNo": 228,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Senders_GetByProfile",
+      "Name": "SendersGetByProfile",
+      "Text": "SendersGetByProfile",
+      "Tooltip": "Senders GetByProfile",
+      "ActionName": "/EmailModuleSenders/Queries/GetByProfile",
+      "OrderNo": 229,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_Senders_GetByProvider",
+      "Name": "SendersGetByProvider",
+      "Text": "SendersGetByProvider",
+      "Tooltip": "Senders GetByProvider",
+      "ActionName": "/EmailModuleSenders/Queries/GetByProvider",
+      "OrderNo": 230,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "EmailModule_SenderUsages",
+      "Name": "SenderUsages",
+      "Text": "SenderUsages",
+      "Tooltip": "SenderUsages",
+      "ActionName": "/EmailModuleSenderUsages/List",
+      "OrderNo": 231,
+      "ParentName": "EmailModule"
+    },
+    {
+      "Key": "Queries_EmailModule_SenderUsages_GetBySender",
+      "Name": "SenderUsagesGetBySender",
+      "Text": "SenderUsagesGetBySender",
+      "Tooltip": "SenderUsages GetBySender",
+      "ActionName": "/EmailModuleSenderUsages/Queries/GetBySender",
+      "OrderNo": 232,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "Queries_EmailModule_SenderUsages_GetUsageWithSender",
+      "Name": "SenderUsagesGetUsageWithSender",
+      "Text": "SenderUsagesGetUsageWithSender",
+      "Tooltip": "SenderUsages GetUsageWithSender",
+      "ActionName": "/EmailModuleSenderUsages/Queries/GetUsageWithSender",
+      "OrderNo": 233,
+      "ParentName": "EmailModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_FinanceSettlementModule",
+      "Name": "FinanceSettlementModule",
+      "Text": "FinanceSettlementModule",
+      "Tooltip": "FinanceSettlementModule",
+      "ActionName": "",
+      "OrderNo": 234,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "FinanceSettlementModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/FinanceSettlementModuleAuditLogs/List",
+      "OrderNo": 234,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "FinanceSettlementModule_CommissionEntries",
+      "Name": "CommissionEntries",
+      "Text": "CommissionEntries",
+      "Tooltip": "CommissionEntries",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/List",
+      "OrderNo": 235,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionEntries_GetByModelAndSeller",
+      "Name": "CommissionEntriesGetByModelAndSeller",
+      "Text": "CommissionEntriesGetByModelAndSeller",
+      "Tooltip": "CommissionEntries GetByModelAndSeller",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/Queries/GetByModelAndSeller",
+      "OrderNo": 236,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionEntries_GetByOrderId",
+      "Name": "CommissionEntriesGetByOrderId",
+      "Text": "CommissionEntriesGetByOrderId",
+      "Tooltip": "CommissionEntries GetByOrderId",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/Queries/GetByOrderId",
+      "OrderNo": 237,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionEntries_GetBySellerId",
+      "Name": "CommissionEntriesGetBySellerId",
+      "Text": "CommissionEntriesGetBySellerId",
+      "Tooltip": "CommissionEntries GetBySellerId",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/Queries/GetBySellerId",
+      "OrderNo": 238,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionEntries_GetByStatus",
+      "Name": "CommissionEntriesGetByStatus",
+      "Text": "CommissionEntriesGetByStatus",
+      "Tooltip": "CommissionEntries GetByStatus",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/Queries/GetByStatus",
+      "OrderNo": 239,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionEntries_GetPendingCommissions",
+      "Name": "CommissionEntriesGetPendingCommissions",
+      "Text": "CommissionEntriesGetPendingCommissions",
+      "Tooltip": "CommissionEntries GetPendingCommissions",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/Queries/GetPendingCommissions",
+      "OrderNo": 240,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionEntries_GetRecentBySeller",
+      "Name": "CommissionEntriesGetRecentBySeller",
+      "Text": "CommissionEntriesGetRecentBySeller",
+      "Tooltip": "CommissionEntries GetRecentBySeller",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/Queries/GetRecentBySeller",
+      "OrderNo": 241,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionEntries_GetTotalBySeller",
+      "Name": "CommissionEntriesGetTotalBySeller",
+      "Text": "CommissionEntriesGetTotalBySeller",
+      "Tooltip": "CommissionEntries GetTotalBySeller",
+      "ActionName": "/FinanceSettlementModuleCommissionEntries/Queries/GetTotalBySeller",
+      "OrderNo": 242,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_CommissionModels",
+      "Name": "CommissionModels",
+      "Text": "CommissionModels",
+      "Tooltip": "CommissionModels",
+      "ActionName": "/FinanceSettlementModuleCommissionModels/List",
+      "OrderNo": 243,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionModels_GetActive",
+      "Name": "CommissionModelsGetActive",
+      "Text": "CommissionModelsGetActive",
+      "Tooltip": "CommissionModels GetActive",
+      "ActionName": "/FinanceSettlementModuleCommissionModels/Queries/GetActive",
+      "OrderNo": 244,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionModels_SearchByName",
+      "Name": "CommissionModelsSearchByName",
+      "Text": "CommissionModelsSearchByName",
+      "Tooltip": "CommissionModels SearchByName",
+      "ActionName": "/FinanceSettlementModuleCommissionModels/Queries/SearchByName",
+      "OrderNo": 245,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_CommissionRules",
+      "Name": "CommissionRules",
+      "Text": "CommissionRules",
+      "Tooltip": "CommissionRules",
+      "ActionName": "/FinanceSettlementModuleCommissionRules/List",
+      "OrderNo": 246,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionRules_GetActiveRules",
+      "Name": "CommissionRulesGetActiveRules",
+      "Text": "CommissionRulesGetActiveRules",
+      "Tooltip": "CommissionRules GetActiveRules",
+      "ActionName": "/FinanceSettlementModuleCommissionRules/Queries/GetActiveRules",
+      "OrderNo": 247,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionRules_GetByModelId",
+      "Name": "CommissionRulesGetByModelId",
+      "Text": "CommissionRulesGetByModelId",
+      "Tooltip": "CommissionRules GetByModelId",
+      "ActionName": "/FinanceSettlementModuleCommissionRules/Queries/GetByModelId",
+      "OrderNo": 248,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_CommissionRules_GetByValueRange",
+      "Name": "CommissionRulesGetByValueRange",
+      "Text": "CommissionRulesGetByValueRange",
+      "Tooltip": "CommissionRules GetByValueRange",
+      "ActionName": "/FinanceSettlementModuleCommissionRules/Queries/GetByValueRange",
+      "OrderNo": 249,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_FinancialAdjustments",
+      "Name": "FinancialAdjustments",
+      "Text": "FinancialAdjustments",
+      "Tooltip": "FinancialAdjustments",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/List",
+      "OrderNo": 250,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_FinancialAdjustments_GetActiveAdjustments",
+      "Name": "FinancialAdjustmentsGetActiveAdjustments",
+      "Text": "FinancialAdjustmentsGetActiveAdjustments",
+      "Tooltip": "FinancialAdjustments GetActiveAdjustments",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/Queries/GetActiveAdjustments",
+      "OrderNo": 251,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_FinancialAdjustments_GetByPayout",
+      "Name": "FinancialAdjustmentsGetByPayout",
+      "Text": "FinancialAdjustmentsGetByPayout",
+      "Tooltip": "FinancialAdjustments GetByPayout",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/Queries/GetByPayout",
+      "OrderNo": 252,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_FinancialAdjustments_GetByReason",
+      "Name": "FinancialAdjustmentsGetByReason",
+      "Text": "FinancialAdjustmentsGetByReason",
+      "Tooltip": "FinancialAdjustments GetByReason",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/Queries/GetByReason",
+      "OrderNo": 253,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_FinancialAdjustments_GetBySellerId",
+      "Name": "FinancialAdjustmentsGetBySellerId",
+      "Text": "FinancialAdjustmentsGetBySellerId",
+      "Tooltip": "FinancialAdjustments GetBySellerId",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/Queries/GetBySellerId",
+      "OrderNo": 254,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_FinancialAdjustments_GetPendingApproval",
+      "Name": "FinancialAdjustmentsGetPendingApproval",
+      "Text": "FinancialAdjustmentsGetPendingApproval",
+      "Tooltip": "FinancialAdjustments GetPendingApproval",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/Queries/GetPendingApproval",
+      "OrderNo": 255,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_FinancialAdjustments_GetRecentAdjustments",
+      "Name": "FinancialAdjustmentsGetRecentAdjustments",
+      "Text": "FinancialAdjustmentsGetRecentAdjustments",
+      "Tooltip": "FinancialAdjustments GetRecentAdjustments",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/Queries/GetRecentAdjustments",
+      "OrderNo": 256,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_FinancialAdjustments_GetTotalBySeller",
+      "Name": "FinancialAdjustmentsGetTotalBySeller",
+      "Text": "FinancialAdjustmentsGetTotalBySeller",
+      "Tooltip": "FinancialAdjustments GetTotalBySeller",
+      "ActionName": "/FinanceSettlementModuleFinancialAdjustments/Queries/GetTotalBySeller",
+      "OrderNo": 257,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_PayoutLineItems",
+      "Name": "PayoutLineItems",
+      "Text": "PayoutLineItems",
+      "Tooltip": "PayoutLineItems",
+      "ActionName": "/FinanceSettlementModulePayoutLineItems/List",
+      "OrderNo": 258,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutLineItems_GetByOrderId",
+      "Name": "PayoutLineItemsGetByOrderId",
+      "Text": "PayoutLineItemsGetByOrderId",
+      "Tooltip": "PayoutLineItems GetByOrderId",
+      "ActionName": "/FinanceSettlementModulePayoutLineItems/Queries/GetByOrderId",
+      "OrderNo": 259,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutLineItems_GetByPayoutId",
+      "Name": "PayoutLineItemsGetByPayoutId",
+      "Text": "PayoutLineItemsGetByPayoutId",
+      "Tooltip": "PayoutLineItems GetByPayoutId",
+      "ActionName": "/FinanceSettlementModulePayoutLineItems/Queries/GetByPayoutId",
+      "OrderNo": 260,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutLineItems_GetHighValueItems",
+      "Name": "PayoutLineItemsGetHighValueItems",
+      "Text": "PayoutLineItemsGetHighValueItems",
+      "Tooltip": "PayoutLineItems GetHighValueItems",
+      "ActionName": "/FinanceSettlementModulePayoutLineItems/Queries/GetHighValueItems",
+      "OrderNo": 261,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutLineItems_GetTotalByPayout",
+      "Name": "PayoutLineItemsGetTotalByPayout",
+      "Text": "PayoutLineItemsGetTotalByPayout",
+      "Tooltip": "PayoutLineItems GetTotalByPayout",
+      "ActionName": "/FinanceSettlementModulePayoutLineItems/Queries/GetTotalByPayout",
+      "OrderNo": 262,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_PayoutPeriods",
+      "Name": "PayoutPeriods",
+      "Text": "PayoutPeriods",
+      "Tooltip": "PayoutPeriods",
+      "ActionName": "/FinanceSettlementModulePayoutPeriods/List",
+      "OrderNo": 263,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutPeriods_GetByClosed",
+      "Name": "PayoutPeriodsGetByClosed",
+      "Text": "PayoutPeriodsGetByClosed",
+      "Tooltip": "PayoutPeriods GetByClosed",
+      "ActionName": "/FinanceSettlementModulePayoutPeriods/Queries/GetByClosed",
+      "OrderNo": 264,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutPeriods_GetByDateRange",
+      "Name": "PayoutPeriodsGetByDateRange",
+      "Text": "PayoutPeriodsGetByDateRange",
+      "Tooltip": "PayoutPeriods GetByDateRange",
+      "ActionName": "/FinanceSettlementModulePayoutPeriods/Queries/GetByDateRange",
+      "OrderNo": 265,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutPeriods_GetClosedPeriods",
+      "Name": "PayoutPeriodsGetClosedPeriods",
+      "Text": "PayoutPeriodsGetClosedPeriods",
+      "Tooltip": "PayoutPeriods GetClosedPeriods",
+      "ActionName": "/FinanceSettlementModulePayoutPeriods/Queries/GetClosedPeriods",
+      "OrderNo": 266,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutPeriods_GetOpenPeriod",
+      "Name": "PayoutPeriodsGetOpenPeriod",
+      "Text": "PayoutPeriodsGetOpenPeriod",
+      "Tooltip": "PayoutPeriods GetOpenPeriod",
+      "ActionName": "/FinanceSettlementModulePayoutPeriods/Queries/GetOpenPeriod",
+      "OrderNo": 267,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutPeriods_GetRecentPeriods",
+      "Name": "PayoutPeriodsGetRecentPeriods",
+      "Text": "PayoutPeriodsGetRecentPeriods",
+      "Tooltip": "PayoutPeriods GetRecentPeriods",
+      "ActionName": "/FinanceSettlementModulePayoutPeriods/Queries/GetRecentPeriods",
+      "OrderNo": 268,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_PayoutReports",
+      "Name": "PayoutReports",
+      "Text": "PayoutReports",
+      "Tooltip": "PayoutReports",
+      "ActionName": "/FinanceSettlementModulePayoutReports/List",
+      "OrderNo": 269,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutReports_GetByPeriod",
+      "Name": "PayoutReportsGetByPeriod",
+      "Text": "PayoutReportsGetByPeriod",
+      "Tooltip": "PayoutReports GetByPeriod",
+      "ActionName": "/FinanceSettlementModulePayoutReports/Queries/GetByPeriod",
+      "OrderNo": 270,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutReports_GetLatestReport",
+      "Name": "PayoutReportsGetLatestReport",
+      "Text": "PayoutReportsGetLatestReport",
+      "Tooltip": "PayoutReports GetLatestReport",
+      "ActionName": "/FinanceSettlementModulePayoutReports/Queries/GetLatestReport",
+      "OrderNo": 271,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_PayoutReports_GetRecentReports",
+      "Name": "PayoutReportsGetRecentReports",
+      "Text": "PayoutReportsGetRecentReports",
+      "Tooltip": "PayoutReports GetRecentReports",
+      "ActionName": "/FinanceSettlementModulePayoutReports/Queries/GetRecentReports",
+      "OrderNo": 272,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_SellerPayouts",
+      "Name": "SellerPayouts",
+      "Text": "SellerPayouts",
+      "Tooltip": "SellerPayouts",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/List",
+      "OrderNo": 273,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetApprovedPayouts",
+      "Name": "SellerPayoutsGetApprovedPayouts",
+      "Text": "SellerPayoutsGetApprovedPayouts",
+      "Tooltip": "SellerPayouts GetApprovedPayouts",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetApprovedPayouts",
+      "OrderNo": 274,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetByPeriod",
+      "Name": "SellerPayoutsGetByPeriod",
+      "Text": "SellerPayoutsGetByPeriod",
+      "Tooltip": "SellerPayouts GetByPeriod",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetByPeriod",
+      "OrderNo": 275,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetBySellerId",
+      "Name": "SellerPayoutsGetBySellerId",
+      "Text": "SellerPayoutsGetBySellerId",
+      "Tooltip": "SellerPayouts GetBySellerId",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetBySellerId",
+      "OrderNo": 276,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetByStatus",
+      "Name": "SellerPayoutsGetByStatus",
+      "Text": "SellerPayoutsGetByStatus",
+      "Tooltip": "SellerPayouts GetByStatus",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetByStatus",
+      "OrderNo": 277,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetFailedPayouts",
+      "Name": "SellerPayoutsGetFailedPayouts",
+      "Text": "SellerPayoutsGetFailedPayouts",
+      "Tooltip": "SellerPayouts GetFailedPayouts",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetFailedPayouts",
+      "OrderNo": 278,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetPaidSummary",
+      "Name": "SellerPayoutsGetPaidSummary",
+      "Text": "SellerPayoutsGetPaidSummary",
+      "Tooltip": "SellerPayouts GetPaidSummary",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetPaidSummary",
+      "OrderNo": 279,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetPendingPayouts",
+      "Name": "SellerPayoutsGetPendingPayouts",
+      "Text": "SellerPayoutsGetPendingPayouts",
+      "Tooltip": "SellerPayouts GetPendingPayouts",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetPendingPayouts",
+      "OrderNo": 280,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetPendingPayoutsSummary",
+      "Name": "SellerPayoutsGetPendingPayoutsSummary",
+      "Text": "SellerPayoutsGetPendingPayoutsSummary",
+      "Tooltip": "SellerPayouts GetPendingPayoutsSummary",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetPendingPayoutsSummary",
+      "OrderNo": 281,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_SellerPayouts_GetWithPeriod",
+      "Name": "SellerPayoutsGetWithPeriod",
+      "Text": "SellerPayoutsGetWithPeriod",
+      "Tooltip": "SellerPayouts GetWithPeriod",
+      "ActionName": "/FinanceSettlementModuleSellerPayouts/Queries/GetWithPeriod",
+      "OrderNo": 282,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "FinanceSettlementModule_TransactionLedgers",
+      "Name": "TransactionLedgers",
+      "Text": "TransactionLedgers",
+      "Tooltip": "TransactionLedgers",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/List",
+      "OrderNo": 283,
+      "ParentName": "FinanceSettlementModule"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetByReference",
+      "Name": "TransactionLedgersGetByReference",
+      "Text": "TransactionLedgersGetByReference",
+      "Tooltip": "TransactionLedgers GetByReference",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetByReference",
+      "OrderNo": 284,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetBySellerAndType",
+      "Name": "TransactionLedgersGetBySellerAndType",
+      "Text": "TransactionLedgersGetBySellerAndType",
+      "Tooltip": "TransactionLedgers GetBySellerAndType",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetBySellerAndType",
+      "OrderNo": 285,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetBySellerId",
+      "Name": "TransactionLedgersGetBySellerId",
+      "Text": "TransactionLedgersGetBySellerId",
+      "Tooltip": "TransactionLedgers GetBySellerId",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetBySellerId",
+      "OrderNo": 286,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetByType",
+      "Name": "TransactionLedgersGetByType",
+      "Text": "TransactionLedgersGetByType",
+      "Tooltip": "TransactionLedgers GetByType",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetByType",
+      "OrderNo": 287,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetDailySummary",
+      "Name": "TransactionLedgersGetDailySummary",
+      "Text": "TransactionLedgersGetDailySummary",
+      "Tooltip": "TransactionLedgers GetDailySummary",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetDailySummary",
+      "OrderNo": 288,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetRecentTransactions",
+      "Name": "TransactionLedgersGetRecentTransactions",
+      "Text": "TransactionLedgersGetRecentTransactions",
+      "Tooltip": "TransactionLedgers GetRecentTransactions",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetRecentTransactions",
+      "OrderNo": 289,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetRefundsTotal",
+      "Name": "TransactionLedgersGetRefundsTotal",
+      "Text": "TransactionLedgersGetRefundsTotal",
+      "Tooltip": "TransactionLedgers GetRefundsTotal",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetRefundsTotal",
+      "OrderNo": 290,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetSalesTotal",
+      "Name": "TransactionLedgersGetSalesTotal",
+      "Text": "TransactionLedgersGetSalesTotal",
+      "Tooltip": "TransactionLedgers GetSalesTotal",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetSalesTotal",
+      "OrderNo": 291,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetSellerBalance",
+      "Name": "TransactionLedgersGetSellerBalance",
+      "Text": "TransactionLedgersGetSellerBalance",
+      "Tooltip": "TransactionLedgers GetSellerBalance",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetSellerBalance",
+      "OrderNo": 292,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "Queries_FinanceSettlementModule_TransactionLedgers_GetTransactionsByDateRange",
+      "Name": "TransactionLedgersGetTransactionsByDateRange",
+      "Text": "TransactionLedgersGetTransactionsByDateRange",
+      "Tooltip": "TransactionLedgers GetTransactionsByDateRange",
+      "ActionName": "/FinanceSettlementModuleTransactionLedgers/Queries/GetTransactionsByDateRange",
+      "OrderNo": 293,
+      "ParentName": "FinanceSettlementModuleQueries"
+    },
+    {
+      "Key": "OrderManagementModule_OrderManagementModule",
+      "Name": "OrderManagementModule",
+      "Text": "OrderManagementModule",
+      "Tooltip": "OrderManagementModule",
+      "ActionName": "",
+      "OrderNo": 294,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "OrderManagementModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/OrderManagementModuleAuditLogs/List",
+      "OrderNo": 294,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "OrderManagementModule_Orders",
+      "Name": "Orders",
+      "Text": "Orders",
+      "Tooltip": "Orders",
+      "ActionName": "/OrderManagementModuleOrders/List",
+      "OrderNo": 295,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetByCustomerAndStatus",
+      "Name": "OrdersGetByCustomerAndStatus",
+      "Text": "OrdersGetByCustomerAndStatus",
+      "Tooltip": "Orders GetByCustomerAndStatus",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetByCustomerAndStatus",
+      "OrderNo": 296,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetByCustomerId",
+      "Name": "OrdersGetByCustomerId",
+      "Text": "OrdersGetByCustomerId",
+      "Tooltip": "Orders GetByCustomerId",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetByCustomerId",
+      "OrderNo": 297,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetByDateRange",
+      "Name": "OrdersGetByDateRange",
+      "Text": "OrdersGetByDateRange",
+      "Tooltip": "Orders GetByDateRange",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetByDateRange",
+      "OrderNo": 298,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetByOrderNumber",
+      "Name": "OrdersGetByOrderNumber",
+      "Text": "OrdersGetByOrderNumber",
+      "Tooltip": "Orders GetByOrderNumber",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetByOrderNumber",
+      "OrderNo": 299,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetBySellerAndStatus",
+      "Name": "OrdersGetBySellerAndStatus",
+      "Text": "OrdersGetBySellerAndStatus",
+      "Tooltip": "Orders GetBySellerAndStatus",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetBySellerAndStatus",
+      "OrderNo": 300,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetBySellerId",
+      "Name": "OrdersGetBySellerId",
+      "Text": "OrdersGetBySellerId",
+      "Tooltip": "Orders GetBySellerId",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetBySellerId",
+      "OrderNo": 301,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetByStatus",
+      "Name": "OrdersGetByStatus",
+      "Text": "OrdersGetByStatus",
+      "Tooltip": "Orders GetByStatus",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetByStatus",
+      "OrderNo": 302,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetMonthlyRevenueBySeller",
+      "Name": "OrdersGetMonthlyRevenueBySeller",
+      "Text": "OrdersGetMonthlyRevenueBySeller",
+      "Tooltip": "Orders GetMonthlyRevenueBySeller",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetMonthlyRevenueBySeller",
+      "OrderNo": 303,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Orders_GetOrdersForSettlement",
+      "Name": "OrdersGetOrdersForSettlement",
+      "Text": "OrdersGetOrdersForSettlement",
+      "Tooltip": "Orders GetOrdersForSettlement",
+      "ActionName": "/OrderManagementModuleOrders/Queries/GetOrdersForSettlement",
+      "OrderNo": 304,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "OrderManagementModule_OrderItems",
+      "Name": "OrderItems",
+      "Text": "OrderItems",
+      "Tooltip": "OrderItems",
+      "ActionName": "/OrderManagementModuleOrderItems/List",
+      "OrderNo": 305,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_OrderItems_GetByOrderId",
+      "Name": "OrderItemsGetByOrderId",
+      "Text": "OrderItemsGetByOrderId",
+      "Tooltip": "OrderItems GetByOrderId",
+      "ActionName": "/OrderManagementModuleOrderItems/Queries/GetByOrderId",
+      "OrderNo": 306,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "OrderManagementModule_OrderStatusHistories",
+      "Name": "OrderStatusHistories",
+      "Text": "OrderStatusHistories",
+      "Tooltip": "OrderStatusHistories",
+      "ActionName": "/OrderManagementModuleOrderStatusHistories/List",
+      "OrderNo": 307,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_OrderStatusHistories_GetByOrderId",
+      "Name": "OrderStatusHistoriesGetByOrderId",
+      "Text": "OrderStatusHistoriesGetByOrderId",
+      "Tooltip": "OrderStatusHistories GetByOrderId",
+      "ActionName": "/OrderManagementModuleOrderStatusHistories/Queries/GetByOrderId",
+      "OrderNo": 308,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "OrderManagementModule_OrderStatusManagers",
+      "Name": "OrderStatusManagers",
+      "Text": "OrderStatusManagers",
+      "Tooltip": "OrderStatusManagers",
+      "ActionName": "/OrderManagementModuleOrderStatusManagers/List",
+      "OrderNo": 309,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "OrderManagementModule_ReturnRequests",
+      "Name": "ReturnRequests",
+      "Text": "ReturnRequests",
+      "Tooltip": "ReturnRequests",
+      "ActionName": "/OrderManagementModuleReturnRequests/List",
+      "OrderNo": 310,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_ReturnRequests_GetByOrderId",
+      "Name": "ReturnRequestsGetByOrderId",
+      "Text": "ReturnRequestsGetByOrderId",
+      "Tooltip": "ReturnRequests GetByOrderId",
+      "ActionName": "/OrderManagementModuleReturnRequests/Queries/GetByOrderId",
+      "OrderNo": 311,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_ReturnRequests_GetPendingReturnsBySeller",
+      "Name": "ReturnRequestsGetPendingReturnsBySeller",
+      "Text": "ReturnRequestsGetPendingReturnsBySeller",
+      "Tooltip": "ReturnRequests GetPendingReturnsBySeller",
+      "ActionName": "/OrderManagementModuleReturnRequests/Queries/GetPendingReturnsBySeller",
+      "OrderNo": 312,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_ReturnRequests_GetReturnsBySeller",
+      "Name": "ReturnRequestsGetReturnsBySeller",
+      "Text": "ReturnRequestsGetReturnsBySeller",
+      "Tooltip": "ReturnRequests GetReturnsBySeller",
+      "ActionName": "/OrderManagementModuleReturnRequests/Queries/GetReturnsBySeller",
+      "OrderNo": 313,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_ReturnRequests_GetReturnsBySellerAndStatus",
+      "Name": "ReturnRequestsGetReturnsBySellerAndStatus",
+      "Text": "ReturnRequestsGetReturnsBySellerAndStatus",
+      "Tooltip": "ReturnRequests GetReturnsBySellerAndStatus",
+      "ActionName": "/OrderManagementModuleReturnRequests/Queries/GetReturnsBySellerAndStatus",
+      "OrderNo": 314,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "OrderManagementModule_Shipments",
+      "Name": "Shipments",
+      "Text": "Shipments",
+      "Tooltip": "Shipments",
+      "ActionName": "/OrderManagementModuleShipments/List",
+      "OrderNo": 315,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Shipments_GetByOrderId",
+      "Name": "ShipmentsGetByOrderId",
+      "Text": "ShipmentsGetByOrderId",
+      "Tooltip": "Shipments GetByOrderId",
+      "ActionName": "/OrderManagementModuleShipments/Queries/GetByOrderId",
+      "OrderNo": 316,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_Shipments_GetByTrackingNumber",
+      "Name": "ShipmentsGetByTrackingNumber",
+      "Text": "ShipmentsGetByTrackingNumber",
+      "Tooltip": "Shipments GetByTrackingNumber",
+      "ActionName": "/OrderManagementModuleShipments/Queries/GetByTrackingNumber",
+      "OrderNo": 317,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "OrderManagementModule_ShippingMethods",
+      "Name": "ShippingMethods",
+      "Text": "ShippingMethods",
+      "Tooltip": "ShippingMethods",
+      "ActionName": "/OrderManagementModuleShippingMethods/List",
+      "OrderNo": 318,
+      "ParentName": "OrderManagementModule"
+    },
+    {
+      "Key": "Queries_OrderManagementModule_ShippingMethods_GetActive",
+      "Name": "ShippingMethodsGetActive",
+      "Text": "ShippingMethodsGetActive",
+      "Tooltip": "ShippingMethods GetActive",
+      "ActionName": "/OrderManagementModuleShippingMethods/Queries/GetActive",
+      "OrderNo": 319,
+      "ParentName": "OrderManagementModuleQueries"
+    },
+    {
+      "Key": "PricingEngineModule_PricingEngineModule",
+      "Name": "PricingEngineModule",
+      "Text": "PricingEngineModule",
+      "Tooltip": "PricingEngineModule",
+      "ActionName": "",
+      "OrderNo": 320,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "PricingEngineModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/PricingEngineModuleAuditLogs/List",
+      "OrderNo": 320,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "PricingEngineModule_CampaignApplicabilities",
+      "Name": "CampaignApplicabilities",
+      "Text": "CampaignApplicabilities",
+      "Tooltip": "CampaignApplicabilities",
+      "ActionName": "/PricingEngineModuleCampaignApplicabilities/List",
+      "OrderNo": 321,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_CampaignApplicabilities_GetByCampaignId",
+      "Name": "CampaignApplicabilitiesGetByCampaignId",
+      "Text": "CampaignApplicabilitiesGetByCampaignId",
+      "Tooltip": "CampaignApplicabilities GetByCampaignId",
+      "ActionName": "/PricingEngineModuleCampaignApplicabilities/Queries/GetByCampaignId",
+      "OrderNo": 322,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "PricingEngineModule_CategoryCommissionOverrides",
+      "Name": "CategoryCommissionOverrides",
+      "Text": "CategoryCommissionOverrides",
+      "Tooltip": "CategoryCommissionOverrides",
+      "ActionName": "/PricingEngineModuleCategoryCommissionOverrides/List",
+      "OrderNo": 323,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_CategoryCommissionOverrides_GetByCategoryId",
+      "Name": "CategoryCommissionOverridesGetByCategoryId",
+      "Text": "CategoryCommissionOverridesGetByCategoryId",
+      "Tooltip": "CategoryCommissionOverrides GetByCategoryId",
+      "ActionName": "/PricingEngineModuleCategoryCommissionOverrides/Queries/GetByCategoryId",
+      "OrderNo": 324,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "PricingEngineModule_CommissionModels",
+      "Name": "CommissionModels",
+      "Text": "CommissionModels",
+      "Tooltip": "CommissionModels",
+      "ActionName": "/PricingEngineModuleCommissionModels/List",
+      "OrderNo": 325,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_CommissionModels_GetActive",
+      "Name": "CommissionModelsGetActive",
+      "Text": "CommissionModelsGetActive",
+      "Tooltip": "CommissionModels GetActive",
+      "ActionName": "/PricingEngineModuleCommissionModels/Queries/GetActive",
+      "OrderNo": 326,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_CommissionModels_GetByActive",
+      "Name": "CommissionModelsGetByActive",
+      "Text": "CommissionModelsGetByActive",
+      "Tooltip": "CommissionModels GetByActive",
+      "ActionName": "/PricingEngineModuleCommissionModels/Queries/GetByActive",
+      "OrderNo": 327,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_CommissionModels_GetByName",
+      "Name": "CommissionModelsGetByName",
+      "Text": "CommissionModelsGetByName",
+      "Tooltip": "CommissionModels GetByName",
+      "ActionName": "/PricingEngineModuleCommissionModels/Queries/GetByName",
+      "OrderNo": 328,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "PricingEngineModule_CommissionRules",
+      "Name": "CommissionRules",
+      "Text": "CommissionRules",
+      "Tooltip": "CommissionRules",
+      "ActionName": "/PricingEngineModuleCommissionRules/List",
+      "OrderNo": 329,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_CommissionRules_GetActiveRulesByModel",
+      "Name": "CommissionRulesGetActiveRulesByModel",
+      "Text": "CommissionRulesGetActiveRulesByModel",
+      "Tooltip": "CommissionRules GetActiveRulesByModel",
+      "ActionName": "/PricingEngineModuleCommissionRules/Queries/GetActiveRulesByModel",
+      "OrderNo": 330,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_CommissionRules_GetByModelId",
+      "Name": "CommissionRulesGetByModelId",
+      "Text": "CommissionRulesGetByModelId",
+      "Tooltip": "CommissionRules GetByModelId",
+      "ActionName": "/PricingEngineModuleCommissionRules/Queries/GetByModelId",
+      "OrderNo": 331,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "PricingEngineModule_PromotionalCampaigns",
+      "Name": "PromotionalCampaigns",
+      "Text": "PromotionalCampaigns",
+      "Tooltip": "PromotionalCampaigns",
+      "ActionName": "/PricingEngineModulePromotionalCampaigns/List",
+      "OrderNo": 332,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_PromotionalCampaigns_GetActiveCampaigns",
+      "Name": "PromotionalCampaignsGetActiveCampaigns",
+      "Text": "PromotionalCampaignsGetActiveCampaigns",
+      "Tooltip": "PromotionalCampaigns GetActiveCampaigns",
+      "ActionName": "/PricingEngineModulePromotionalCampaigns/Queries/GetActiveCampaigns",
+      "OrderNo": 333,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_PromotionalCampaigns_GetByActive",
+      "Name": "PromotionalCampaignsGetByActive",
+      "Text": "PromotionalCampaignsGetByActive",
+      "Tooltip": "PromotionalCampaigns GetByActive",
+      "ActionName": "/PricingEngineModulePromotionalCampaigns/Queries/GetByActive",
+      "OrderNo": 334,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_PromotionalCampaigns_GetCampaignsInDateRange",
+      "Name": "PromotionalCampaignsGetCampaignsInDateRange",
+      "Text": "PromotionalCampaignsGetCampaignsInDateRange",
+      "Tooltip": "PromotionalCampaigns GetCampaignsInDateRange",
+      "ActionName": "/PricingEngineModulePromotionalCampaigns/Queries/GetCampaignsInDateRange",
+      "OrderNo": 335,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "PricingEngineModule_SellerCommissionAssignments",
+      "Name": "SellerCommissionAssignments",
+      "Text": "SellerCommissionAssignments",
+      "Tooltip": "SellerCommissionAssignments",
+      "ActionName": "/PricingEngineModuleSellerCommissionAssignments/List",
+      "OrderNo": 336,
+      "ParentName": "PricingEngineModule"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_SellerCommissionAssignments_GetByModelId",
+      "Name": "SellerCommissionAssignmentsGetByModelId",
+      "Text": "SellerCommissionAssignmentsGetByModelId",
+      "Tooltip": "SellerCommissionAssignments GetByModelId",
+      "ActionName": "/PricingEngineModuleSellerCommissionAssignments/Queries/GetByModelId",
+      "OrderNo": 337,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "Queries_PricingEngineModule_SellerCommissionAssignments_GetBySellerId",
+      "Name": "SellerCommissionAssignmentsGetBySellerId",
+      "Text": "SellerCommissionAssignmentsGetBySellerId",
+      "Tooltip": "SellerCommissionAssignments GetBySellerId",
+      "ActionName": "/PricingEngineModuleSellerCommissionAssignments/Queries/GetBySellerId",
+      "OrderNo": 338,
+      "ParentName": "PricingEngineModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_ProductCatalogModule",
+      "Name": "ProductCatalogModule",
+      "Text": "ProductCatalogModule",
+      "Tooltip": "ProductCatalogModule",
+      "ActionName": "",
+      "OrderNo": 339,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "ProductCatalogModule_AttributeDefinitions",
+      "Name": "AttributeDefinitions",
+      "Text": "AttributeDefinitions",
+      "Tooltip": "AttributeDefinitions",
+      "ActionName": "/ProductCatalogModuleAttributeDefinitions/List",
+      "OrderNo": 339,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_AttributeDefinitions_GetByCode",
+      "Name": "AttributeDefinitionsGetByCode",
+      "Text": "AttributeDefinitionsGetByCode",
+      "Tooltip": "AttributeDefinitions GetByCode",
+      "ActionName": "/ProductCatalogModuleAttributeDefinitions/Queries/GetByCode",
+      "OrderNo": 340,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_AttributeValues",
+      "Name": "AttributeValues",
+      "Text": "AttributeValues",
+      "Tooltip": "AttributeValues",
+      "ActionName": "/ProductCatalogModuleAttributeValues/List",
+      "OrderNo": 341,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_AttributeValues_GetByAttributeId",
+      "Name": "AttributeValuesGetByAttributeId",
+      "Text": "AttributeValuesGetByAttributeId",
+      "Tooltip": "AttributeValues GetByAttributeId",
+      "ActionName": "/ProductCatalogModuleAttributeValues/Queries/GetByAttributeId",
+      "OrderNo": 342,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/ProductCatalogModuleAuditLogs/List",
+      "OrderNo": 343,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "ProductCatalogModule_Brands",
+      "Name": "Brands",
+      "Text": "Brands",
+      "Tooltip": "Brands",
+      "ActionName": "/ProductCatalogModuleBrands/List",
+      "OrderNo": 344,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Brands_GetActive",
+      "Name": "BrandsGetActive",
+      "Text": "BrandsGetActive",
+      "Tooltip": "Brands GetActive",
+      "ActionName": "/ProductCatalogModuleBrands/Queries/GetActive",
+      "OrderNo": 345,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Brands_SearchByName",
+      "Name": "BrandsSearchByName",
+      "Text": "BrandsSearchByName",
+      "Tooltip": "Brands SearchByName",
+      "ActionName": "/ProductCatalogModuleBrands/Queries/SearchByName",
+      "OrderNo": 346,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_Categories",
+      "Name": "Categories",
+      "Text": "Categories",
+      "Tooltip": "Categories",
+      "ActionName": "/ProductCatalogModuleCategories/List",
+      "OrderNo": 347,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Categories_GetActive",
+      "Name": "CategoriesGetActive",
+      "Text": "CategoriesGetActive",
+      "Tooltip": "Categories GetActive",
+      "ActionName": "/ProductCatalogModuleCategories/Queries/GetActive",
+      "OrderNo": 348,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Categories_GetBySlug",
+      "Name": "CategoriesGetBySlug",
+      "Text": "CategoriesGetBySlug",
+      "Tooltip": "Categories GetBySlug",
+      "ActionName": "/ProductCatalogModuleCategories/Queries/GetBySlug",
+      "OrderNo": 349,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Categories_GetSubCategories",
+      "Name": "CategoriesGetSubCategories",
+      "Text": "CategoriesGetSubCategories",
+      "Tooltip": "Categories GetSubCategories",
+      "ActionName": "/ProductCatalogModuleCategories/Queries/GetSubCategories",
+      "OrderNo": 350,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_Products",
+      "Name": "Products",
+      "Text": "Products",
+      "Tooltip": "Products",
+      "ActionName": "/ProductCatalogModuleProducts/List",
+      "OrderNo": 351,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Products_GetActiveBySeller",
+      "Name": "ProductsGetActiveBySeller",
+      "Text": "ProductsGetActiveBySeller",
+      "Tooltip": "Products GetActiveBySeller",
+      "ActionName": "/ProductCatalogModuleProducts/Queries/GetActiveBySeller",
+      "OrderNo": 352,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Products_GetBySku",
+      "Name": "ProductsGetBySku",
+      "Text": "ProductsGetBySku",
+      "Tooltip": "Products GetBySku",
+      "ActionName": "/ProductCatalogModuleProducts/Queries/GetBySku",
+      "OrderNo": 353,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Products_GetCountByStatus",
+      "Name": "ProductsGetCountByStatus",
+      "Text": "ProductsGetCountByStatus",
+      "Tooltip": "Products GetCountByStatus",
+      "ActionName": "/ProductCatalogModuleProducts/Queries/GetCountByStatus",
+      "OrderNo": 354,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Products_GetFeatured",
+      "Name": "ProductsGetFeatured",
+      "Text": "ProductsGetFeatured",
+      "Tooltip": "Products GetFeatured",
+      "ActionName": "/ProductCatalogModuleProducts/Queries/GetFeatured",
+      "OrderNo": 355,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Products_GetPendingApproval",
+      "Name": "ProductsGetPendingApproval",
+      "Text": "ProductsGetPendingApproval",
+      "Tooltip": "Products GetPendingApproval",
+      "ActionName": "/ProductCatalogModuleProducts/Queries/GetPendingApproval",
+      "OrderNo": 356,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Products_GetProductsWithDetails",
+      "Name": "ProductsGetProductsWithDetails",
+      "Text": "ProductsGetProductsWithDetails",
+      "Tooltip": "Products GetProductsWithDetails",
+      "ActionName": "/ProductCatalogModuleProducts/Queries/GetProductsWithDetails",
+      "OrderNo": 357,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_Products_SearchProducts",
+      "Name": "ProductsSearchProducts",
+      "Text": "ProductsSearchProducts",
+      "Tooltip": "Products SearchProducts",
+      "ActionName": "/ProductCatalogModuleProducts/Queries/SearchProducts",
+      "OrderNo": 358,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_ProductCategories",
+      "Name": "ProductCategories",
+      "Text": "ProductCategories",
+      "Tooltip": "ProductCategories",
+      "ActionName": "/ProductCatalogModuleProductCategories/List",
+      "OrderNo": 359,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_ProductCategories_GetByCategoryId",
+      "Name": "ProductCategoriesGetByCategoryId",
+      "Text": "ProductCategoriesGetByCategoryId",
+      "Tooltip": "ProductCategories GetByCategoryId",
+      "ActionName": "/ProductCatalogModuleProductCategories/Queries/GetByCategoryId",
+      "OrderNo": 360,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_ProductCategories_GetByProductId",
+      "Name": "ProductCategoriesGetByProductId",
+      "Text": "ProductCategoriesGetByProductId",
+      "Tooltip": "ProductCategories GetByProductId",
+      "ActionName": "/ProductCatalogModuleProductCategories/Queries/GetByProductId",
+      "OrderNo": 361,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_ProductVariants",
+      "Name": "ProductVariants",
+      "Text": "ProductVariants",
+      "Tooltip": "ProductVariants",
+      "ActionName": "/ProductCatalogModuleProductVariants/List",
+      "OrderNo": 362,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_ProductVariants_GetActiveByProductId",
+      "Name": "ProductVariantsGetActiveByProductId",
+      "Text": "ProductVariantsGetActiveByProductId",
+      "Tooltip": "ProductVariants GetActiveByProductId",
+      "ActionName": "/ProductCatalogModuleProductVariants/Queries/GetActiveByProductId",
+      "OrderNo": 363,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_ProductVariants_GetByProductId",
+      "Name": "ProductVariantsGetByProductId",
+      "Text": "ProductVariantsGetByProductId",
+      "Tooltip": "ProductVariants GetByProductId",
+      "ActionName": "/ProductCatalogModuleProductVariants/Queries/GetByProductId",
+      "OrderNo": 364,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_ProductVariants_GetLowStockVariants",
+      "Name": "ProductVariantsGetLowStockVariants",
+      "Text": "ProductVariantsGetLowStockVariants",
+      "Tooltip": "ProductVariants GetLowStockVariants",
+      "ActionName": "/ProductCatalogModuleProductVariants/Queries/GetLowStockVariants",
+      "OrderNo": 365,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "ProductCatalogModule_ProductVariantAttributes",
+      "Name": "ProductVariantAttributes",
+      "Text": "ProductVariantAttributes",
+      "Tooltip": "ProductVariantAttributes",
+      "ActionName": "/ProductCatalogModuleProductVariantAttributes/List",
+      "OrderNo": 366,
+      "ParentName": "ProductCatalogModule"
+    },
+    {
+      "Key": "Queries_ProductCatalogModule_ProductVariantAttributes_GetByVariantId",
+      "Name": "ProductVariantAttributesGetByVariantId",
+      "Text": "ProductVariantAttributesGetByVariantId",
+      "Tooltip": "ProductVariantAttributes GetByVariantId",
+      "ActionName": "/ProductCatalogModuleProductVariantAttributes/Queries/GetByVariantId",
+      "OrderNo": 367,
+      "ParentName": "ProductCatalogModuleQueries"
+    },
+    {
+      "Key": "SellerManagementModule_SellerManagementModule",
+      "Name": "SellerManagementModule",
+      "Text": "SellerManagementModule",
+      "Tooltip": "SellerManagementModule",
+      "ActionName": "",
+      "OrderNo": 368,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "SellerManagementModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/SellerManagementModuleAuditLogs/List",
+      "OrderNo": 368,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "SellerManagementModule_Sellers",
+      "Name": "Sellers",
+      "Text": "Sellers",
+      "Tooltip": "Sellers",
+      "ActionName": "/SellerManagementModuleSellers/List",
+      "OrderNo": 369,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_Sellers_GetByStatus",
+      "Name": "SellersGetByStatus",
+      "Text": "SellersGetByStatus",
+      "Tooltip": "Sellers GetByStatus",
+      "ActionName": "/SellerManagementModuleSellers/Queries/GetByStatus",
+      "OrderNo": 370,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_Sellers_GetByUserId",
+      "Name": "SellersGetByUserId",
+      "Text": "SellersGetByUserId",
+      "Tooltip": "Sellers GetByUserId",
+      "ActionName": "/SellerManagementModuleSellers/Queries/GetByUserId",
+      "OrderNo": 371,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_Sellers_GetPendingVerificationCount",
+      "Name": "SellersGetPendingVerificationCount",
+      "Text": "SellersGetPendingVerificationCount",
+      "Tooltip": "Sellers GetPendingVerificationCount",
+      "ActionName": "/SellerManagementModuleSellers/Queries/GetPendingVerificationCount",
+      "OrderNo": 372,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_Sellers_SearchByCompanyName",
+      "Name": "SellersSearchByCompanyName",
+      "Text": "SellersSearchByCompanyName",
+      "Tooltip": "Sellers SearchByCompanyName",
+      "ActionName": "/SellerManagementModuleSellers/Queries/SearchByCompanyName",
+      "OrderNo": 373,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "SellerManagementModule_SellerBankAccounts",
+      "Name": "SellerBankAccounts",
+      "Text": "SellerBankAccounts",
+      "Tooltip": "SellerBankAccounts",
+      "ActionName": "/SellerManagementModuleSellerBankAccounts/List",
+      "OrderNo": 374,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerBankAccounts_GetBySellerId",
+      "Name": "SellerBankAccountsGetBySellerId",
+      "Text": "SellerBankAccountsGetBySellerId",
+      "Tooltip": "SellerBankAccounts GetBySellerId",
+      "ActionName": "/SellerManagementModuleSellerBankAccounts/Queries/GetBySellerId",
+      "OrderNo": 375,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerBankAccounts_GetDefaultBySellerId",
+      "Name": "SellerBankAccountsGetDefaultBySellerId",
+      "Text": "SellerBankAccountsGetDefaultBySellerId",
+      "Tooltip": "SellerBankAccounts GetDefaultBySellerId",
+      "ActionName": "/SellerManagementModuleSellerBankAccounts/Queries/GetDefaultBySellerId",
+      "OrderNo": 376,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "SellerManagementModule_SellerDocuments",
+      "Name": "SellerDocuments",
+      "Text": "SellerDocuments",
+      "Tooltip": "SellerDocuments",
+      "ActionName": "/SellerManagementModuleSellerDocuments/List",
+      "OrderNo": 377,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerDocuments_GetBySellerId",
+      "Name": "SellerDocumentsGetBySellerId",
+      "Text": "SellerDocumentsGetBySellerId",
+      "Tooltip": "SellerDocuments GetBySellerId",
+      "ActionName": "/SellerManagementModuleSellerDocuments/Queries/GetBySellerId",
+      "OrderNo": 378,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerDocuments_GetByStatus",
+      "Name": "SellerDocumentsGetByStatus",
+      "Text": "SellerDocumentsGetByStatus",
+      "Tooltip": "SellerDocuments GetByStatus",
+      "ActionName": "/SellerManagementModuleSellerDocuments/Queries/GetByStatus",
+      "OrderNo": 379,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerDocuments_GetPendingDocuments",
+      "Name": "SellerDocumentsGetPendingDocuments",
+      "Text": "SellerDocumentsGetPendingDocuments",
+      "Tooltip": "SellerDocuments GetPendingDocuments",
+      "ActionName": "/SellerManagementModuleSellerDocuments/Queries/GetPendingDocuments",
+      "OrderNo": 380,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "SellerManagementModule_SellerPerformanceReviews",
+      "Name": "SellerPerformanceReviews",
+      "Text": "SellerPerformanceReviews",
+      "Tooltip": "SellerPerformanceReviews",
+      "ActionName": "/SellerManagementModuleSellerPerformanceReviews/List",
+      "OrderNo": 381,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerPerformanceReviews_GetBySellerId",
+      "Name": "SellerPerformanceReviewsGetBySellerId",
+      "Text": "SellerPerformanceReviewsGetBySellerId",
+      "Tooltip": "SellerPerformanceReviews GetBySellerId",
+      "ActionName": "/SellerManagementModuleSellerPerformanceReviews/Queries/GetBySellerId",
+      "OrderNo": 382,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerPerformanceReviews_GetSellerAverageRating",
+      "Name": "SellerPerformanceReviewsGetSellerAverageRating",
+      "Text": "SellerPerformanceReviewsGetSellerAverageRating",
+      "Tooltip": "SellerPerformanceReviews GetSellerAverageRating",
+      "ActionName": "/SellerManagementModuleSellerPerformanceReviews/Queries/GetSellerAverageRating",
+      "OrderNo": 383,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "SellerManagementModule_SellerTiers",
+      "Name": "SellerTiers",
+      "Text": "SellerTiers",
+      "Tooltip": "SellerTiers",
+      "ActionName": "/SellerManagementModuleSellerTiers/List",
+      "OrderNo": 384,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_SellerTiers_GetByName",
+      "Name": "SellerTiersGetByName",
+      "Text": "SellerTiersGetByName",
+      "Tooltip": "SellerTiers GetByName",
+      "ActionName": "/SellerManagementModuleSellerTiers/Queries/GetByName",
+      "OrderNo": 385,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "SellerManagementModule_Stores",
+      "Name": "Stores",
+      "Text": "Stores",
+      "Tooltip": "Stores",
+      "ActionName": "/SellerManagementModuleStores/List",
+      "OrderNo": 386,
+      "ParentName": "SellerManagementModule"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_Stores_GetActiveStores",
+      "Name": "StoresGetActiveStores",
+      "Text": "StoresGetActiveStores",
+      "Tooltip": "Stores GetActiveStores",
+      "ActionName": "/SellerManagementModuleStores/Queries/GetActiveStores",
+      "OrderNo": 387,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_Stores_GetBySellerId",
+      "Name": "StoresGetBySellerId",
+      "Text": "StoresGetBySellerId",
+      "Tooltip": "Stores GetBySellerId",
+      "ActionName": "/SellerManagementModuleStores/Queries/GetBySellerId",
+      "OrderNo": 388,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "Queries_SellerManagementModule_Stores_GetBySlug",
+      "Name": "StoresGetBySlug",
+      "Text": "StoresGetBySlug",
+      "Tooltip": "Stores GetBySlug",
+      "ActionName": "/SellerManagementModuleStores/Queries/GetBySlug",
+      "OrderNo": 389,
+      "ParentName": "SellerManagementModuleQueries"
+    },
+    {
+      "Key": "SmsModule_SmsModule",
+      "Name": "SmsModule",
+      "Text": "SmsModule",
+      "Tooltip": "SmsModule",
+      "ActionName": "",
+      "OrderNo": 390,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "SmsModule_Delivery",
+      "Name": "Delivery",
+      "Text": "Delivery",
+      "Tooltip": "Provider status and test message",
+      "ActionName": "/SmsModuleDelivery/List",
+      "OrderNo": 390,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "SmsModule_AuditLogs",
+      "Name": "AuditLogs",
+      "Text": "AuditLogs",
+      "Tooltip": "AuditLogs",
+      "ActionName": "/SmsModuleAuditLogs/List",
+      "OrderNo": 391,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "SmsModule_BlackLists",
+      "Name": "BlackLists",
+      "Text": "BlackLists",
+      "Tooltip": "BlackLists",
+      "ActionName": "/SmsModuleBlackLists/List",
+      "OrderNo": 392,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_BlackLists_ExistsByRecipient",
+      "Name": "BlackListsExistsByRecipient",
+      "Text": "BlackListsExistsByRecipient",
+      "Tooltip": "BlackLists ExistsByRecipient",
+      "ActionName": "/SmsModuleBlackLists/Queries/ExistsByRecipient",
+      "OrderNo": 393,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_BlackLists_GetBlacklistCount",
+      "Name": "BlackListsGetBlacklistCount",
+      "Text": "BlackListsGetBlacklistCount",
+      "Tooltip": "BlackLists GetBlacklistCount",
+      "ActionName": "/SmsModuleBlackLists/Queries/GetBlacklistCount",
+      "OrderNo": 394,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_BlackLists_GetByRecipient",
+      "Name": "BlackListsGetByRecipient",
+      "Text": "BlackListsGetByRecipient",
+      "Tooltip": "BlackLists GetByRecipient",
+      "ActionName": "/SmsModuleBlackLists/Queries/GetByRecipient",
+      "OrderNo": 395,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_Campaigns",
+      "Name": "Campaigns",
+      "Text": "Campaigns",
+      "Tooltip": "Campaigns",
+      "ActionName": "/SmsModuleCampaigns/List",
+      "OrderNo": 396,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_Campaigns_ExistsByName",
+      "Name": "CampaignsExistsByName",
+      "Text": "CampaignsExistsByName",
+      "Tooltip": "Campaigns ExistsByName",
+      "ActionName": "/SmsModuleCampaigns/Queries/ExistsByName",
+      "OrderNo": 397,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Campaigns_GetActiveCampaigns",
+      "Name": "CampaignsGetActiveCampaigns",
+      "Text": "CampaignsGetActiveCampaigns",
+      "Tooltip": "Campaigns GetActiveCampaigns",
+      "ActionName": "/SmsModuleCampaigns/Queries/GetActiveCampaigns",
+      "OrderNo": 398,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Campaigns_GetByName",
+      "Name": "CampaignsGetByName",
+      "Text": "CampaignsGetByName",
+      "Tooltip": "Campaigns GetByName",
+      "ActionName": "/SmsModuleCampaigns/Queries/GetByName",
+      "OrderNo": 399,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Campaigns_GetCampaignsCount",
+      "Name": "CampaignsGetCampaignsCount",
+      "Text": "CampaignsGetCampaignsCount",
+      "Tooltip": "Campaigns GetCampaignsCount",
+      "ActionName": "/SmsModuleCampaigns/Queries/GetCampaignsCount",
+      "OrderNo": 400,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_Messages",
+      "Name": "Messages",
+      "Text": "Messages",
+      "Tooltip": "Messages",
+      "ActionName": "/SmsModuleMessages/List",
+      "OrderNo": 401,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_Messages_GetByCampaign",
+      "Name": "MessagesGetByCampaign",
+      "Text": "MessagesGetByCampaign",
+      "Tooltip": "Messages GetByCampaign",
+      "ActionName": "/SmsModuleMessages/Queries/GetByCampaign",
+      "OrderNo": 402,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Messages_GetByStatus",
+      "Name": "MessagesGetByStatus",
+      "Text": "MessagesGetByStatus",
+      "Tooltip": "Messages GetByStatus",
+      "ActionName": "/SmsModuleMessages/Queries/GetByStatus",
+      "OrderNo": 403,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Messages_GetMessagesCount",
+      "Name": "MessagesGetMessagesCount",
+      "Text": "MessagesGetMessagesCount",
+      "Tooltip": "Messages GetMessagesCount",
+      "ActionName": "/SmsModuleMessages/Queries/GetMessagesCount",
+      "OrderNo": 404,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Messages_GetMessagesWithCampaign",
+      "Name": "MessagesGetMessagesWithCampaign",
+      "Text": "MessagesGetMessagesWithCampaign",
+      "Tooltip": "Messages GetMessagesWithCampaign",
+      "ActionName": "/SmsModuleMessages/Queries/GetMessagesWithCampaign",
+      "OrderNo": 405,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Messages_GetPendingMessages",
+      "Name": "MessagesGetPendingMessages",
+      "Text": "MessagesGetPendingMessages",
+      "Tooltip": "Messages GetPendingMessages",
+      "ActionName": "/SmsModuleMessages/Queries/GetPendingMessages",
+      "OrderNo": 406,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_MessageLogs",
+      "Name": "MessageLogs",
+      "Text": "MessageLogs",
+      "Tooltip": "MessageLogs",
+      "ActionName": "/SmsModuleMessageLogs/List",
+      "OrderNo": 407,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageLogs_GetByCampaign",
+      "Name": "MessageLogsGetByCampaign",
+      "Text": "MessageLogsGetByCampaign",
+      "Tooltip": "MessageLogs GetByCampaign",
+      "ActionName": "/SmsModuleMessageLogs/Queries/GetByCampaign",
+      "OrderNo": 408,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageLogs_GetByMessage",
+      "Name": "MessageLogsGetByMessage",
+      "Text": "MessageLogsGetByMessage",
+      "Tooltip": "MessageLogs GetByMessage",
+      "ActionName": "/SmsModuleMessageLogs/Queries/GetByMessage",
+      "OrderNo": 409,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageLogs_GetBySender",
+      "Name": "MessageLogsGetBySender",
+      "Text": "MessageLogsGetBySender",
+      "Tooltip": "MessageLogs GetBySender",
+      "ActionName": "/SmsModuleMessageLogs/Queries/GetBySender",
+      "OrderNo": 410,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageLogs_GetByStatus",
+      "Name": "MessageLogsGetByStatus",
+      "Text": "MessageLogsGetByStatus",
+      "Tooltip": "MessageLogs GetByStatus",
+      "ActionName": "/SmsModuleMessageLogs/Queries/GetByStatus",
+      "OrderNo": 411,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageLogs_GetLogsCount",
+      "Name": "MessageLogsGetLogsCount",
+      "Text": "MessageLogsGetLogsCount",
+      "Tooltip": "MessageLogs GetLogsCount",
+      "ActionName": "/SmsModuleMessageLogs/Queries/GetLogsCount",
+      "OrderNo": 412,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageLogs_GetLogsWithSender",
+      "Name": "MessageLogsGetLogsWithSender",
+      "Text": "MessageLogsGetLogsWithSender",
+      "Tooltip": "MessageLogs GetLogsWithSender",
+      "ActionName": "/SmsModuleMessageLogs/Queries/GetLogsWithSender",
+      "OrderNo": 413,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_MessageQueues",
+      "Name": "MessageQueues",
+      "Text": "MessageQueues",
+      "Tooltip": "MessageQueues",
+      "ActionName": "/SmsModuleMessageQueues/List",
+      "OrderNo": 414,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageQueues_GetByCampaign",
+      "Name": "MessageQueuesGetByCampaign",
+      "Text": "MessageQueuesGetByCampaign",
+      "Tooltip": "MessageQueues GetByCampaign",
+      "ActionName": "/SmsModuleMessageQueues/Queries/GetByCampaign",
+      "OrderNo": 415,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageQueues_GetByStatus",
+      "Name": "MessageQueuesGetByStatus",
+      "Text": "MessageQueuesGetByStatus",
+      "Tooltip": "MessageQueues GetByStatus",
+      "ActionName": "/SmsModuleMessageQueues/Queries/GetByStatus",
+      "OrderNo": 416,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageQueues_GetCampaignQueueDetails",
+      "Name": "MessageQueuesGetCampaignQueueDetails",
+      "Text": "MessageQueuesGetCampaignQueueDetails",
+      "Tooltip": "MessageQueues GetCampaignQueueDetails",
+      "ActionName": "/SmsModuleMessageQueues/Queries/GetCampaignQueueDetails",
+      "OrderNo": 417,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageQueues_GetPendingQueue",
+      "Name": "MessageQueuesGetPendingQueue",
+      "Text": "MessageQueuesGetPendingQueue",
+      "Tooltip": "MessageQueues GetPendingQueue",
+      "ActionName": "/SmsModuleMessageQueues/Queries/GetPendingQueue",
+      "OrderNo": 418,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageQueues_GetQueueCount",
+      "Name": "MessageQueuesGetQueueCount",
+      "Text": "MessageQueuesGetQueueCount",
+      "Tooltip": "MessageQueues GetQueueCount",
+      "ActionName": "/SmsModuleMessageQueues/Queries/GetQueueCount",
+      "OrderNo": 419,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageQueues_GetQueueDetails",
+      "Name": "MessageQueuesGetQueueDetails",
+      "Text": "MessageQueuesGetQueueDetails",
+      "Tooltip": "MessageQueues GetQueueDetails",
+      "ActionName": "/SmsModuleMessageQueues/Queries/GetQueueDetails",
+      "OrderNo": 420,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_MessageTemplates",
+      "Name": "MessageTemplates",
+      "Text": "MessageTemplates",
+      "Tooltip": "MessageTemplates",
+      "ActionName": "/SmsModuleMessageTemplates/List",
+      "OrderNo": 421,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageTemplates_ExistsByName",
+      "Name": "MessageTemplatesExistsByName",
+      "Text": "MessageTemplatesExistsByName",
+      "Tooltip": "MessageTemplates ExistsByName",
+      "ActionName": "/SmsModuleMessageTemplates/Queries/ExistsByName",
+      "OrderNo": 422,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageTemplates_GetByName",
+      "Name": "MessageTemplatesGetByName",
+      "Text": "MessageTemplatesGetByName",
+      "Tooltip": "MessageTemplates GetByName",
+      "ActionName": "/SmsModuleMessageTemplates/Queries/GetByName",
+      "OrderNo": 423,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageTemplates_GetByType",
+      "Name": "MessageTemplatesGetByType",
+      "Text": "MessageTemplatesGetByType",
+      "Tooltip": "MessageTemplates GetByType",
+      "ActionName": "/SmsModuleMessageTemplates/Queries/GetByType",
+      "OrderNo": 424,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_MessageTemplateTranslations",
+      "Name": "MessageTemplateTranslations",
+      "Text": "MessageTemplateTranslations",
+      "Tooltip": "MessageTemplateTranslations",
+      "ActionName": "/SmsModuleMessageTemplateTranslations/List",
+      "OrderNo": 425,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageTemplateTranslations_GetByTemplate",
+      "Name": "MessageTemplateTranslationsGetByTemplate",
+      "Text": "MessageTemplateTranslationsGetByTemplate",
+      "Tooltip": "MessageTemplateTranslations GetByTemplate",
+      "ActionName": "/SmsModuleMessageTemplateTranslations/Queries/GetByTemplate",
+      "OrderNo": 426,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageTemplateTranslations_GetByTemplateAndLanguage",
+      "Name": "MessageTemplateTranslationsGetByTemplateAndLanguage",
+      "Text": "MessageTemplateTranslationsGetByTemplateAndLanguage",
+      "Tooltip": "MessageTemplateTranslations GetByTemplateAndLanguage",
+      "ActionName": "/SmsModuleMessageTemplateTranslations/Queries/GetByTemplateAndLanguage",
+      "OrderNo": 427,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_MessageTemplateTranslations_GetTranslationsWithTemplate",
+      "Name": "MessageTemplateTranslationsGetTranslationsWithTemplate",
+      "Text": "MessageTemplateTranslationsGetTranslationsWithTemplate",
+      "Tooltip": "MessageTemplateTranslations GetTranslationsWithTemplate",
+      "ActionName": "/SmsModuleMessageTemplateTranslations/Queries/GetTranslationsWithTemplate",
+      "OrderNo": 428,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_OtpMessages",
+      "Name": "OtpMessages",
+      "Text": "OtpMessages",
+      "Tooltip": "OtpMessages",
+      "ActionName": "/SmsModuleOtpMessages/List",
+      "OrderNo": 429,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessages_ExistsByDeliveryKey",
+      "Name": "OtpMessagesExistsByDeliveryKey",
+      "Text": "OtpMessagesExistsByDeliveryKey",
+      "Tooltip": "OtpMessages ExistsByDeliveryKey",
+      "ActionName": "/SmsModuleOtpMessages/Queries/ExistsByDeliveryKey",
+      "OrderNo": 430,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessages_GetByStatus",
+      "Name": "OtpMessagesGetByStatus",
+      "Text": "OtpMessagesGetByStatus",
+      "Tooltip": "OtpMessages GetByStatus",
+      "ActionName": "/SmsModuleOtpMessages/Queries/GetByStatus",
+      "OrderNo": 431,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessages_GetByTransaction",
+      "Name": "OtpMessagesGetByTransaction",
+      "Text": "OtpMessagesGetByTransaction",
+      "Tooltip": "OtpMessages GetByTransaction",
+      "ActionName": "/SmsModuleOtpMessages/Queries/GetByTransaction",
+      "OrderNo": 432,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_OtpMessageLogs",
+      "Name": "OtpMessageLogs",
+      "Text": "OtpMessageLogs",
+      "Tooltip": "OtpMessageLogs",
+      "ActionName": "/SmsModuleOtpMessageLogs/List",
+      "OrderNo": 433,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageLogs_GetByOtpMessage",
+      "Name": "OtpMessageLogsGetByOtpMessage",
+      "Text": "OtpMessageLogsGetByOtpMessage",
+      "Tooltip": "OtpMessageLogs GetByOtpMessage",
+      "ActionName": "/SmsModuleOtpMessageLogs/Queries/GetByOtpMessage",
+      "OrderNo": 434,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageLogs_GetBySender",
+      "Name": "OtpMessageLogsGetBySender",
+      "Text": "OtpMessageLogsGetBySender",
+      "Tooltip": "OtpMessageLogs GetBySender",
+      "ActionName": "/SmsModuleOtpMessageLogs/Queries/GetBySender",
+      "OrderNo": 435,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageLogs_GetByStatus",
+      "Name": "OtpMessageLogsGetByStatus",
+      "Text": "OtpMessageLogsGetByStatus",
+      "Tooltip": "OtpMessageLogs GetByStatus",
+      "ActionName": "/SmsModuleOtpMessageLogs/Queries/GetByStatus",
+      "OrderNo": 436,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageLogs_GetByTransaction",
+      "Name": "OtpMessageLogsGetByTransaction",
+      "Text": "OtpMessageLogsGetByTransaction",
+      "Tooltip": "OtpMessageLogs GetByTransaction",
+      "ActionName": "/SmsModuleOtpMessageLogs/Queries/GetByTransaction",
+      "OrderNo": 437,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageLogs_GetOtpLogsWithMessage",
+      "Name": "OtpMessageLogsGetOtpLogsWithMessage",
+      "Text": "OtpMessageLogsGetOtpLogsWithMessage",
+      "Tooltip": "OtpMessageLogs GetOtpLogsWithMessage",
+      "ActionName": "/SmsModuleOtpMessageLogs/Queries/GetOtpLogsWithMessage",
+      "OrderNo": 438,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_OtpMessageQueues",
+      "Name": "OtpMessageQueues",
+      "Text": "OtpMessageQueues",
+      "Tooltip": "OtpMessageQueues",
+      "ActionName": "/SmsModuleOtpMessageQueues/List",
+      "OrderNo": 439,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageQueues_GetByOtpMessage",
+      "Name": "OtpMessageQueuesGetByOtpMessage",
+      "Text": "OtpMessageQueuesGetByOtpMessage",
+      "Tooltip": "OtpMessageQueues GetByOtpMessage",
+      "ActionName": "/SmsModuleOtpMessageQueues/Queries/GetByOtpMessage",
+      "OrderNo": 440,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageQueues_GetByStatus",
+      "Name": "OtpMessageQueuesGetByStatus",
+      "Text": "OtpMessageQueuesGetByStatus",
+      "Tooltip": "OtpMessageQueues GetByStatus",
+      "ActionName": "/SmsModuleOtpMessageQueues/Queries/GetByStatus",
+      "OrderNo": 441,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_OtpMessageQueues_GetPendingQueue",
+      "Name": "OtpMessageQueuesGetPendingQueue",
+      "Text": "OtpMessageQueuesGetPendingQueue",
+      "Tooltip": "OtpMessageQueues GetPendingQueue",
+      "ActionName": "/SmsModuleOtpMessageQueues/Queries/GetPendingQueue",
+      "OrderNo": 442,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_Senders",
+      "Name": "Senders",
+      "Text": "Senders",
+      "Tooltip": "Senders",
+      "ActionName": "/SmsModuleSenders/List",
+      "OrderNo": 443,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_Senders_ExistsByPhone",
+      "Name": "SendersExistsByPhone",
+      "Text": "SendersExistsByPhone",
+      "Tooltip": "Senders ExistsByPhone",
+      "ActionName": "/SmsModuleSenders/Queries/ExistsByPhone",
+      "OrderNo": 444,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Senders_GetActiveSenders",
+      "Name": "SendersGetActiveSenders",
+      "Text": "SendersGetActiveSenders",
+      "Tooltip": "Senders GetActiveSenders",
+      "ActionName": "/SmsModuleSenders/Queries/GetActiveSenders",
+      "OrderNo": 445,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Senders_GetByName",
+      "Name": "SendersGetByName",
+      "Text": "SendersGetByName",
+      "Tooltip": "Senders GetByName",
+      "ActionName": "/SmsModuleSenders/Queries/GetByName",
+      "OrderNo": 446,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Senders_GetByProfile",
+      "Name": "SendersGetByProfile",
+      "Text": "SendersGetByProfile",
+      "Tooltip": "Senders GetByProfile",
+      "ActionName": "/SmsModuleSenders/Queries/GetByProfile",
+      "OrderNo": 447,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_Senders_GetByProvider",
+      "Name": "SendersGetByProvider",
+      "Text": "SendersGetByProvider",
+      "Tooltip": "Senders GetByProvider",
+      "ActionName": "/SmsModuleSenders/Queries/GetByProvider",
+      "OrderNo": 448,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "SmsModule_SenderUsages",
+      "Name": "SenderUsages",
+      "Text": "SenderUsages",
+      "Tooltip": "SenderUsages",
+      "ActionName": "/SmsModuleSenderUsages/List",
+      "OrderNo": 449,
+      "ParentName": "SmsModule"
+    },
+    {
+      "Key": "Queries_SmsModule_SenderUsages_GetBySender",
+      "Name": "SenderUsagesGetBySender",
+      "Text": "SenderUsagesGetBySender",
+      "Tooltip": "SenderUsages GetBySender",
+      "ActionName": "/SmsModuleSenderUsages/Queries/GetBySender",
+      "OrderNo": 450,
+      "ParentName": "SmsModuleQueries"
+    },
+    {
+      "Key": "Queries_SmsModule_SenderUsages_GetUsageWithSender",
+      "Name": "SenderUsagesGetUsageWithSender",
+      "Text": "SenderUsagesGetUsageWithSender",
+      "Tooltip": "SenderUsages GetUsageWithSender",
+      "ActionName": "/SmsModuleSenderUsages/Queries/GetUsageWithSender",
+      "OrderNo": 451,
+      "ParentName": "SmsModuleQueries"
+    }
+  ],
+  "TableComboboxSettings": [
+    {
+      "TableName": "AspNetUser",
+      "IdColumn": "Id",
+      "TextColumns": "Id, FirstName, LastName",
+      "StringFormat": "{0} - {1} {2}"
+    },
+    {
+      "TableName": "ApiKey",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "ApiMethodDefinition",
+      "IdColumn": "Key",
+      "TextColumns": "HttpMethod, UrlPath",
+      "StringFormat": "{0} - {1}"
+    },
+    {
+      "TableName": "AspNetRole",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "KafkaEvent",
+      "IdColumn": "TopicName",
+      "TextColumns": "TopicName",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Module",
+      "IdColumn": "Name",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Model",
+      "IdColumn": "Name",
+      "TextColumns": "Name, ModuleName",
+      "StringFormat": "{0} - {1}"
+    },
+    {
+      "TableName": "PermissionGroup",
+      "IdColumn": "Name",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "PortalPageDefinition",
+      "IdColumn": "Key",
+      "TextColumns": "Key",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Campaign",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Message",
+      "IdColumn": "Id",
+      "TextColumns": "RequestKey",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Sender",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "MessageTemplate",
+      "IdColumn": "Name",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "OtpMessage",
+      "IdColumn": "Id",
+      "TextColumns": "DeliveryKey",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "CommissionModel",
+      "IdColumn": "Id",
+      "TextColumns": "ModelName",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "CommissionRule",
+      "IdColumn": "Id",
+      "TextColumns": "RuleName",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "SellerPayout",
+      "IdColumn": "Id",
+      "TextColumns": "TransactionId",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "PayoutPeriod",
+      "IdColumn": "Id",
+      "TextColumns": "PeriodName",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Order",
+      "IdColumn": "Id",
+      "TextColumns": "OrderNumber",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "OrderItem",
+      "IdColumn": "Id",
+      "TextColumns": "ProductName",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "ShippingMethod",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "PromotionalCampaign",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "AttributeDefinition",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "AttributeValue",
+      "IdColumn": "Id",
+      "TextColumns": "Value",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Brand",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Category",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Product",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "ProductVariant",
+      "IdColumn": "Id",
+      "TextColumns": "Sku",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "Seller",
+      "IdColumn": "Id",
+      "TextColumns": "CompanyName",
+      "StringFormat": "{0}"
+    },
+    {
+      "TableName": "SellerTier",
+      "IdColumn": "Id",
+      "TextColumns": "Name",
+      "StringFormat": "{0}"
+    }
+  ]
+}

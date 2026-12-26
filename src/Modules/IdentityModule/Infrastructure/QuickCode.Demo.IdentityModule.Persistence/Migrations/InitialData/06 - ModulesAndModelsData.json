@@ -1,0 +1,1803 @@
+{
+  "Modules": [
+    {
+      "Name": "IdentityModule",
+      "Description": "IdentityModule"
+    },
+    {
+      "Name": "EmailModule",
+      "Description": "EmailModule"
+    },
+    {
+      "Name": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule"
+    },
+    {
+      "Name": "OrderManagementModule",
+      "Description": "OrderManagementModule"
+    },
+    {
+      "Name": "PricingEngineModule",
+      "Description": "PricingEngineModule"
+    },
+    {
+      "Name": "ProductCatalogModule",
+      "Description": "ProductCatalogModule"
+    },
+    {
+      "Name": "SellerManagementModule",
+      "Description": "SellerManagementModule"
+    },
+    {
+      "Name": "SmsModule",
+      "Description": "SmsModule"
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ApiKeys",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - ApiKey"
+    },
+    {
+      "Name": "ApiKeysApiKeyNameIsExists",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeys.ApiKeyNameIsExists"
+    },
+    {
+      "Name": "ApiKeysGetActive",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeys.GetActive"
+    },
+    {
+      "Name": "ApiKeysGetApiKeyByPrefix",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeys.GetApiKeyByPrefix"
+    },
+    {
+      "Name": "ApiKeysGetByName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeys.GetByName"
+    },
+    {
+      "Name": "ApiKeysGetByPermissionGroup",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeys.GetByPermissionGroup"
+    },
+    {
+      "Name": "ApiKeysGetByPrefix",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeys.GetByPrefix"
+    },
+    {
+      "Name": "ApiKeysGetByStatus",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeys.GetByStatus"
+    },
+    {
+      "Name": "ApiKeyUsageLogs",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - ApiKeyUsageLog"
+    },
+    {
+      "Name": "ApiKeyUsageLogsGetByApiKey",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeyUsageLogs.GetByApiKey"
+    },
+    {
+      "Name": "ApiKeyUsageLogsGetByStatusCode",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiKeyUsageLogs.GetByStatusCode"
+    },
+    {
+      "Name": "ApiMethodAccessGrants",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - ApiMethodAccessGrant"
+    },
+    {
+      "Name": "ApiMethodAccessGrantsGetActiveApiMethodAccessGrants",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodAccessGrants.GetActiveApiMethodAccessGrants"
+    },
+    {
+      "Name": "ApiMethodAccessGrantsGetApiMethodAccessGrantNames",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodAccessGrants.GetApiMethodAccessGrantNames"
+    },
+    {
+      "Name": "ApiMethodDefinitions",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - ApiMethodDefinition"
+    },
+    {
+      "Name": "ApiMethodDefinitionsExistsApiMethodDefinitionsWithModelName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodDefinitions.ExistsApiMethodDefinitionsWithModelName"
+    },
+    {
+      "Name": "ApiMethodDefinitionsExistsApiMethodDefinitionsWithModuleName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodDefinitions.ExistsApiMethodDefinitionsWithModuleName"
+    },
+    {
+      "Name": "ApiMethodDefinitionsGetApiMethodDefinitionsByUrl",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodDefinitions.GetApiMethodDefinitionsByUrl"
+    },
+    {
+      "Name": "ApiMethodDefinitionsGetApiMethodDefinitionsWithModelName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodDefinitions.GetApiMethodDefinitionsWithModelName"
+    },
+    {
+      "Name": "ApiMethodDefinitionsGetApiMethodDefinitionsWithModuleName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodDefinitions.GetApiMethodDefinitionsWithModuleName"
+    },
+    {
+      "Name": "ApiMethodDefinitionsGetKafkaEventsApiMethodDefinitions",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query ApiMethodDefinitions.GetKafkaEventsApiMethodDefinitions"
+    },
+    {
+      "Name": "AspNetRoles",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AspNetRole"
+    },
+    {
+      "Name": "AspNetRoleClaims",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AspNetRoleClaim"
+    },
+    {
+      "Name": "AspNetUsers",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AspNetUser"
+    },
+    {
+      "Name": "AspNetUsersGetPhoto",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query AspNetUsers.GetPhoto"
+    },
+    {
+      "Name": "AspNetUsersGetUser",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query AspNetUsers.GetUser"
+    },
+    {
+      "Name": "AspNetUsersIdentityUserById",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query AspNetUsers.IdentityUserById"
+    },
+    {
+      "Name": "AspNetUsersIdentityUserByNormalizedEmail",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query AspNetUsers.IdentityUserByNormalizedEmail"
+    },
+    {
+      "Name": "AspNetUsersIdentityUserByNormalizedUsername",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query AspNetUsers.IdentityUserByNormalizedUsername"
+    },
+    {
+      "Name": "AspNetUserClaims",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AspNetUserClaim"
+    },
+    {
+      "Name": "AspNetUserLogins",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AspNetUserLogin"
+    },
+    {
+      "Name": "AspNetUserRoles",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AspNetUserRole"
+    },
+    {
+      "Name": "AspNetUserTokens",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AspNetUserToken"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - AuditLog"
+    },
+    {
+      "Name": "ColumnTypes",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - ColumnType"
+    },
+    {
+      "Name": "EndpointWorkflows",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - EndpointWorkflow"
+    },
+    {
+      "Name": "EndpointWorkflowsGetActiveEndpointWorkflows",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query EndpointWorkflows.GetActiveEndpointWorkflows"
+    },
+    {
+      "Name": "EndpointWorkflowsGetEndpointWorkflows",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query EndpointWorkflows.GetEndpointWorkflows"
+    },
+    {
+      "Name": "KafkaEvents",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - KafkaEvent"
+    },
+    {
+      "Name": "KafkaEventsGetActiveKafkaEvents",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query KafkaEvents.GetActiveKafkaEvents"
+    },
+    {
+      "Name": "KafkaEventsGetKafkaEvents",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query KafkaEvents.GetKafkaEvents"
+    },
+    {
+      "Name": "KafkaEventsGetTopicWorkflows",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query KafkaEvents.GetTopicWorkflows"
+    },
+    {
+      "Name": "KafkaEventsGetTopicWorkflowsKafkaEvents",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query KafkaEvents.GetTopicWorkflowsKafkaEvents"
+    },
+    {
+      "Name": "Models",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Model"
+    },
+    {
+      "Name": "ModelsModuleNameIsExists",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query Models.ModuleNameIsExists"
+    },
+    {
+      "Name": "Modules",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Module"
+    },
+    {
+      "Name": "ModulesModuleNameIsExists",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query Modules.ModuleNameIsExists"
+    },
+    {
+      "Name": "PermissionGroups",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - PermissionGroup"
+    },
+    {
+      "Name": "PermissionGroupsGetByKind",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PermissionGroups.GetByKind"
+    },
+    {
+      "Name": "PortalMenus",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - PortalMenu"
+    },
+    {
+      "Name": "PortalMenusGetPortalMenus",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalMenus.GetPortalMenus"
+    },
+    {
+      "Name": "PortalPageAccessGrants",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - PortalPageAccessGrant"
+    },
+    {
+      "Name": "PortalPageAccessGrantsGetPortalPageAccessGrant",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageAccessGrants.GetPortalPageAccessGrant"
+    },
+    {
+      "Name": "PortalPageAccessGrantsGetPortalPageAccessGrants",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageAccessGrants.GetPortalPageAccessGrants"
+    },
+    {
+      "Name": "PortalPageDefinitions",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - PortalPageDefinition"
+    },
+    {
+      "Name": "PortalPageDefinitionsExistsPortalPageDefinitionsWithModelName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageDefinitions.ExistsPortalPageDefinitionsWithModelName"
+    },
+    {
+      "Name": "PortalPageDefinitionsExistsPortalPageDefinitionsWithModuleName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageDefinitions.ExistsPortalPageDefinitionsWithModuleName"
+    },
+    {
+      "Name": "PortalPageDefinitionsGetListPortalPageDefinitions",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageDefinitions.GetListPortalPageDefinitions"
+    },
+    {
+      "Name": "PortalPageDefinitionsGetPortalPageDefinitionsByKey",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageDefinitions.GetPortalPageDefinitionsByKey"
+    },
+    {
+      "Name": "PortalPageDefinitionsGetPortalPageDefinitionsWithModelName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageDefinitions.GetPortalPageDefinitionsWithModelName"
+    },
+    {
+      "Name": "PortalPageDefinitionsGetPortalPageDefinitionsWithModuleName",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query PortalPageDefinitions.GetPortalPageDefinitionsWithModuleName"
+    },
+    {
+      "Name": "RefreshTokens",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - RefreshToken"
+    },
+    {
+      "Name": "RefreshTokensGetRefreshToken",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query RefreshTokens.GetRefreshToken"
+    },
+    {
+      "Name": "TableComboboxSettings",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - TableComboboxSetting"
+    },
+    {
+      "Name": "TopicWorkflows",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - TopicWorkflow"
+    },
+    {
+      "Name": "TopicWorkflowsGetTopicWorkflows",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query TopicWorkflows.GetTopicWorkflows"
+    },
+    {
+      "Name": "TopicWorkflowsGetWorkflows",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query TopicWorkflows.GetWorkflows"
+    },
+    {
+      "Name": "TopicWorkflowsGetWorkflows2",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query TopicWorkflows.GetWorkflows2"
+    },
+    {
+      "Name": "UserPermissionGroups",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - UserPermissionGroup"
+    },
+    {
+      "Name": "UserPermissionGroupsGetByPermissionGroup",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query UserPermissionGroups.GetByPermissionGroup"
+    },
+    {
+      "Name": "UserPermissionGroupsGetByUser",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query UserPermissionGroups.GetByUser"
+    },
+    {
+      "Name": "UserPermissionGroupsGetUserGroups",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule - Query UserPermissionGroups.GetUserGroups"
+    },
+    {
+      "Name": "Delivery",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Delivery"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - AuditLog"
+    },
+    {
+      "Name": "BlackLists",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - BlackList"
+    },
+    {
+      "Name": "BlackListsExistsByRecipient",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query BlackLists.ExistsByRecipient"
+    },
+    {
+      "Name": "BlackListsGetBlacklistCount",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query BlackLists.GetBlacklistCount"
+    },
+    {
+      "Name": "BlackListsGetByRecipient",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query BlackLists.GetByRecipient"
+    },
+    {
+      "Name": "Campaigns",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Campaign"
+    },
+    {
+      "Name": "CampaignsExistsByName",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Campaigns.ExistsByName"
+    },
+    {
+      "Name": "CampaignsGetActiveCampaigns",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Campaigns.GetActiveCampaigns"
+    },
+    {
+      "Name": "CampaignsGetByName",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Campaigns.GetByName"
+    },
+    {
+      "Name": "CampaignsGetCampaignsCount",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Campaigns.GetCampaignsCount"
+    },
+    {
+      "Name": "Messages",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Message"
+    },
+    {
+      "Name": "MessagesGetByCampaign",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Messages.GetByCampaign"
+    },
+    {
+      "Name": "MessagesGetByStatus",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Messages.GetByStatus"
+    },
+    {
+      "Name": "MessagesGetMessagesCount",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Messages.GetMessagesCount"
+    },
+    {
+      "Name": "MessagesGetMessagesWithCampaign",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Messages.GetMessagesWithCampaign"
+    },
+    {
+      "Name": "MessagesGetPendingMessages",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Messages.GetPendingMessages"
+    },
+    {
+      "Name": "MessageLogs",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - MessageLog"
+    },
+    {
+      "Name": "MessageLogsGetByCampaign",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageLogs.GetByCampaign"
+    },
+    {
+      "Name": "MessageLogsGetByMessage",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageLogs.GetByMessage"
+    },
+    {
+      "Name": "MessageLogsGetBySender",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageLogs.GetBySender"
+    },
+    {
+      "Name": "MessageLogsGetByStatus",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageLogs.GetByStatus"
+    },
+    {
+      "Name": "MessageLogsGetLogsCount",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageLogs.GetLogsCount"
+    },
+    {
+      "Name": "MessageLogsGetLogsWithSender",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageLogs.GetLogsWithSender"
+    },
+    {
+      "Name": "MessageQueues",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - MessageQueue"
+    },
+    {
+      "Name": "MessageQueuesGetByCampaign",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageQueues.GetByCampaign"
+    },
+    {
+      "Name": "MessageQueuesGetByStatus",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageQueues.GetByStatus"
+    },
+    {
+      "Name": "MessageQueuesGetCampaignQueueDetails",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageQueues.GetCampaignQueueDetails"
+    },
+    {
+      "Name": "MessageQueuesGetPendingQueue",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageQueues.GetPendingQueue"
+    },
+    {
+      "Name": "MessageQueuesGetQueueCount",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageQueues.GetQueueCount"
+    },
+    {
+      "Name": "MessageQueuesGetQueueDetails",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageQueues.GetQueueDetails"
+    },
+    {
+      "Name": "MessageTemplates",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - MessageTemplate"
+    },
+    {
+      "Name": "MessageTemplatesExistsByName",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageTemplates.ExistsByName"
+    },
+    {
+      "Name": "MessageTemplatesGetByName",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageTemplates.GetByName"
+    },
+    {
+      "Name": "MessageTemplatesGetByType",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageTemplates.GetByType"
+    },
+    {
+      "Name": "MessageTemplateTranslations",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - MessageTemplateTranslation"
+    },
+    {
+      "Name": "MessageTemplateTranslationsGetByTemplate",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageTemplateTranslations.GetByTemplate"
+    },
+    {
+      "Name": "MessageTemplateTranslationsGetByTemplateAndLanguage",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageTemplateTranslations.GetByTemplateAndLanguage"
+    },
+    {
+      "Name": "MessageTemplateTranslationsGetTranslationsWithTemplate",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query MessageTemplateTranslations.GetTranslationsWithTemplate"
+    },
+    {
+      "Name": "OtpMessages",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - OtpMessage"
+    },
+    {
+      "Name": "OtpMessagesExistsByDeliveryKey",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessages.ExistsByDeliveryKey"
+    },
+    {
+      "Name": "OtpMessagesGetByStatus",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessages.GetByStatus"
+    },
+    {
+      "Name": "OtpMessagesGetByTransaction",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessages.GetByTransaction"
+    },
+    {
+      "Name": "OtpMessageLogs",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - OtpMessageLog"
+    },
+    {
+      "Name": "OtpMessageLogsGetByOtpMessage",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageLogs.GetByOtpMessage"
+    },
+    {
+      "Name": "OtpMessageLogsGetBySender",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageLogs.GetBySender"
+    },
+    {
+      "Name": "OtpMessageLogsGetByStatus",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageLogs.GetByStatus"
+    },
+    {
+      "Name": "OtpMessageLogsGetByTransaction",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageLogs.GetByTransaction"
+    },
+    {
+      "Name": "OtpMessageLogsGetOtpLogsWithMessage",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageLogs.GetOtpLogsWithMessage"
+    },
+    {
+      "Name": "OtpMessageQueues",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - OtpMessageQueue"
+    },
+    {
+      "Name": "OtpMessageQueuesGetByOtpMessage",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageQueues.GetByOtpMessage"
+    },
+    {
+      "Name": "OtpMessageQueuesGetByStatus",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageQueues.GetByStatus"
+    },
+    {
+      "Name": "OtpMessageQueuesGetPendingQueue",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query OtpMessageQueues.GetPendingQueue"
+    },
+    {
+      "Name": "Senders",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Sender"
+    },
+    {
+      "Name": "SendersExistsByEmail",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Senders.ExistsByEmail"
+    },
+    {
+      "Name": "SendersGetActiveSenders",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Senders.GetActiveSenders"
+    },
+    {
+      "Name": "SendersGetByName",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Senders.GetByName"
+    },
+    {
+      "Name": "SendersGetByProfile",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Senders.GetByProfile"
+    },
+    {
+      "Name": "SendersGetByProvider",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query Senders.GetByProvider"
+    },
+    {
+      "Name": "SenderUsages",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - SenderUsage"
+    },
+    {
+      "Name": "SenderUsagesGetBySender",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query SenderUsages.GetBySender"
+    },
+    {
+      "Name": "SenderUsagesGetUsageWithSender",
+      "ModuleName": "EmailModule",
+      "Description": "EmailModule - Query SenderUsages.GetUsageWithSender"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - AuditLog"
+    },
+    {
+      "Name": "CommissionEntries",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - CommissionEntry"
+    },
+    {
+      "Name": "CommissionEntriesGetByModelAndSeller",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionEntries.GetByModelAndSeller"
+    },
+    {
+      "Name": "CommissionEntriesGetByOrderId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionEntries.GetByOrderId"
+    },
+    {
+      "Name": "CommissionEntriesGetBySellerId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionEntries.GetBySellerId"
+    },
+    {
+      "Name": "CommissionEntriesGetByStatus",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionEntries.GetByStatus"
+    },
+    {
+      "Name": "CommissionEntriesGetPendingCommissions",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionEntries.GetPendingCommissions"
+    },
+    {
+      "Name": "CommissionEntriesGetRecentBySeller",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionEntries.GetRecentBySeller"
+    },
+    {
+      "Name": "CommissionEntriesGetTotalBySeller",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionEntries.GetTotalBySeller"
+    },
+    {
+      "Name": "CommissionModels",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - CommissionModel"
+    },
+    {
+      "Name": "CommissionModelsGetActive",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionModels.GetActive"
+    },
+    {
+      "Name": "CommissionModelsSearchByName",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionModels.SearchByName"
+    },
+    {
+      "Name": "CommissionRules",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - CommissionRule"
+    },
+    {
+      "Name": "CommissionRulesGetActiveRules",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionRules.GetActiveRules"
+    },
+    {
+      "Name": "CommissionRulesGetByModelId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionRules.GetByModelId"
+    },
+    {
+      "Name": "CommissionRulesGetByValueRange",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query CommissionRules.GetByValueRange"
+    },
+    {
+      "Name": "FinancialAdjustments",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - FinancialAdjustment"
+    },
+    {
+      "Name": "FinancialAdjustmentsGetActiveAdjustments",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query FinancialAdjustments.GetActiveAdjustments"
+    },
+    {
+      "Name": "FinancialAdjustmentsGetByPayout",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query FinancialAdjustments.GetByPayout"
+    },
+    {
+      "Name": "FinancialAdjustmentsGetByReason",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query FinancialAdjustments.GetByReason"
+    },
+    {
+      "Name": "FinancialAdjustmentsGetBySellerId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query FinancialAdjustments.GetBySellerId"
+    },
+    {
+      "Name": "FinancialAdjustmentsGetPendingApproval",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query FinancialAdjustments.GetPendingApproval"
+    },
+    {
+      "Name": "FinancialAdjustmentsGetRecentAdjustments",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query FinancialAdjustments.GetRecentAdjustments"
+    },
+    {
+      "Name": "FinancialAdjustmentsGetTotalBySeller",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query FinancialAdjustments.GetTotalBySeller"
+    },
+    {
+      "Name": "PayoutLineItems",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - PayoutLineItem"
+    },
+    {
+      "Name": "PayoutLineItemsGetByOrderId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutLineItems.GetByOrderId"
+    },
+    {
+      "Name": "PayoutLineItemsGetByPayoutId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutLineItems.GetByPayoutId"
+    },
+    {
+      "Name": "PayoutLineItemsGetHighValueItems",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutLineItems.GetHighValueItems"
+    },
+    {
+      "Name": "PayoutLineItemsGetTotalByPayout",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutLineItems.GetTotalByPayout"
+    },
+    {
+      "Name": "PayoutPeriods",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - PayoutPeriod"
+    },
+    {
+      "Name": "PayoutPeriodsGetByClosed",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutPeriods.GetByClosed"
+    },
+    {
+      "Name": "PayoutPeriodsGetByDateRange",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutPeriods.GetByDateRange"
+    },
+    {
+      "Name": "PayoutPeriodsGetClosedPeriods",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutPeriods.GetClosedPeriods"
+    },
+    {
+      "Name": "PayoutPeriodsGetOpenPeriod",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutPeriods.GetOpenPeriod"
+    },
+    {
+      "Name": "PayoutPeriodsGetRecentPeriods",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutPeriods.GetRecentPeriods"
+    },
+    {
+      "Name": "PayoutReports",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - PayoutReport"
+    },
+    {
+      "Name": "PayoutReportsGetByPeriod",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutReports.GetByPeriod"
+    },
+    {
+      "Name": "PayoutReportsGetLatestReport",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutReports.GetLatestReport"
+    },
+    {
+      "Name": "PayoutReportsGetRecentReports",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query PayoutReports.GetRecentReports"
+    },
+    {
+      "Name": "SellerPayouts",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - SellerPayout"
+    },
+    {
+      "Name": "SellerPayoutsGetApprovedPayouts",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetApprovedPayouts"
+    },
+    {
+      "Name": "SellerPayoutsGetByPeriod",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetByPeriod"
+    },
+    {
+      "Name": "SellerPayoutsGetBySellerId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetBySellerId"
+    },
+    {
+      "Name": "SellerPayoutsGetByStatus",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetByStatus"
+    },
+    {
+      "Name": "SellerPayoutsGetFailedPayouts",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetFailedPayouts"
+    },
+    {
+      "Name": "SellerPayoutsGetPaidSummary",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetPaidSummary"
+    },
+    {
+      "Name": "SellerPayoutsGetPendingPayouts",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetPendingPayouts"
+    },
+    {
+      "Name": "SellerPayoutsGetPendingPayoutsSummary",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetPendingPayoutsSummary"
+    },
+    {
+      "Name": "SellerPayoutsGetWithPeriod",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query SellerPayouts.GetWithPeriod"
+    },
+    {
+      "Name": "TransactionLedgers",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - TransactionLedger"
+    },
+    {
+      "Name": "TransactionLedgersGetByReference",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetByReference"
+    },
+    {
+      "Name": "TransactionLedgersGetBySellerAndType",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetBySellerAndType"
+    },
+    {
+      "Name": "TransactionLedgersGetBySellerId",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetBySellerId"
+    },
+    {
+      "Name": "TransactionLedgersGetByType",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetByType"
+    },
+    {
+      "Name": "TransactionLedgersGetDailySummary",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetDailySummary"
+    },
+    {
+      "Name": "TransactionLedgersGetRecentTransactions",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetRecentTransactions"
+    },
+    {
+      "Name": "TransactionLedgersGetRefundsTotal",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetRefundsTotal"
+    },
+    {
+      "Name": "TransactionLedgersGetSalesTotal",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetSalesTotal"
+    },
+    {
+      "Name": "TransactionLedgersGetSellerBalance",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetSellerBalance"
+    },
+    {
+      "Name": "TransactionLedgersGetTransactionsByDateRange",
+      "ModuleName": "FinanceSettlementModule",
+      "Description": "FinanceSettlementModule - Query TransactionLedgers.GetTransactionsByDateRange"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - AuditLog"
+    },
+    {
+      "Name": "Orders",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Order"
+    },
+    {
+      "Name": "OrdersGetByCustomerAndStatus",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetByCustomerAndStatus"
+    },
+    {
+      "Name": "OrdersGetByCustomerId",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetByCustomerId"
+    },
+    {
+      "Name": "OrdersGetByDateRange",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetByDateRange"
+    },
+    {
+      "Name": "OrdersGetByOrderNumber",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetByOrderNumber"
+    },
+    {
+      "Name": "OrdersGetBySellerAndStatus",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetBySellerAndStatus"
+    },
+    {
+      "Name": "OrdersGetBySellerId",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetBySellerId"
+    },
+    {
+      "Name": "OrdersGetByStatus",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetByStatus"
+    },
+    {
+      "Name": "OrdersGetMonthlyRevenueBySeller",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetMonthlyRevenueBySeller"
+    },
+    {
+      "Name": "OrdersGetOrdersForSettlement",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Orders.GetOrdersForSettlement"
+    },
+    {
+      "Name": "OrderItems",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - OrderItem"
+    },
+    {
+      "Name": "OrderItemsGetByOrderId",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query OrderItems.GetByOrderId"
+    },
+    {
+      "Name": "OrderStatusHistories",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - OrderStatusHistory"
+    },
+    {
+      "Name": "OrderStatusHistoriesGetByOrderId",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query OrderStatusHistories.GetByOrderId"
+    },
+    {
+      "Name": "OrderStatusManagers",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - OrderStatusManager"
+    },
+    {
+      "Name": "ReturnRequests",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - ReturnRequest"
+    },
+    {
+      "Name": "ReturnRequestsGetByOrderId",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query ReturnRequests.GetByOrderId"
+    },
+    {
+      "Name": "ReturnRequestsGetPendingReturnsBySeller",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query ReturnRequests.GetPendingReturnsBySeller"
+    },
+    {
+      "Name": "ReturnRequestsGetReturnsBySeller",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query ReturnRequests.GetReturnsBySeller"
+    },
+    {
+      "Name": "ReturnRequestsGetReturnsBySellerAndStatus",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query ReturnRequests.GetReturnsBySellerAndStatus"
+    },
+    {
+      "Name": "Shipments",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Shipment"
+    },
+    {
+      "Name": "ShipmentsGetByOrderId",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Shipments.GetByOrderId"
+    },
+    {
+      "Name": "ShipmentsGetByTrackingNumber",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query Shipments.GetByTrackingNumber"
+    },
+    {
+      "Name": "ShippingMethods",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - ShippingMethod"
+    },
+    {
+      "Name": "ShippingMethodsGetActive",
+      "ModuleName": "OrderManagementModule",
+      "Description": "OrderManagementModule - Query ShippingMethods.GetActive"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - AuditLog"
+    },
+    {
+      "Name": "CampaignApplicabilities",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - CampaignApplicability"
+    },
+    {
+      "Name": "CampaignApplicabilitiesGetByCampaignId",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query CampaignApplicabilities.GetByCampaignId"
+    },
+    {
+      "Name": "CategoryCommissionOverrides",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - CategoryCommissionOverride"
+    },
+    {
+      "Name": "CategoryCommissionOverridesGetByCategoryId",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query CategoryCommissionOverrides.GetByCategoryId"
+    },
+    {
+      "Name": "CommissionModels",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - CommissionModel"
+    },
+    {
+      "Name": "CommissionModelsGetActive",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query CommissionModels.GetActive"
+    },
+    {
+      "Name": "CommissionModelsGetByActive",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query CommissionModels.GetByActive"
+    },
+    {
+      "Name": "CommissionModelsGetByName",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query CommissionModels.GetByName"
+    },
+    {
+      "Name": "CommissionRules",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - CommissionRule"
+    },
+    {
+      "Name": "CommissionRulesGetActiveRulesByModel",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query CommissionRules.GetActiveRulesByModel"
+    },
+    {
+      "Name": "CommissionRulesGetByModelId",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query CommissionRules.GetByModelId"
+    },
+    {
+      "Name": "PromotionalCampaigns",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - PromotionalCampaign"
+    },
+    {
+      "Name": "PromotionalCampaignsGetActiveCampaigns",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query PromotionalCampaigns.GetActiveCampaigns"
+    },
+    {
+      "Name": "PromotionalCampaignsGetByActive",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query PromotionalCampaigns.GetByActive"
+    },
+    {
+      "Name": "PromotionalCampaignsGetCampaignsInDateRange",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query PromotionalCampaigns.GetCampaignsInDateRange"
+    },
+    {
+      "Name": "SellerCommissionAssignments",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - SellerCommissionAssignment"
+    },
+    {
+      "Name": "SellerCommissionAssignmentsGetByModelId",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query SellerCommissionAssignments.GetByModelId"
+    },
+    {
+      "Name": "SellerCommissionAssignmentsGetBySellerId",
+      "ModuleName": "PricingEngineModule",
+      "Description": "PricingEngineModule - Query SellerCommissionAssignments.GetBySellerId"
+    },
+    {
+      "Name": "AttributeDefinitions",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - AttributeDefinition"
+    },
+    {
+      "Name": "AttributeDefinitionsGetByCode",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query AttributeDefinitions.GetByCode"
+    },
+    {
+      "Name": "AttributeValues",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - AttributeValue"
+    },
+    {
+      "Name": "AttributeValuesGetByAttributeId",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query AttributeValues.GetByAttributeId"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - AuditLog"
+    },
+    {
+      "Name": "Brands",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Brand"
+    },
+    {
+      "Name": "BrandsGetActive",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Brands.GetActive"
+    },
+    {
+      "Name": "BrandsSearchByName",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Brands.SearchByName"
+    },
+    {
+      "Name": "Categories",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Category"
+    },
+    {
+      "Name": "CategoriesGetActive",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Categories.GetActive"
+    },
+    {
+      "Name": "CategoriesGetBySlug",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Categories.GetBySlug"
+    },
+    {
+      "Name": "CategoriesGetSubCategories",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Categories.GetSubCategories"
+    },
+    {
+      "Name": "Products",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Product"
+    },
+    {
+      "Name": "ProductsGetActiveBySeller",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Products.GetActiveBySeller"
+    },
+    {
+      "Name": "ProductsGetBySku",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Products.GetBySku"
+    },
+    {
+      "Name": "ProductsGetCountByStatus",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Products.GetCountByStatus"
+    },
+    {
+      "Name": "ProductsGetFeatured",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Products.GetFeatured"
+    },
+    {
+      "Name": "ProductsGetPendingApproval",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Products.GetPendingApproval"
+    },
+    {
+      "Name": "ProductsGetProductsWithDetails",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Products.GetProductsWithDetails"
+    },
+    {
+      "Name": "ProductsSearchProducts",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query Products.SearchProducts"
+    },
+    {
+      "Name": "ProductCategories",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - ProductCategory"
+    },
+    {
+      "Name": "ProductCategoriesGetByCategoryId",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query ProductCategories.GetByCategoryId"
+    },
+    {
+      "Name": "ProductCategoriesGetByProductId",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query ProductCategories.GetByProductId"
+    },
+    {
+      "Name": "ProductVariants",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - ProductVariant"
+    },
+    {
+      "Name": "ProductVariantsGetActiveByProductId",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query ProductVariants.GetActiveByProductId"
+    },
+    {
+      "Name": "ProductVariantsGetByProductId",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query ProductVariants.GetByProductId"
+    },
+    {
+      "Name": "ProductVariantsGetLowStockVariants",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query ProductVariants.GetLowStockVariants"
+    },
+    {
+      "Name": "ProductVariantAttributes",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - ProductVariantAttribute"
+    },
+    {
+      "Name": "ProductVariantAttributesGetByVariantId",
+      "ModuleName": "ProductCatalogModule",
+      "Description": "ProductCatalogModule - Query ProductVariantAttributes.GetByVariantId"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - AuditLog"
+    },
+    {
+      "Name": "Sellers",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Seller"
+    },
+    {
+      "Name": "SellersGetByStatus",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query Sellers.GetByStatus"
+    },
+    {
+      "Name": "SellersGetByUserId",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query Sellers.GetByUserId"
+    },
+    {
+      "Name": "SellersGetPendingVerificationCount",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query Sellers.GetPendingVerificationCount"
+    },
+    {
+      "Name": "SellersSearchByCompanyName",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query Sellers.SearchByCompanyName"
+    },
+    {
+      "Name": "SellerBankAccounts",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - SellerBankAccount"
+    },
+    {
+      "Name": "SellerBankAccountsGetBySellerId",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerBankAccounts.GetBySellerId"
+    },
+    {
+      "Name": "SellerBankAccountsGetDefaultBySellerId",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerBankAccounts.GetDefaultBySellerId"
+    },
+    {
+      "Name": "SellerDocuments",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - SellerDocument"
+    },
+    {
+      "Name": "SellerDocumentsGetBySellerId",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerDocuments.GetBySellerId"
+    },
+    {
+      "Name": "SellerDocumentsGetByStatus",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerDocuments.GetByStatus"
+    },
+    {
+      "Name": "SellerDocumentsGetPendingDocuments",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerDocuments.GetPendingDocuments"
+    },
+    {
+      "Name": "SellerPerformanceReviews",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - SellerPerformanceReview"
+    },
+    {
+      "Name": "SellerPerformanceReviewsGetBySellerId",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerPerformanceReviews.GetBySellerId"
+    },
+    {
+      "Name": "SellerPerformanceReviewsGetSellerAverageRating",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerPerformanceReviews.GetSellerAverageRating"
+    },
+    {
+      "Name": "SellerTiers",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - SellerTier"
+    },
+    {
+      "Name": "SellerTiersGetByName",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query SellerTiers.GetByName"
+    },
+    {
+      "Name": "Stores",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Store"
+    },
+    {
+      "Name": "StoresGetActiveStores",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query Stores.GetActiveStores"
+    },
+    {
+      "Name": "StoresGetBySellerId",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query Stores.GetBySellerId"
+    },
+    {
+      "Name": "StoresGetBySlug",
+      "ModuleName": "SellerManagementModule",
+      "Description": "SellerManagementModule - Query Stores.GetBySlug"
+    },
+    {
+      "Name": "Delivery",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Delivery"
+    },
+    {
+      "Name": "AuditLogs",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - AuditLog"
+    },
+    {
+      "Name": "BlackLists",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - BlackList"
+    },
+    {
+      "Name": "BlackListsExistsByRecipient",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query BlackLists.ExistsByRecipient"
+    },
+    {
+      "Name": "BlackListsGetBlacklistCount",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query BlackLists.GetBlacklistCount"
+    },
+    {
+      "Name": "BlackListsGetByRecipient",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query BlackLists.GetByRecipient"
+    },
+    {
+      "Name": "Campaigns",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Campaign"
+    },
+    {
+      "Name": "CampaignsExistsByName",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Campaigns.ExistsByName"
+    },
+    {
+      "Name": "CampaignsGetActiveCampaigns",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Campaigns.GetActiveCampaigns"
+    },
+    {
+      "Name": "CampaignsGetByName",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Campaigns.GetByName"
+    },
+    {
+      "Name": "CampaignsGetCampaignsCount",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Campaigns.GetCampaignsCount"
+    },
+    {
+      "Name": "Messages",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Message"
+    },
+    {
+      "Name": "MessagesGetByCampaign",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Messages.GetByCampaign"
+    },
+    {
+      "Name": "MessagesGetByStatus",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Messages.GetByStatus"
+    },
+    {
+      "Name": "MessagesGetMessagesCount",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Messages.GetMessagesCount"
+    },
+    {
+      "Name": "MessagesGetMessagesWithCampaign",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Messages.GetMessagesWithCampaign"
+    },
+    {
+      "Name": "MessagesGetPendingMessages",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Messages.GetPendingMessages"
+    },
+    {
+      "Name": "MessageLogs",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - MessageLog"
+    },
+    {
+      "Name": "MessageLogsGetByCampaign",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageLogs.GetByCampaign"
+    },
+    {
+      "Name": "MessageLogsGetByMessage",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageLogs.GetByMessage"
+    },
+    {
+      "Name": "MessageLogsGetBySender",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageLogs.GetBySender"
+    },
+    {
+      "Name": "MessageLogsGetByStatus",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageLogs.GetByStatus"
+    },
+    {
+      "Name": "MessageLogsGetLogsCount",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageLogs.GetLogsCount"
+    },
+    {
+      "Name": "MessageLogsGetLogsWithSender",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageLogs.GetLogsWithSender"
+    },
+    {
+      "Name": "MessageQueues",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - MessageQueue"
+    },
+    {
+      "Name": "MessageQueuesGetByCampaign",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageQueues.GetByCampaign"
+    },
+    {
+      "Name": "MessageQueuesGetByStatus",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageQueues.GetByStatus"
+    },
+    {
+      "Name": "MessageQueuesGetCampaignQueueDetails",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageQueues.GetCampaignQueueDetails"
+    },
+    {
+      "Name": "MessageQueuesGetPendingQueue",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageQueues.GetPendingQueue"
+    },
+    {
+      "Name": "MessageQueuesGetQueueCount",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageQueues.GetQueueCount"
+    },
+    {
+      "Name": "MessageQueuesGetQueueDetails",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageQueues.GetQueueDetails"
+    },
+    {
+      "Name": "MessageTemplates",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - MessageTemplate"
+    },
+    {
+      "Name": "MessageTemplatesExistsByName",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageTemplates.ExistsByName"
+    },
+    {
+      "Name": "MessageTemplatesGetByName",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageTemplates.GetByName"
+    },
+    {
+      "Name": "MessageTemplatesGetByType",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageTemplates.GetByType"
+    },
+    {
+      "Name": "MessageTemplateTranslations",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - MessageTemplateTranslation"
+    },
+    {
+      "Name": "MessageTemplateTranslationsGetByTemplate",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageTemplateTranslations.GetByTemplate"
+    },
+    {
+      "Name": "MessageTemplateTranslationsGetByTemplateAndLanguage",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageTemplateTranslations.GetByTemplateAndLanguage"
+    },
+    {
+      "Name": "MessageTemplateTranslationsGetTranslationsWithTemplate",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query MessageTemplateTranslations.GetTranslationsWithTemplate"
+    },
+    {
+      "Name": "OtpMessages",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - OtpMessage"
+    },
+    {
+      "Name": "OtpMessagesExistsByDeliveryKey",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessages.ExistsByDeliveryKey"
+    },
+    {
+      "Name": "OtpMessagesGetByStatus",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessages.GetByStatus"
+    },
+    {
+      "Name": "OtpMessagesGetByTransaction",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessages.GetByTransaction"
+    },
+    {
+      "Name": "OtpMessageLogs",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - OtpMessageLog"
+    },
+    {
+      "Name": "OtpMessageLogsGetByOtpMessage",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageLogs.GetByOtpMessage"
+    },
+    {
+      "Name": "OtpMessageLogsGetBySender",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageLogs.GetBySender"
+    },
+    {
+      "Name": "OtpMessageLogsGetByStatus",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageLogs.GetByStatus"
+    },
+    {
+      "Name": "OtpMessageLogsGetByTransaction",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageLogs.GetByTransaction"
+    },
+    {
+      "Name": "OtpMessageLogsGetOtpLogsWithMessage",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageLogs.GetOtpLogsWithMessage"
+    },
+    {
+      "Name": "OtpMessageQueues",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - OtpMessageQueue"
+    },
+    {
+      "Name": "OtpMessageQueuesGetByOtpMessage",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageQueues.GetByOtpMessage"
+    },
+    {
+      "Name": "OtpMessageQueuesGetByStatus",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageQueues.GetByStatus"
+    },
+    {
+      "Name": "OtpMessageQueuesGetPendingQueue",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query OtpMessageQueues.GetPendingQueue"
+    },
+    {
+      "Name": "Senders",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Sender"
+    },
+    {
+      "Name": "SendersExistsByPhone",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Senders.ExistsByPhone"
+    },
+    {
+      "Name": "SendersGetActiveSenders",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Senders.GetActiveSenders"
+    },
+    {
+      "Name": "SendersGetByName",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Senders.GetByName"
+    },
+    {
+      "Name": "SendersGetByProfile",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Senders.GetByProfile"
+    },
+    {
+      "Name": "SendersGetByProvider",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query Senders.GetByProvider"
+    },
+    {
+      "Name": "SenderUsages",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - SenderUsage"
+    },
+    {
+      "Name": "SenderUsagesGetBySender",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query SenderUsages.GetBySender"
+    },
+    {
+      "Name": "SenderUsagesGetUsageWithSender",
+      "ModuleName": "SmsModule",
+      "Description": "SmsModule - Query SenderUsages.GetUsageWithSender"
+    },
+    {
+      "Name": "Authentications",
+      "ModuleName": "IdentityModule",
+      "Description": "IdentityModule- Authentications"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+enum TemplateTypes {
+  OTP [note: "One Time Password template"]
+  INFO [note: "Informational template"]
+  CAMPAIGN [note: "Marketing campaign template"]
+}
+
+enum ProviderType {
+  SES [note: "Amazon SES v2"]
+  SMTP [note: "SMTP server"]
+  SENDGRID [note: "Twilio SendGrid"]
+  CUSTOM_HTTP [note: "Approved custom HTTPS endpoint"]
+}
+
+enum MessageStatus {
+  PENDING [note: "Waiting to be sent"]
+  PROCESSING [note: "Claimed by a worker"]
+  SENT [note: "Accepted by the provider. This does not prove delivery"]
+  FAILED [note: "Sending failed"]
+  EXPIRED [note: "Expired and cannot be sent"]
+  INVALID_RECIPIENT [note: "Invalid recipient address"]
+  SERVICE_UNAVAILABLE [note: "Email provider unavailable"]
+  QUOTA_EXCEEDED [note: "Sending quota exceeded"]
+  TIMEOUT [note: "Request timeout"]
+  UNKNOWN [note: "The provider may have accepted it. Not sent again automatically"]
+}
+
+enum BlacklistReasonType {
+  SPAM [note: "Reported as spam"]
+  UNSUBSCRIBED [note: "Unsubscribed from messages"]
+  INVALID_ADDRESS [note: "Invalid email address"]
+  BOUNCED [note: "Message bounced"]
+  MANUAL_BLOCK [note: "Manually blocked"]
+}
+
+Table "MESSAGE" {
+  "ID" integer [pk, increment, not null]
+  "REQUEST_KEY" string [unique, not null]
+  "CAMPAIGN_ID" integer [null]
+  "RECIPIENT" string [not null]
+  "SUBJECT" string [not null]
+  "BODY" large_string [not null]
+  "TEMPLATE_NAME" string [not null]
+  "LANGUAGE" string [not null, default: 'en']
+  "STATUS" MessageStatus [not null]
+  "ATTEMPT_COUNT" integer [not null, default: 0]
+  "CREATED_DATE" datetime [not null]
+  "LAST_ATTEMPT_DATE" datetime [null]
+  "SENT_DATE" datetime [null]
+  Note: '''
+    Access:INTERNAL_ONLY
+    Query:GET_BY_CAMPAIGN[] Where:CAMPAIGN_ID
+    Query:GET_BY_STATUS[] Where:STATUS
+    Query:GET_PENDING_MESSAGES[] Where:STATUS[PENDING]
+    Query:GET_MESSAGES_COUNT[*] Where:CAMPAIGN_ID
+    Query:GET_MESSAGES_WITH_CAMPAIGN[] Tables:MESSAGE M, CAMPAIGN C Where:C.IS_ACTIVE[true], M.STATUS[PENDING] Select:M.ID, M.RECIPIENT, C.NAME CAMPAIGN_NAME
+    Update:UPDATE_STATUS Where:ID Set:STATUS
+    Update:INCREMENT_ATTEMPT Where:ID Set:ATTEMPT_COUNT[+1]
+  '''
+}
+
+Table "CAMPAIGN" {
+  "ID" integer [pk, increment, not null]
+  "NAME" string [not null]
+  "DESCRIPTION" string [null]
+  "START_DATE" datetime [not null]
+  "END_DATE" datetime [not null]
+  "IS_ACTIVE" boolean [not null, default: true]
+  "PRIORITY" integer [not null, default: 1]
+  "TEMPLATE_NAME" string [not null]
+  Note: '''
+    Access:UNRESTRICTED Admin
+    Query:GET_ACTIVE_CAMPAIGNS[] Where:IS_ACTIVE[true]
+    Query:GET_BY_NAME[1] Where:NAME
+    Query:EXISTS_BY_NAME[?] Where:NAME
+    Query:GET_CAMPAIGNS_COUNT[*] Where:IS_ACTIVE[true]
+    Update:UPDATE_STATUS Where:ID Set:IS_ACTIVE
+    Update:UPDATE_PRIORITY Where:ID Set:PRIORITY
+  '''
+}
+
+Table "MESSAGE_LOG" {
+  "ID" integer [pk, increment, not null]
+  "MESSAGE_ID" integer [not null]
+  "CAMPAIGN_ID" integer [null]
+  "SENDER_ID" integer [null]
+  "ATTEMPT_DATE" datetime [not null]
+  "MASKED_RECIPIENT" string [not null]
+  "TEMPLATE_NAME" string [not null]
+  "STATUS" MessageStatus [not null]
+  "ATTEMPT_COUNT" integer [not null, default: 0]
+  "PROVIDER_MESSAGE_ID" string [null]
+  "ERROR_CODE" string [null]
+  "SENT_DATE" datetime [null]
+  Note: '''
+    Access:READ_ONLY Admin
+    Query:GET_BY_MESSAGE[] Where:MESSAGE_ID
+    Query:GET_BY_CAMPAIGN[] Where:CAMPAIGN_ID
+    Query:GET_BY_SENDER[] Where:SENDER_ID
+    Query:GET_BY_STATUS[] Where:STATUS
+    Query:GET_LOGS_COUNT[*] Where:CAMPAIGN_ID
+    Query:GET_LOGS_WITH_SENDER[] Tables:MESSAGE_LOG ML, SENDER S Where:S.IS_ACTIVE[true] Select:ML.ID, ML.MASKED_RECIPIENT, S.NAME SENDER_NAME
+  '''
+}
+
+Table "OTP_MESSAGE_LOG" {
+  "ID" integer [pk, increment, not null]
+  "OTP_MESSAGE_ID" integer [not null]
+  "SENDER_ID" integer [null]
+  "TRANSACTION_REF" string [not null]
+  "MASKED_RECIPIENT" string [not null]
+  "TEMPLATE_NAME" string [not null]
+  "STATUS" MessageStatus [not null]
+  "PROVIDER_MESSAGE_ID" string [null]
+  "ERROR_CODE" string [null]
+  "ATTEMPT_DATE" datetime [not null]
+  Note: '''
+    Access:INTERNAL_ONLY
+    Query:GET_BY_OTP_MESSAGE[] Where:OTP_MESSAGE_ID
+    Query:GET_BY_SENDER[] Where:SENDER_ID
+    Query:GET_BY_STATUS[] Where:STATUS
+    Query:GET_BY_TRANSACTION[] Where:TRANSACTION_REF
+    Query:GET_OTP_LOGS_WITH_MESSAGE[] Tables:OTP_MESSAGE_LOG L, OTP_MESSAGE M Where:L.STATUS[FAILED] Select:L.ID, L.MASKED_RECIPIENT, L.ERROR_CODE, M.TRANSACTION_REF, M.EXPIRES_DATE
+  '''
+}
+
+Table "OTP_MESSAGE" {
+  "ID" integer [pk, increment, not null]
+  "DELIVERY_KEY" string [unique, not null]
+  "TRANSACTION_REF" string [not null]
+  "MASKED_RECIPIENT" string [not null]
+  "TEMPLATE_NAME" string [not null]
+  "LANGUAGE" string [not null, default: 'en']
+  "STATUS" MessageStatus [not null]
+  "CREATED_DATE" datetime [not null]
+  "EXPIRES_DATE" datetime [not null]
+  "ATTEMPT_COUNT" integer [not null, default: 0]
+  Note: '''
+    Access:INTERNAL_ONLY
+    Query:GET_BY_TRANSACTION[] Where:TRANSACTION_REF
+    Query:GET_BY_STATUS[] Where:STATUS
+    Query:EXISTS_BY_DELIVERY_KEY[?] Where:DELIVERY_KEY
+    Update:UPDATE_STATUS Where:ID Set:STATUS
+    Update:INCREMENT_ATTEMPT Where:ID Set:ATTEMPT_COUNT[+1]
+  '''
+}
+
+Table "MESSAGE_QUEUE" {
+  "ID" integer [pk, increment, not null]
+  "MESSAGE_ID" integer [not null]
+  "CAMPAIGN_ID" integer [null]
+  "SENDER_ID" integer [null]
+  "RECIPIENT" string [not null]
+  "PRIORITY" integer [not null, default: 1]
+  "STATUS" MessageStatus [not null]
+  "ATTEMPT_COUNT" integer [not null, default: 0]
+  "NEXT_ATTEMPT_DATE" datetime [null]
+  "LOCK_ID" string [null]
+  "LOCKED_UNTIL_DATE" datetime [null]
+  "PROCESS_DATE" datetime [null]
+  Note: '''
+    Access:UNRESTRICTED Admin
+    Query:GET_BY_CAMPAIGN[] Where:CAMPAIGN_ID
+    Query:GET_BY_STATUS[] Where:STATUS
+    Query:GET_PENDING_QUEUE[] Where:STATUS[PENDING]
+    Query:GET_QUEUE_COUNT[*] Where:CAMPAIGN_ID
+    Query:GET_QUEUE_DETAILS[] Tables:MESSAGE_QUEUE Q, MESSAGE M Where:Q.STATUS[PENDING] Select:Q.ID, Q.RECIPIENT, Q.PRIORITY, Q.ATTEMPT_COUNT, Q.NEXT_ATTEMPT_DATE, M.TEMPLATE_NAME MESSAGE_TEMPLATE_NAME
+    Query:GET_CAMPAIGN_QUEUE_DETAILS[] Tables:MESSAGE_QUEUE Q, CAMPAIGN C Where:Q.STATUS[PENDING], C.IS_ACTIVE[true] Select:Q.ID, Q.RECIPIENT, C.NAME CAMPAIGN_NAME
+    Update:UPDATE_STATUS Where:ID Set:STATUS
+    Update:UPDATE_PRIORITY Where:ID Set:PRIORITY
+  '''
+}
+
+Table "OTP_MESSAGE_QUEUE" {
+  "ID" integer [pk, increment, not null]
+  "OTP_MESSAGE_ID" integer [not null]
+  "SENDER_ID" integer [null]
+  "PRIORITY" integer [not null, default: 1]
+  "STATUS" MessageStatus [not null]
+  "ATTEMPT_COUNT" integer [not null, default: 0]
+  "NEXT_ATTEMPT_DATE" datetime [null]
+  "EXPIRES_DATE" datetime [not null]
+  "LOCK_ID" string [null]
+  "LOCKED_UNTIL_DATE" datetime [null]
+  "PROCESS_DATE" datetime [null]
+  Note: '''
+    Access:INTERNAL_ONLY
+    Query:GET_BY_OTP_MESSAGE[] Where:OTP_MESSAGE_ID
+    Query:GET_BY_STATUS[] Where:STATUS
+    Query:GET_PENDING_QUEUE[] Where:STATUS[PENDING]
+    Update:UPDATE_STATUS Where:ID Set:STATUS
+    Update:UPDATE_PRIORITY Where:ID Set:PRIORITY
+  '''
+}
+
+Table "SENDER" {
+  "ID" integer [pk, increment, not null]
+  "NAME" string [not null]
+  "EMAIL_ADDRESS" string [not null]
+  "PROVIDER_TYPE" ProviderType [not null]
+  "CREDENTIAL_PROFILE" string [not null]
+  "IS_ACTIVE" boolean [not null, default: true]
+  "PRIORITY" integer [not null, default: 1]
+  "DAILY_LIMIT" integer [not null, default: 1000]
+  Note: '''
+    Access:UNRESTRICTED Admin
+    Query:GET_ACTIVE_SENDERS[] Where:IS_ACTIVE[true]
+    Query:GET_BY_NAME[1] Where:NAME
+    Query:GET_BY_PROVIDER[] Where:PROVIDER_TYPE
+    Query:GET_BY_PROFILE[] Where:CREDENTIAL_PROFILE
+    Query:EXISTS_BY_EMAIL[?] Where:EMAIL_ADDRESS
+    Update:UPDATE_STATUS Where:ID Set:IS_ACTIVE
+    Update:UPDATE_PRIORITY Where:ID Set:PRIORITY
+    Update:UPDATE_DAILY_LIMIT Where:ID Set:DAILY_LIMIT
+  '''
+}
+
+Table "SENDER_USAGE" {
+  "ID" integer [pk, increment, not null]
+  "USAGE_KEY" string [unique, not null]
+  "SENDER_ID" integer [not null]
+  "USAGE_DATE" datetime [not null]
+  "SENT_COUNT" integer [not null, default: 0]
+  Note: '''
+    Access:READ_ONLY Admin
+    Query:GET_BY_SENDER[] Where:SENDER_ID
+    Query:GET_USAGE_WITH_SENDER[] Tables:SENDER_USAGE U, SENDER S Where:S.IS_ACTIVE[true] Select:U.ID, U.USAGE_DATE, U.SENT_COUNT, S.NAME SENDER_NAME, S.DAILY_LIMIT
+  '''
+}
+
+Table "MESSAGE_TEMPLATE" {
+  "NAME" string [pk, not null]
+  "SUBJECT" string [not null]
+  "CONTENT" large_string [not null]
+  "TYPE" TemplateTypes [not null]
+  "DEFAULT_LANGUAGE" string [not null, default: 'en']
+  "PARAMETERS" string [null]
+  Note: '''
+    Access:UNRESTRICTED Admin
+    Query:GET_BY_NAME[1] Where:NAME
+    Query:GET_BY_TYPE[] Where:TYPE
+    Query:EXISTS_BY_NAME[?] Where:NAME
+    Update:UPDATE_CONTENT Where:NAME Set:CONTENT
+    Update:UPDATE_TYPE Where:NAME Set:TYPE
+  '''
+}
+
+Table "MESSAGE_TEMPLATE_TRANSLATION" {
+  "ID" integer [pk, increment, not null]
+  "TEMPLATE_NAME" string [not null]
+  "LANGUAGE" string [not null]
+  "SUBJECT" string [not null]
+  "CONTENT" large_string [not null]
+  Note: '''
+    Access:UNRESTRICTED Admin
+    Query:GET_BY_TEMPLATE[] Where:TEMPLATE_NAME
+    Query:GET_BY_TEMPLATE_AND_LANGUAGE[1] Where:TEMPLATE_NAME, LANGUAGE
+    Query:GET_TRANSLATIONS_WITH_TEMPLATE[] Tables:MESSAGE_TEMPLATE_TRANSLATION T, MESSAGE_TEMPLATE M Where:T.LANGUAGE Select:T.ID, T.TEMPLATE_NAME, T.CONTENT, M.TYPE TEMPLATE_TYPE
+    Update:UPDATE_CONTENT Where:ID Set:CONTENT
+  '''
+}
+
+Table "BLACK_LIST" {
+  "ID" integer [pk, increment, not null]
+  "RECIPIENT" string [not null]
+  "REASON" string [not null]
+  "REASON_TYPE" BlacklistReasonType [not null]
+  Note: '''
+    Access:UNRESTRICTED Admin
+    Query:GET_BY_RECIPIENT[1] Where:RECIPIENT
+    Query:EXISTS_BY_RECIPIENT[?] Where:RECIPIENT
+    Query:GET_BLACKLIST_COUNT[*] Where:REASON_TYPE
+    Update:ADD_TO_BLACKLIST Where:RECIPIENT Set:REASON, REASON_TYPE
+    Delete:REMOVE_FROM_BLACKLIST Where:ID
+  '''
+}
+
+Ref: "MESSAGE"."CAMPAIGN_ID" > "CAMPAIGN"."ID"
+Ref: "MESSAGE_QUEUE"."CAMPAIGN_ID" > "CAMPAIGN"."ID"
+Ref: "MESSAGE_LOG"."CAMPAIGN_ID" > "CAMPAIGN"."ID"
+Ref: "CAMPAIGN"."TEMPLATE_NAME" > "MESSAGE_TEMPLATE"."NAME"
+Ref: "MESSAGE"."TEMPLATE_NAME" > "MESSAGE_TEMPLATE"."NAME"
+Ref: "OTP_MESSAGE"."TEMPLATE_NAME" > "MESSAGE_TEMPLATE"."NAME"
+Ref: "OTP_MESSAGE_LOG"."TEMPLATE_NAME" > "MESSAGE_TEMPLATE"."NAME"
+Ref: "MESSAGE_LOG"."TEMPLATE_NAME" > "MESSAGE_TEMPLATE"."NAME"
+Ref: "MESSAGE_TEMPLATE_TRANSLATION"."TEMPLATE_NAME" > "MESSAGE_TEMPLATE"."NAME"
+Ref: "MESSAGE_LOG"."SENDER_ID" > "SENDER"."ID"
+Ref: "OTP_MESSAGE_LOG"."SENDER_ID" > "SENDER"."ID"
+Ref: "MESSAGE_QUEUE"."MESSAGE_ID" > "MESSAGE"."ID"
+Ref: "MESSAGE_QUEUE"."SENDER_ID" > "SENDER"."ID"
+Ref: "OTP_MESSAGE_QUEUE"."OTP_MESSAGE_ID" > "OTP_MESSAGE"."ID"
+Ref: "OTP_MESSAGE_QUEUE"."SENDER_ID" > "SENDER"."ID"
+Ref: "SENDER_USAGE"."SENDER_ID" > "SENDER"."ID"
+Ref: "MESSAGE_LOG"."MESSAGE_ID" > "MESSAGE"."ID"
+Ref: "OTP_MESSAGE_LOG"."OTP_MESSAGE_ID" > "OTP_MESSAGE"."ID"

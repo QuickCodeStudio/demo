@@ -1,0 +1,18 @@
+{
+  "MESSAGE_TEMPLATES": [
+    {
+      "NAME": "OTP_VERIFICATION",
+      "CONTENT": "{{code}} is your verification code. It expires in {{minutes}} minutes. Do not share it.",
+      "TYPE": "Otp",
+      "DEFAULT_LANGUAGE": "en",
+      "PARAMETERS": "code,minutes"
+    },
+    {
+      "NAME": "TEST_MESSAGE",
+      "CONTENT": "Test message from {{project}}.",
+      "TYPE": "Info",
+      "DEFAULT_LANGUAGE": "en",
+      "PARAMETERS": "project"
+    }
+  ]
+}

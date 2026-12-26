@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Moq" />
+  </ItemGroup>
+
+  <ItemGroup>
+      <ProjectReference Include="../QuickCode.Demo.EmailModule.Api/QuickCode.Demo.EmailModule.Api.csproj" />
+    <ProjectReference Include="../../Core/QuickCode.Demo.EmailModule.Application/QuickCode.Demo.EmailModule.Application.csproj" />
+    <ProjectReference Include="../../Core/QuickCode.Demo.EmailModule.Domain/QuickCode.Demo.EmailModule.Domain.csproj" />
+    <ProjectReference Include="../../../../Shared/QuickCode.Demo.Infrastructure.Web/QuickCode.Demo.Infrastructure.Web.csproj" />
+  </ItemGroup>
+
+</Project> 

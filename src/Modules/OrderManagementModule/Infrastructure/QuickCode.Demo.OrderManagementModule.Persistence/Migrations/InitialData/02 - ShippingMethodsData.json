@@ -1,0 +1,44 @@
+{
+  "SHIPPING_METHODS": [
+    {
+      "NAME": "Optional State 1",
+      "COST": 4239.66,
+      "IS_ACTIVE": true
+    },
+    {
+      "NAME": "Premium Category 2",
+      "COST": 4509.25,
+      "IS_ACTIVE": true
+    },
+    {
+      "NAME": "Extended Rule 3",
+      "COST": 11.81,
+      "IS_ACTIVE": true
+    },
+    {
+      "NAME": "Public Zone 4",
+      "COST": 178.49,
+      "IS_ACTIVE": true
+    },
+    {
+      "NAME": "Required Revision 5",
+      "COST": 306.67,
+      "IS_ACTIVE": true
+    },
+    {
+      "NAME": "Enterprise Role 6",
+      "COST": 2048.43,
+      "IS_ACTIVE": true
+    },
+    {
+      "NAME": "Preferred Batch 7",
+      "COST": 2207.93,
+      "IS_ACTIVE": true
+    },
+    {
+      "NAME": "Professional Item 8",
+      "COST": 4343.45,
+      "IS_ACTIVE": false
+    }
+  ]
+}

@@ -1,0 +1,1846 @@
+﻿{
+  "exportedAt": "2026-12-26T05:17:35.4040834Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000012",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "SellerManagementModule",
+  "moduleName": "SellerManagementModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": 1,
+  "lastGeneratedAt": "2026-04-27T14:25:00",
+  "sourceProjectAnalysisId": "a2000001-0000-4000-8000-000000000001",
+  "sourceModuleAnalysisId": "b2000002-0000-4000-8000-000000000001",
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-12-23T08:45:43",
+  "payload": {
+    "module": {
+      "id": "SellerManagementModule",
+      "moduleName": "SellerManagementModule",
+      "moduleKind": "GENERATED",
+      "platformModuleKey": "",
+      "description": "Seller onboarding, store profiles, and performance.",
+      "oneLiner": "Seller onboarding, stores, documents, and tiers.",
+      "boundedContext": "SellerManagement",
+      "domainConceptIds": [
+        "dc_1_sellers",
+        "dc_1_stores",
+        "dc_1_seller_documents",
+        "dc_1_seller_bank_accounts",
+        "dc_1_seller_tiers",
+        "dc_1_seller_performance_reviews"
+      ],
+      "capabilityIds": [
+        "feat_fcb7720f85ee",
+        "feat_051ad82f96d0",
+        "feat_f5d23998b746"
+      ],
+      "processIds": [
+        "jny_stores",
+        "jny_seller_store",
+        "jny_bank",
+        "jny_admin_sellers",
+        "jny_admin_seller_reject",
+        "jny_admin_seller_suspend"
+      ],
+      "dependsOnModuleIds": [],
+      "crossModuleRefs": [],
+      "suggestedTables": [
+        "SELLERS",
+        "STORES",
+        "SELLER_DOCUMENTS",
+        "SELLER_BANK_ACCOUNTS",
+        "SELLER_TIERS",
+        "SELLER_PERFORMANCE_REVIEWS"
+      ],
+      "documentModuleNames": [],
+      "screens": [
+        {
+          "screenId": "SellerQueue",
+          "schemaVersion": 2,
+          "title": "Sellers",
+          "screenType": "list",
+          "name": "Sellers",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on sellers filtered by status, ordered by the date they joined. The admin selects rows and approves them together, or suspends or rejects one seller.",
+          "purpose": "Added because the admin lists sellers by status, sorts them by join date, and approves a selection.",
+          "filters": [
+            "STATUS"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "COMPANY_NAME",
+            "CONTACT_EMAIL",
+            "STATUS",
+            "JOINED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "SELLERS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "COMPANY_NAME",
+                "CONTACT_EMAIL",
+                "STATUS",
+                "JOINED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "SELLERS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "COMPANY_NAME",
+                "CONTACT_EMAIL",
+                "STATUS",
+                "JOINED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_STATUS",
+              "kind": "Query",
+              "table": "SELLERS",
+              "fixed": [],
+              "parameters": [
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "COMPANY_NAME",
+                "CONTACT_EMAIL",
+                "STATUS",
+                "JOINED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "SELLERS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[ACTIVE]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "SUSPEND",
+              "kind": "Update",
+              "table": "SELLERS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[SUSPENDED]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Suspend",
+              "confirm": true,
+              "destructive": true
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "SELLERS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[REJECTED]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_admin_sellers",
+            "jny_admin_seller_reject",
+            "jny_admin_seller_suspend"
+          ],
+          "journeyStepIds": [
+            "stp_admin_sellers_1",
+            "stp_admin_sellers_3",
+            "stp_admin_seller_reject_2",
+            "stp_admin_seller_suspend_1"
+          ],
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Suspend",
+              "endpoint": "SUSPEND"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            }
+          ],
+          "sort": "JOINED_DATE",
+          "selection": "multiple",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "sellers",
+              "endpoint": "GET_BY_STATUS",
+              "allEndpoint": "LIST",
+              "parameters": {
+                "status": "{state.status}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {
+            "status": "PENDING_VERIFICATION",
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search sellers",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "PENDING_VERIFICATION",
+                  "title": "Pending"
+                },
+                {
+                  "value": "ACTIVE",
+                  "title": "Active"
+                },
+                {
+                  "value": "SUSPENDED",
+                  "title": "Suspended"
+                },
+                {
+                  "value": "REJECTED",
+                  "title": "Rejected"
+                },
+                {
+                  "value": "CLOSED",
+                  "title": "Closed"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Sellers",
+              "source": "sellers",
+              "accent": "info",
+              "action": "documents"
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "suspendSeller",
+                "terms"
+              ]
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No sellers in this status",
+              "subtitle": "Try another status chip.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "rejectSeller",
+              "approveSeller"
+            ]
+          },
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show all",
+              "parameters": {
+                "field": "state.status",
+                "value": "all"
+              }
+            },
+            {
+              "id": "approveSeller",
+              "type": "execute",
+              "title": "Approve",
+              "style": "primary",
+              "endpoint": "APPROVE",
+              "parameters": {
+                "id": "{sellers.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Approve selected sellers?"
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "DeviceCredential"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "sellers"
+                },
+                {
+                  "type": "notify",
+                  "message": "Approve completed."
+                }
+              ]
+            },
+            {
+              "id": "suspendSeller",
+              "type": "execute",
+              "title": "Suspend",
+              "endpoint": "SUSPEND",
+              "parameters": {
+                "id": "{sellers.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Suspend? This changes the record immediately."
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "DeviceCredential"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "sellers"
+                },
+                {
+                  "type": "notify",
+                  "message": "Suspend completed."
+                }
+              ]
+            },
+            {
+              "id": "rejectSeller",
+              "type": "execute",
+              "title": "Reject",
+              "endpoint": "REJECT",
+              "parameters": {
+                "id": "{sellers.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Reject? This changes the record immediately."
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "DeviceCredential"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "sellers"
+                },
+                {
+                  "type": "notify",
+                  "message": "Reject completed."
+                }
+              ]
+            },
+            {
+              "id": "documents",
+              "type": "navigate",
+              "title": "Review documents",
+              "target": "SellerDocumentReview",
+              "parameters": {
+                "sellerId": "{sellers.id}"
+              }
+            },
+            {
+              "id": "terms",
+              "type": "navigate",
+              "title": "Commission terms",
+              "target": "SellerCommissionDetail",
+              "parameters": {
+                "sellerId": "{sellers.id}"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "StoreProfile",
+          "schemaVersion": 2,
+          "title": "Store",
+          "screenType": "detail",
+          "name": "Store",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The seller reviews the store profile, sets the map pin, optionally captures a storefront photo, then saves.",
+          "purpose": "Store profile with map pin, location picker, and camera for storefront media.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "NAME",
+            "DESCRIPTION",
+            "LOGO_URL",
+            "IS_ACTIVE",
+            "COORDINATES"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "STORES",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "SLUG",
+                "IS_ACTIVE",
+                "DESCRIPTION",
+                "LOGO_URL",
+                "COORDINATES"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "UPDATE_PROFILE",
+              "kind": "Update",
+              "table": "STORES",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "NAME",
+                "DESCRIPTION",
+                "LOGO_URL",
+                "COORDINATES"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Update profile",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_seller_store"
+          ],
+          "journeyStepIds": [
+            "stp_seller_store_1",
+            "stp_seller_store_2"
+          ],
+          "ctas": [
+            {
+              "name": "Update profile",
+              "endpoint": "UPDATE_PROFILE"
+            }
+          ],
+          "sort": "NAME",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "store",
+              "endpoint": "GET_BY_SELLER_ID",
+              "strategy": "CacheFirst",
+              "storage": "Memory",
+              "cacheDuration": 10
+            }
+          ],
+          "localState": {
+            "name": "",
+            "description": "",
+            "logoUrl": "",
+            "storeCoord": "41.015,28.98"
+          },
+          "sections": [
+            {
+              "id": "summary",
+              "type": "summaryCard",
+              "title": "{store.name}",
+              "subtitle": "{store.slug}",
+              "badge": "{store.isActive}",
+              "source": "store",
+              "accent": "primary"
+            },
+            {
+              "id": "details",
+              "type": "keyValueList",
+              "source": "store",
+              "fields": [
+                "name",
+                "slug",
+                "isActive",
+                "description"
+              ]
+            },
+            {
+              "id": "storeMap",
+              "type": "mapView",
+              "title": "Store on map",
+              "source": "store",
+              "binding": "{state.storeCoord}"
+            },
+            {
+              "id": "storePin",
+              "type": "locationPicker",
+              "title": "Set store coordinates",
+              "binding": "{state.storeCoord}"
+            },
+            {
+              "id": "storePhoto",
+              "type": "camera",
+              "title": "Storefront photo",
+              "binding": "{state.logoUrl}"
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "openEdit"
+            ]
+          },
+          "actions": [
+            {
+              "id": "openEdit",
+              "type": "openSheet",
+              "title": "Update profile",
+              "style": "primary",
+              "target": "editStoreSheet"
+            },
+            {
+              "id": "saveProfile",
+              "type": "execute",
+              "title": "Save profile",
+              "style": "primary",
+              "endpoint": "UPDATE_PROFILE",
+              "parameters": {
+                "id": "{store.id}",
+                "name": "{state.name}",
+                "description": "{state.description}",
+                "logoUrl": "{state.logoUrl}",
+                "coordinates": "{state.storeCoord}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Save store profile?"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "store"
+                }
+              ]
+            }
+          ],
+          "sheets": [
+            {
+              "id": "editStoreSheet",
+              "type": "bottomSheet",
+              "title": "Update store profile",
+              "components": [
+                {
+                  "id": "nameField",
+                  "type": "textField",
+                  "title": "Name",
+                  "binding": "{state.name}",
+                  "required": true
+                },
+                {
+                  "id": "descField",
+                  "type": "textField",
+                  "title": "Description",
+                  "binding": "{state.description}"
+                },
+                {
+                  "id": "logoField",
+                  "type": "textField",
+                  "title": "Logo URL",
+                  "binding": "{state.logoUrl}"
+                },
+                {
+                  "id": "logoCam",
+                  "type": "camera",
+                  "title": "Storefront photo",
+                  "binding": "{state.logoUrl}"
+                },
+                {
+                  "id": "saveBtn",
+                  "type": "button",
+                  "title": "Save profile",
+                  "action": "saveProfile"
+                }
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "StoreLocator",
+          "schemaVersion": 2,
+          "title": "Find stores",
+          "screenType": "list",
+          "name": "Find stores",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The buyer searches nearby stores on the map, picks a pin, and opens a store card from the list.",
+          "purpose": "Customer store locator with search, map, and location picker.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [
+            "NAME",
+            "DESCRIPTION",
+            "LOGO_URL",
+            "IS_ACTIVE",
+            "COORDINATES"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE_STORES",
+              "kind": "Query",
+              "table": "STORES",
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "SLUG",
+                "IS_ACTIVE",
+                "DESCRIPTION",
+                "LOGO_URL",
+                "COORDINATES"
+              ],
+              "role": "primary",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "openedFrom": [
+            {
+              "screen": "Shop",
+              "via": "button"
+            }
+          ],
+          "journeyIds": [
+            "jny_stores",
+            "jny_admin_seller_suspend"
+          ],
+          "journeyStepIds": [
+            "stp_stores_2",
+            "stp_stores_review0",
+            "stp_admin_seller_suspend_1"
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "stores",
+              "endpoint": "GET_ACTIVE_STORES",
+              "strategy": "CacheFirst",
+              "storage": "Memory",
+              "cacheDuration": 600
+            }
+          ],
+          "localState": {
+            "query": "",
+            "mapCoord": "",
+            "myCoord": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search stores",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "map",
+              "type": "mapView",
+              "title": "Stores near you",
+              "source": "stores",
+              "binding": "{state.mapCoord}"
+            },
+            {
+              "id": "myLoc",
+              "type": "locationPicker",
+              "title": "Your location",
+              "binding": "{state.myCoord}"
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Stores",
+              "source": "stores",
+              "accent": "info",
+              "itemTemplate": {
+                "image": "{item.LOGO_URL}",
+                "title": "{item.NAME}",
+                "subtitle": "{item.DESCRIPTION}"
+              }
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No stores yet",
+              "subtitle": "Active stores appear here.",
+              "icon": "mappin"
+            }
+          ],
+          "actions": [],
+          "face": "map",
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "SellerDocumentReview",
+          "schemaVersion": 2,
+          "title": "Seller documents",
+          "screenType": "list",
+          "name": "Seller documents",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on documents still pending. The admin selects rows and verifies them together, or rejects one document with a reason.",
+          "purpose": "Document review with camera capture, voice reason, attachment panel, and signature sign-off.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [
+            "SELLER_ID",
+            "DOCUMENT_TYPE",
+            "STATUS",
+            "UPLOADED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "SELLER_DOCUMENTS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "DOCUMENT_TYPE",
+                "STATUS",
+                "UPLOADED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_STATUS",
+              "kind": "Query",
+              "table": "SELLER_DOCUMENTS",
+              "fixed": [],
+              "parameters": [
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "DOCUMENT_TYPE",
+                "STATUS",
+                "UPLOADED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "SELLER_DOCUMENTS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "DOCUMENT_TYPE",
+                "STATUS",
+                "UPLOADED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "VERIFY",
+              "kind": "Update",
+              "table": "SELLER_DOCUMENTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[VERIFIED]",
+                "REVIEWED_DATE[Now]",
+                "REVIEWER_SIGN"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Verify",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "SELLER_DOCUMENTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[REJECTED]",
+                "REVIEWED_DATE[Now]",
+                "REJECTION_REASON",
+                "DOC_PHOTO"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            },
+            {
+              "name": "UPDATE_FILE",
+              "kind": "Update",
+              "table": "SELLER_DOCUMENTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "FILE_URL"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Upload",
+              "confirm": false,
+              "destructive": false
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_admin_sellers",
+            "jny_admin_seller_reject"
+          ],
+          "journeyStepIds": [
+            "stp_admin_sellers_2",
+            "stp_admin_seller_reject_1"
+          ],
+          "ctas": [
+            {
+              "name": "Verify",
+              "endpoint": "VERIFY"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            },
+            {
+              "name": "Upload",
+              "endpoint": "UPDATE_FILE"
+            }
+          ],
+          "selection": "multiple",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "documents",
+              "endpoint": "GET_BY_STATUS",
+              "allEndpoint": "LIST",
+              "parameters": {
+                "status": "{state.status}"
+              },
+              "strategy": "RemoteOnly",
+              "storage": "Memory",
+              "refreshOnReconnect": true,
+              "conflictPolicy": "ClientWins"
+            }
+          ],
+          "localState": {
+            "status": "PENDING",
+            "rejectionReason": "",
+            "docPhoto": "",
+            "reviewerSign": ""
+          },
+          "sections": [
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "PENDING",
+                  "title": "Pending"
+                },
+                {
+                  "value": "VERIFIED",
+                  "title": "Verified"
+                },
+                {
+                  "value": "REJECTED",
+                  "title": "Rejected"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Documents",
+              "source": "documents",
+              "accent": "warning"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No documents in this status",
+              "subtitle": "Try another status.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "openReject",
+              "openVerify"
+            ]
+          },
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show pending",
+              "parameters": {
+                "field": "state.status",
+                "value": "PENDING"
+              }
+            },
+            {
+              "id": "openReject",
+              "type": "openSheet",
+              "title": "Reject",
+              "target": "rejectDocumentSheet",
+              "showIf": {
+                "field": "state.status",
+                "equals": "PENDING"
+              }
+            },
+            {
+              "id": "openVerify",
+              "type": "openSheet",
+              "title": "Verify",
+              "style": "primary",
+              "target": "verifyDocumentSheet",
+              "showIf": {
+                "field": "state.status",
+                "equals": "PENDING"
+              }
+            },
+            {
+              "id": "uploadDoc",
+              "type": "execute",
+              "title": "Upload",
+              "endpoint": "UPDATE_FILE",
+              "parameters": {
+                "id": "{documents.id}",
+                "fileUrl": "{state.docPhoto}"
+              }
+            },
+            {
+              "id": "verifyDocument",
+              "type": "execute",
+              "title": "Verify",
+              "style": "primary",
+              "endpoint": "VERIFY",
+              "parameters": {
+                "id": "{documents.id}",
+                "reviewerSign": "{state.reviewerSign}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Verify this document?"
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "Biometric"
+              },
+              "enableIf": {
+                "field": "state.reviewerSign",
+                "notEmpty": true
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "documents"
+                }
+              ],
+              "showIf": {
+                "field": "state.status",
+                "equals": "PENDING"
+              }
+            },
+            {
+              "id": "rejectDocument",
+              "type": "execute",
+              "title": "Reject",
+              "endpoint": "REJECT",
+              "parameters": {
+                "id": "{documents.id}",
+                "rejectionReason": "{state.rejectionReason}",
+                "docPhoto": "{state.docPhoto}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Reject? This changes the record immediately."
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "Biometric"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "documents"
+                }
+              ],
+              "showIf": {
+                "field": "state.status",
+                "equals": "PENDING"
+              }
+            }
+          ],
+          "sheets": [
+            {
+              "id": "rejectDocumentSheet",
+              "type": "bottomSheet",
+              "title": "Reject document",
+              "components": [
+                {
+                  "id": "docCam",
+                  "type": "camera",
+                  "title": "Capture unclear page",
+                  "binding": "{state.docPhoto}"
+                },
+                {
+                  "id": "reason",
+                  "type": "textField",
+                  "title": "Rejection reason",
+                  "binding": "{state.rejectionReason}",
+                  "required": true
+                },
+                {
+                  "id": "reasonVoice",
+                  "type": "voiceAction",
+                  "title": "Dictate reason",
+                  "binding": "{state.rejectionReason}"
+                },
+                {
+                  "id": "confirmReject",
+                  "type": "button",
+                  "title": "Reject",
+                  "action": "rejectDocument"
+                }
+              ]
+            },
+            {
+              "id": "verifyDocumentSheet",
+              "type": "bottomSheet",
+              "title": "Verify document",
+              "components": [
+                {
+                  "id": "docAttach",
+                  "type": "attachmentPanel",
+                  "title": "Document file",
+                  "action": "uploadDoc",
+                  "sources": [
+                    "camera",
+                    "gallery",
+                    "file"
+                  ]
+                },
+                {
+                  "id": "reviewerSign",
+                  "type": "signaturePad",
+                  "title": "Reviewer sign-off",
+                  "binding": "{state.reviewerSign}"
+                },
+                {
+                  "id": "confirmVerify",
+                  "type": "button",
+                  "title": "Verify",
+                  "action": "verifyDocument"
+                }
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "BankAccounts",
+          "schemaVersion": 2,
+          "title": "Bank accounts",
+          "screenType": "list",
+          "name": "Bank accounts",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s bank accounts, ordered by bank name. The seller reads the list before a payout.",
+          "purpose": "Added because the seller lists their bank accounts in bank-name order.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "BANK_NAME",
+            "ACCOUNT_HOLDER_NAME",
+            "IBAN",
+            "IS_DEFAULT",
+            "IS_VERIFIED"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "SELLER_BANK_ACCOUNTS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "BANK_NAME",
+                "ACCOUNT_HOLDER_NAME",
+                "IBAN",
+                "IS_DEFAULT",
+                "IS_VERIFIED"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_bank"
+          ],
+          "journeyStepIds": [
+            "stp_bank_1"
+          ],
+          "sort": "BANK_NAME",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "accounts",
+              "endpoint": "GET_BY_SELLER_ID",
+              "strategy": "RemoteOnly",
+              "storage": "Memory"
+            }
+          ],
+          "secureStorage": [
+            {
+              "id": "bankToken",
+              "type": "SecureStorage",
+              "key": "seller.bank.token",
+              "access": {
+                "authentication": "Biometric",
+                "deviceOnly": true
+              }
+            }
+          ],
+          "localState": {
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Bank accounts",
+              "source": "accounts"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No bank accounts",
+              "subtitle": "Add an account before requesting payouts.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.query",
+                "equals": "__never__"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "unlockAccounts"
+            ]
+          },
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear filters",
+              "parameters": {
+                "field": "state.query",
+                "value": ""
+              }
+            },
+            {
+              "id": "unlockAccounts",
+              "type": "biometricAuthentication",
+              "title": "Unlock accounts",
+              "onSuccess": [
+                {
+                  "type": "notify",
+                  "message": "Bank accounts unlocked."
+                }
+              ],
+              "onFailure": [
+                {
+                  "type": "notify",
+                  "message": "Authentication failed."
+                }
+              ],
+              "reason": "Confirm identity to view bank account numbers",
+              "allowDeviceCredential": true
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        }
+      ],
+      "generationStatus": "PENDING",
+      "generationErrors": [],
+      "moduleAnalysisId": "ma_demo_seller_001",
+      "moduleAnalysisStatus": "APPROVED",
+      "dbTypeKey": "mssql",
+      "architecturalPatternKey": "Service",
+      "targetStackKey": "net10",
+      "sourceRefs": [
+        {
+          "documentId": "doc_prompt",
+          "sectionId": "Approved marketplace scope"
+        }
+      ],
+      "moduleId": "SellerManagementModule"
+    },
+    "domainConcepts": [
+      {
+        "id": "dc_1_sellers",
+        "name": "Sellers",
+        "description": "Marketplace seller accounts",
+        "attributesMentioned": [
+          "ID",
+          "USER_ID",
+          "COMPANY_NAME",
+          "CONTACT_EMAIL",
+          "CONTACT_PHONE",
+          "STATUS",
+          "SELLER_TIER_ID",
+          "JOINED_DATE"
+        ],
+        "relationshipsMentioned": [
+          "SELLER_TIERS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_1_stores",
+        "name": "Stores",
+        "description": "Seller storefronts",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "NAME",
+          "SLUG",
+          "DESCRIPTION",
+          "LOGO_URL",
+          "IS_ACTIVE",
+          "COORDINATES"
+        ],
+        "relationshipsMentioned": [
+          "SELLERS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_1_seller_documents",
+        "name": "Seller Documents",
+        "description": "Onboarding identity and legal documents",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "DOCUMENT_TYPE",
+          "FILE_URL",
+          "STATUS",
+          "UPLOADED_DATE",
+          "REVIEWED_DATE",
+          "REJECTION_REASON",
+          "REVIEWER_SIGN",
+          "DOC_PHOTO"
+        ],
+        "relationshipsMentioned": [
+          "SELLERS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_1_seller_bank_accounts",
+        "name": "Seller Bank Accounts",
+        "description": "Payout bank accounts",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "BANK_NAME",
+          "ACCOUNT_HOLDER_NAME",
+          "IBAN",
+          "IS_DEFAULT",
+          "IS_VERIFIED"
+        ],
+        "relationshipsMentioned": [
+          "SELLERS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_1_seller_tiers",
+        "name": "Seller Tiers",
+        "description": "Seller commission/performance tiers",
+        "attributesMentioned": [
+          "ID",
+          "NAME",
+          "MIN_SALES_VOLUME",
+          "BENEFITS_DESCRIPTION"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_1_seller_performance_reviews",
+        "name": "Seller Performance Reviews",
+        "description": "Periodic seller performance reviews",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "REVIEWER_ID",
+          "RATING",
+          "COMMENT",
+          "REVIEW_DATE"
+        ],
+        "relationshipsMentioned": [
+          "SELLERS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "acceptanceCriteria": [
+          "Inactive stores are excluded.",
+          "Denying location permission must still allow manual browsing."
+        ],
+        "processIds": [
+          "jny_stores"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "69A525172DB6928E6D557996E49AC3F1830B824BD1944402EE1DF8245DF5FB08",
+        "id": "feat_fcb7720f85ee",
+        "name": "Store discovery",
+        "description": "Locate an active store and inspect its location.",
+        "actors": [
+          "Buyer"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "A seller can edit only their store.",
+          "Display masked bank references and never reveal another seller\u2019s accounts."
+        ],
+        "processIds": [
+          "jny_seller_store",
+          "jny_bank"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "C04CD1682274F1EB6399157A4E42188E41BB31A1B0B43227F20CA07D794CBC97",
+        "id": "feat_051ad82f96d0",
+        "name": "Store operations",
+        "description": "Maintain store details and verify the current settlement account.",
+        "actors": [
+          "Seller"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "A missing required document prevents approval.",
+          "Suspending an active seller preserves order history."
+        ],
+        "processIds": [
+          "jny_admin_sellers",
+          "jny_admin_seller_reject",
+          "jny_admin_seller_suspend"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "7C2AF1ED73AE49C627DE58CAEC8B324B68204DA506076638DE898CB038C12801",
+        "id": "feat_f5d23998b746",
+        "name": "Seller verification",
+        "description": "Review evidence before approving, rejecting or suspending a seller.",
+        "actors": [
+          "Platform Admin"
+        ]
+      }
+    ],
+    "processes": [
+      {
+        "id": "jny_stores",
+        "name": "Find a store",
+        "description": "The buyer sees the selected store on the map.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_stores_1",
+            "order": 1,
+            "action": "Choose store finder",
+            "condition": "",
+            "result": "The locator opens.",
+            "ui": "screen",
+            "screenId": "ShopHome"
+          },
+          {
+            "id": "stp_stores_review0",
+            "order": 2,
+            "action": "Choose an area on the map",
+            "condition": "",
+            "result": "Only active stores in that area appear.",
+            "ui": "action",
+            "screenId": "StoreLocator"
+          },
+          {
+            "id": "stp_stores_2",
+            "order": 3,
+            "action": "Inspect an active store",
+            "condition": "",
+            "result": "The buyer sees the selected store on the map.",
+            "ui": "screen",
+            "screenId": "StoreLocator"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_stores",
+        "application": "Customer site",
+        "moduleHints": [
+          "ProductCatalogModule",
+          "SellerManagementModule"
+        ]
+      },
+      {
+        "id": "jny_seller_store",
+        "name": "Update the storefront",
+        "description": "The saved store details appear on the next visit.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_seller_store_1",
+            "order": 1,
+            "action": "Edit public store information",
+            "condition": "",
+            "result": "The seller can review the proposed changes.",
+            "ui": "screen",
+            "screenId": "StoreProfile"
+          },
+          {
+            "id": "stp_seller_store_review0",
+            "order": 2,
+            "action": "Check the storefront address",
+            "condition": "",
+            "result": "The proposed address is shown before saving.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_seller_store_2",
+            "order": 3,
+            "action": "Save the profile",
+            "condition": "",
+            "result": "The saved store details appear on the next visit.",
+            "ui": "action",
+            "screenId": "StoreProfile"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_seller_store",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "SellerManagementModule"
+        ]
+      },
+      {
+        "id": "jny_bank",
+        "name": "Check settlement account",
+        "description": "The seller can identify the account used for payouts.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_bank_1",
+            "order": 1,
+            "action": "Open settlement accounts",
+            "condition": "",
+            "result": "The seller sees linked accounts.",
+            "ui": "screen",
+            "screenId": "BankAccounts"
+          },
+          {
+            "id": "stp_bank_review0",
+            "order": 2,
+            "action": "Select a registered account",
+            "condition": "",
+            "result": "The account is identified by its masked reference.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_bank_review1",
+            "order": 3,
+            "action": "Check the settlement destination",
+            "condition": "",
+            "result": "The seller can identify the account used for payouts.",
+            "ui": "action",
+            "screenId": "SellerPayouts"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_bank",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "SellerManagementModule"
+        ]
+      },
+      {
+        "id": "jny_admin_sellers",
+        "name": "Approve a seller",
+        "description": "A verified seller is approved.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_sellers_1",
+            "order": 1,
+            "action": "Choose a pending seller",
+            "condition": "",
+            "result": "The review is scoped to that seller.",
+            "ui": "screen",
+            "screenId": "SellerQueue"
+          },
+          {
+            "id": "stp_admin_sellers_2",
+            "order": 2,
+            "action": "Verify supporting evidence",
+            "condition": "",
+            "result": "All required documents have a decision.",
+            "ui": "screen",
+            "screenId": "SellerDocumentReview"
+          },
+          {
+            "id": "stp_admin_sellers_3",
+            "order": 3,
+            "action": "Review the verified application",
+            "condition": "",
+            "result": "Approval is available.",
+            "ui": "screen",
+            "screenId": "SellerQueue"
+          },
+          {
+            "id": "stp_admin_sellers_4",
+            "order": 4,
+            "action": "Approve the seller",
+            "condition": "",
+            "result": "A verified seller is approved.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_sellers",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "SellerManagementModule"
+        ]
+      },
+      {
+        "id": "jny_admin_seller_reject",
+        "name": "Reject a seller",
+        "description": "The rejected application leaves the pending queue.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_seller_reject_1",
+            "order": 1,
+            "action": "Reject invalid evidence",
+            "condition": "",
+            "result": "The document is marked rejected.",
+            "ui": "screen",
+            "screenId": "SellerDocumentReview"
+          },
+          {
+            "id": "stp_admin_seller_reject_2",
+            "order": 2,
+            "action": "Review the affected seller",
+            "condition": "",
+            "result": "The application can be declined.",
+            "ui": "screen",
+            "screenId": "SellerQueue"
+          },
+          {
+            "id": "stp_admin_seller_reject_3",
+            "order": 3,
+            "action": "Reject the application",
+            "condition": "",
+            "result": "The rejected application leaves the pending queue.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_seller_reject",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "SellerManagementModule"
+        ]
+      },
+      {
+        "id": "jny_admin_seller_suspend",
+        "name": "Suspend a seller",
+        "description": "The seller is suspended without deleting prior transactions.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_seller_suspend_1",
+            "order": 1,
+            "action": "Choose an active seller",
+            "condition": "",
+            "result": "The operator can verify the store identity.",
+            "ui": "screen",
+            "screenId": "StoreLocator"
+          },
+          {
+            "id": "stp_admin_seller_suspend_review0",
+            "order": 2,
+            "action": "Check the outstanding orders",
+            "condition": "",
+            "result": "Existing orders remain accessible for resolution.",
+            "ui": "action",
+            "screenId": "OrderDetail"
+          },
+          {
+            "id": "stp_admin_seller_suspend_2",
+            "order": 3,
+            "action": "Confirm suspension",
+            "condition": "",
+            "result": "The seller is suspended without deleting prior transactions.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_seller_suspend",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "SellerManagementModule"
+        ]
+      }
+    ]
+  }
+}

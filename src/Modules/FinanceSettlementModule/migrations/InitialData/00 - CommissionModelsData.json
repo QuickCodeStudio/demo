@@ -1,0 +1,60 @@
+{
+  "COMMISSION_MODELS": [
+    {
+      "MODEL_NAME": "Primary Status 1",
+      "DESCRIPTION": "Refund milestone draft promo task publish revenue.",
+      "COMMISSION_PERCENTAGE": 54.64879985,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2022-02-12T22:36:47.344479Z"
+    },
+    {
+      "MODEL_NAME": "Secure Theme 2",
+      "DESCRIPTION": "Conversion conversion phase alpha inactive retention profit draft.",
+      "COMMISSION_PERCENTAGE": 56.90052540,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2024-06-04T15:06:53.291487Z"
+    },
+    {
+      "MODEL_NAME": "Preferred Lot 3",
+      "DESCRIPTION": "Shipment audience queue reminder result cost pending contract credit pipeline project.",
+      "COMMISSION_PERCENTAGE": 73.76151968,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2022-09-16T13:31:04.5964133Z"
+    },
+    {
+      "MODEL_NAME": "Professional Brand 4",
+      "DESCRIPTION": "Response summary catalog channel schedule filter session catalog profile invoice.",
+      "COMMISSION_PERCENTAGE": 80.27444597,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2022-04-29T06:40:31.2721587Z"
+    },
+    {
+      "MODEL_NAME": "Max Brand 5",
+      "DESCRIPTION": "Notes workflow calendar archive dashboard project churn ledger alert module.",
+      "COMMISSION_PERCENTAGE": 2.22676192,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2024-07-15T09:14:56.8676111Z"
+    },
+    {
+      "MODEL_NAME": "Recommended Release 6",
+      "DESCRIPTION": "Active review agenda ledger metric calendar archived filter alert project agreement.",
+      "COMMISSION_PERCENTAGE": 78.04154050,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2022-02-05T07:33:06.9639955Z"
+    },
+    {
+      "MODEL_NAME": "Mini Category 7",
+      "DESCRIPTION": "Detail ticket archive audience import contract batch service.",
+      "COMMISSION_PERCENTAGE": 45.65665198,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2023-08-19T16:01:37.8025407Z"
+    },
+    {
+      "MODEL_NAME": "Local Format 8",
+      "DESCRIPTION": "Invoice export refund comment active value policy product.",
+      "COMMISSION_PERCENTAGE": 2.54817596,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2022-08-13T09:27:56.1974821Z"
+    }
+  ]
+}

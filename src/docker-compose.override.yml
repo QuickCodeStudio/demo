@@ -1,0 +1,233 @@
+services:
+  quickcode-demo-gateway-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - CorsSettings__AllowOrigins__0=http://localhost:${PORTAL_PORT:-6020}
+      - GATEWAY_JWT_PRIVATE_KEY=${GATEWAY_JWT_PRIVATE_KEY}
+      - BLOB_PROVIDER=${BLOB_PROVIDER:-azure}
+      - AZURE_ACCOUNT_NAME=${AZURE_ACCOUNT_NAME:-quickcodeblobstorage}
+      - AZURE_ACCOUNT_KEY=${AZURE_ACCOUNT_KEY}
+      - AZURE_BLOB_CONTAINER_NAME=${AZURE_BLOB_CONTAINER_NAME:-images}
+      - R2_ACCOUNT_ID=${R2_ACCOUNT_ID}
+      - R2_ACCESS_KEY_ID=${R2_ACCESS_KEY_ID}
+      - R2_SECRET_ACCESS_KEY=${R2_SECRET_ACCESS_KEY}
+      - R2_BUCKET=${R2_BUCKET:-quickcode-images}
+      - R2_PUBLIC_BASE_URL=${R2_PUBLIC_BASE_URL}
+      - R2_KEY_PREFIX=${R2_KEY_PREFIX}
+      - S3_ENDPOINT=${S3_ENDPOINT}
+      - S3_ACCESS_KEY=${S3_ACCESS_KEY}
+      - S3_SECRET_KEY=${S3_SECRET_KEY}
+      - S3_BUCKET=${S3_BUCKET:-quickcode-images}
+      - S3_PUBLIC_BASE_URL=${S3_PUBLIC_BASE_URL}
+      - LOCAL_PUBLIC_BASE_URL=${LOCAL_PUBLIC_BASE_URL:-/uploads}
+      - QC_CALLER_KEY_IdentityModule=${QC_SERVICE_IDENTITYMODULE}
+      - QC_CALLER_KEY_EmailModule=${QC_SERVICE_EMAILMODULE}
+      - QC_CALLER_KEY_FinanceSettlementModule=${QC_SERVICE_FINANCESETTLEMENTMODULE}
+      - QC_CALLER_KEY_OrderManagementModule=${QC_SERVICE_ORDERMANAGEMENTMODULE}
+      - QC_CALLER_KEY_PricingEngineModule=${QC_SERVICE_PRICINGENGINEMODULE}
+      - QC_CALLER_KEY_ProductCatalogModule=${QC_SERVICE_PRODUCTCATALOGMODULE}
+      - QC_CALLER_KEY_SellerManagementModule=${QC_SERVICE_SELLERMANAGEMENTMODULE}
+      - QC_CALLER_KEY_SmsModule=${QC_SERVICE_SMSMODULE}
+      - QC_CALLER_KEY_EventListener=${QC_SERVICE_EVENTLISTENER}
+      - QC_TARGETS_IdentityModule=IdentityModule
+      - QC_TARGETS_EmailModule=IdentityModule;EmailModule
+      - QC_TARGETS_FinanceSettlementModule=IdentityModule;FinanceSettlementModule
+      - QC_TARGETS_OrderManagementModule=IdentityModule;OrderManagementModule
+      - QC_TARGETS_PricingEngineModule=IdentityModule;PricingEngineModule
+      - QC_TARGETS_ProductCatalogModule=IdentityModule;ProductCatalogModule
+      - QC_TARGETS_SellerManagementModule=IdentityModule;SellerManagementModule
+      - QC_TARGETS_SmsModule=IdentityModule;SmsModule
+      - QC_SERVICE_TARGETS=IdentityModule;EmailModule;FinanceSettlementModule;OrderManagementModule;PricingEngineModule;ProductCatalogModule;SellerManagementModule;SmsModule
+    ports:
+      - "${GATEWAY_PORT:-6060}:80"
+
+  quickcode-demo-identity-api:
+    environment:
+      - QC_SERVICE_NAME=IdentityModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_IDENTITYMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      - USER_JWT_PRIVATE_KEY=${USER_JWT_PRIVATE_KEY}
+      - QUICKCODE_EMAIL_API_KEY=${QUICKCODE_EMAIL_API_KEY}
+    ports:
+      - "127.0.0.1:6001:80"
+
+  quickcode-demo-email-api:
+    env_file:
+      - path: .env.email-module
+        required: false
+    environment:
+      - QC_SERVICE_NAME=EmailModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_EMAILMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      
+      
+    ports:
+      - "127.0.0.1:6002:80"
+
+  quickcode-demo-finance-settlement-api:
+    container_name: "quickcode-demo-finance-settlement-api"
+    image: ${DOCKER_REGISTRY-}quickcode-demo-finance-settlement-api
+    build:
+      context: ..
+      dockerfile: src/Modules/FinanceSettlementModule/Dockerfile
+      args:
+        MODULE_NAME: FinanceSettlementModule
+    environment:
+      - QC_SERVICE_NAME=FinanceSettlementModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_FINANCESETTLEMENTMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - PORT=80
+      - RUN_MIGRATION=yes
+      - MODULE_NAME=FinanceSettlementModule
+      - DB_TYPE=mssql
+      - DB_HOST=quickcode-sql-data
+      - DB_PORT=1433
+      - DB_USERNAME=sa
+      - DB_PASSWORD=Pass@word
+      - DB_DATABASE=demo__finance_settlement
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      - KAFKA_BOOTSTRAP_SERVERS=quickcode-kafka:9092
+      - IDENTITY_MODULE_API=http://quickcode-demo-identity-api/
+      - ELASTIC_CONNECTION_STRING=${ELASTIC_CONNECTION_STRING:-}
+      - Otlp__Endpoint=${Otlp__Endpoint:-http://localhost:4317}
+  quickcode-demo-order-management-api:
+    environment:
+      - QC_SERVICE_NAME=OrderManagementModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_ORDERMANAGEMENTMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      
+      
+    ports:
+      - "127.0.0.1:6004:80"
+
+  quickcode-demo-pricing-engine-api:
+    container_name: "quickcode-demo-pricing-engine-api"
+    image: ${DOCKER_REGISTRY-}quickcode-demo-pricing-engine-api
+    build:
+      context: ..
+      dockerfile: src/Modules/PricingEngineModule/Dockerfile
+      args:
+        MODULE_NAME: PricingEngineModule
+    environment:
+      - QC_SERVICE_NAME=PricingEngineModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_PRICINGENGINEMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - NODE_ENV=production
+      - PORT=80
+      - RUN_MIGRATION=yes
+      - MODULE_NAME=PricingEngineModule
+      - DB_TYPE=mssql
+      - DB_HOST=quickcode-sql-data
+      - DB_PORT=1433
+      - DB_USERNAME=sa
+      - DB_PASSWORD=Pass@word
+      - DB_DATABASE=demo__pricing_engine
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      - KAFKA_BOOTSTRAP_SERVERS=quickcode-kafka:9092
+      - IDENTITY_MODULE_API=http://quickcode-demo-identity-api/
+      - ELASTIC_CONNECTION_STRING=${ELASTIC_CONNECTION_STRING:-}
+      - Otlp__Endpoint=${Otlp__Endpoint:-http://localhost:4317}
+  quickcode-demo-product-catalog-api:
+    container_name: "quickcode-demo-product-catalog-api"
+    image: ${DOCKER_REGISTRY-}quickcode-demo-product-catalog-api
+    build:
+      context: ..
+      dockerfile: src/Modules/ProductCatalogModule/Dockerfile
+      args:
+        MODULE_NAME: ProductCatalogModule
+    environment:
+      - QC_SERVICE_NAME=ProductCatalogModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_PRODUCTCATALOGMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - RUST_LOG=info
+      - PORT=80
+      - RUN_MIGRATION=yes
+      - MODULE_NAME=ProductCatalogModule
+      - DB_TYPE=mssql
+      - DB_HOST=quickcode-sql-data
+      - DB_PORT=1433
+      - DB_USERNAME=sa
+      - DB_PASSWORD=Pass@word
+      - DB_DATABASE=demo__product_catalog
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      - KAFKA_BOOTSTRAP_SERVERS=quickcode-kafka:9092
+      - IDENTITY_MODULE_API=http://quickcode-demo-identity-api/
+      - ELASTIC_CONNECTION_STRING=${ELASTIC_CONNECTION_STRING:-}
+      - Otlp__Endpoint=${Otlp__Endpoint:-http://localhost:4317}
+  quickcode-demo-seller-management-api:
+    environment:
+      - QC_SERVICE_NAME=SellerManagementModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_SELLERMANAGEMENTMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      
+      
+    ports:
+      - "127.0.0.1:6007:80"
+
+  quickcode-demo-sms-api:
+    env_file:
+      - path: .env.sms-module
+        required: false
+    environment:
+      - QC_SERVICE_NAME=SmsModule
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_SMSMODULE}
+      - QC_GATEWAY_URL=http://quickcode-demo-gateway-api
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - GATEWAY_JWT_PUBLIC_KEY=${GATEWAY_JWT_PUBLIC_KEY}
+      
+      
+    ports:
+      - "127.0.0.1:6008:80"
+
+#[-WEB-]
+  quickcode-demo-portal:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - BLOB_PROVIDER=${BLOB_PROVIDER:-azure}
+      - AZURE_ACCOUNT_NAME=${AZURE_ACCOUNT_NAME:-quickcodeblobstorage}
+      - AZURE_ACCOUNT_KEY=${AZURE_ACCOUNT_KEY}
+      - AZURE_BLOB_CONTAINER_NAME=${AZURE_BLOB_CONTAINER_NAME:-images}
+      - R2_ACCOUNT_ID=${R2_ACCOUNT_ID}
+      - R2_ACCESS_KEY_ID=${R2_ACCESS_KEY_ID}
+      - R2_SECRET_ACCESS_KEY=${R2_SECRET_ACCESS_KEY}
+      - R2_BUCKET=${R2_BUCKET:-quickcode-images}
+      - R2_PUBLIC_BASE_URL=${R2_PUBLIC_BASE_URL}
+      - R2_KEY_PREFIX=${R2_KEY_PREFIX}
+      - S3_ENDPOINT=${S3_ENDPOINT}
+      - S3_ACCESS_KEY=${S3_ACCESS_KEY}
+      - S3_SECRET_KEY=${S3_SECRET_KEY}
+      - S3_BUCKET=${S3_BUCKET:-quickcode-images}
+      - S3_PUBLIC_BASE_URL=${S3_PUBLIC_BASE_URL}
+      - LOCAL_PUBLIC_BASE_URL=${LOCAL_PUBLIC_BASE_URL:-/uploads}
+    ports:
+      - "${PORTAL_PORT:-6020}:80"
+      
+  quickcode-demo-event-listener-service:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Local
+      - ASPNETCORE_URLS=http://+
+      - QC_SERVICE_NAME=EventListener
+      - GATEWAY_INTERNAL_TOKEN_KEY=${QC_SERVICE_EVENTLISTENER}
+    ports:
+      - "${EVENT_LISTENER_PORT:-6100}:80"
+
+
+networks:
+  default:
+    name: ${COMPOSE_NETWORK_NAME:-quickcode-local}
+    external: true

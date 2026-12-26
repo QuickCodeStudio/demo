@@ -1,0 +1,92 @@
+{
+  "ORDERS": [
+    {
+      "CUSTOMER_ID": 481,
+      "SELLER_ID": 409,
+      "ORDER_NUMBER": "Featured Rule 1",
+      "TOTAL_AMOUNT": 1930.63,
+      "SHIPPING_ADDRESS": "1674 Third Path",
+      "STATUS": "Shipped",
+      "ORDER_DATE": "2024-01-08T23:28:55.6728351Z",
+      "SHIPPING_METHOD_ID": 609,
+      "DROPOFF_COORDINATES": "41.058000,28.988400"
+    },
+    {
+      "CUSTOMER_ID": 839,
+      "SELLER_ID": 894,
+      "ORDER_NUMBER": "Primary Template 2",
+      "TOTAL_AMOUNT": 1641.46,
+      "SHIPPING_ADDRESS": "4865 Union Drive",
+      "STATUS": "ReturnRequested",
+      "ORDER_DATE": "2024-03-06T22:58:23.0688939Z",
+      "SHIPPING_METHOD_ID": 137,
+      "DROPOFF_COORDINATES": "40.986500,29.037000"
+    },
+    {
+      "CUSTOMER_ID": 599,
+      "SELLER_ID": 739,
+      "ORDER_NUMBER": "Updated Release 3",
+      "TOTAL_AMOUNT": 915.56,
+      "SHIPPING_ADDRESS": "3260 Depot Trail",
+      "STATUS": "Processing",
+      "ORDER_DATE": "2024-12-09T18:28:03.2104143Z",
+      "SHIPPING_METHOD_ID": 700,
+      "DROPOFF_COORDINATES": "41.020800,28.943200"
+    },
+    {
+      "CUSTOMER_ID": 185,
+      "SELLER_ID": 670,
+      "ORDER_NUMBER": "Shared Rule 4",
+      "TOTAL_AMOUNT": 802.67,
+      "SHIPPING_ADDRESS": "8632 Glen Way",
+      "STATUS": "Delivered",
+      "ORDER_DATE": "2025-08-08T20:33:59.0187205Z",
+      "SHIPPING_METHOD_ID": 625,
+      "DROPOFF_COORDINATES": "41.078700,29.012400"
+    },
+    {
+      "CUSTOMER_ID": 146,
+      "SELLER_ID": 880,
+      "ORDER_NUMBER": "Premium Schema 5",
+      "TOTAL_AMOUNT": 1596.13,
+      "SHIPPING_ADDRESS": "7607 Shore Path",
+      "STATUS": "Delivered",
+      "ORDER_DATE": "2024-01-20T04:35:28.7918674Z",
+      "SHIPPING_METHOD_ID": 885,
+      "DROPOFF_COORDINATES": "41.024700,29.101000"
+    },
+    {
+      "CUSTOMER_ID": 284,
+      "SELLER_ID": 545,
+      "ORDER_NUMBER": "Secondary Batch 6",
+      "TOTAL_AMOUNT": 2124.19,
+      "SHIPPING_ADDRESS": "4101 Washington Parkway",
+      "STATUS": "Shipped",
+      "ORDER_DATE": "2025-01-09T09:47:50.6371918Z",
+      "SHIPPING_METHOD_ID": 820,
+      "DROPOFF_COORDINATES": "41.047700,29.001600"
+    },
+    {
+      "CUSTOMER_ID": 274,
+      "SELLER_ID": 257,
+      "ORDER_NUMBER": "Premium Class 7",
+      "TOTAL_AMOUNT": 4689.16,
+      "SHIPPING_ADDRESS": "3443 Birch Way",
+      "STATUS": "Processing",
+      "ORDER_DATE": "2025-05-03T16:04:12.5325001Z",
+      "SHIPPING_METHOD_ID": 540,
+      "DROPOFF_COORDINATES": "40.993500,28.897900"
+    },
+    {
+      "CUSTOMER_ID": 940,
+      "SELLER_ID": 285,
+      "ORDER_NUMBER": "Secure Item 8",
+      "TOTAL_AMOUNT": 3220.40,
+      "SHIPPING_ADDRESS": "5103 Canyon Terrace",
+      "STATUS": "Completed",
+      "ORDER_DATE": "2024-11-21T00:04:48.4177879Z",
+      "SHIPPING_METHOD_ID": 348,
+      "DROPOFF_COORDINATES": "41.028700,29.034300"
+    }
+  ]
+}

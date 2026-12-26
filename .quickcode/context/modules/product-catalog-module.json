@@ -1,0 +1,2215 @@
+﻿{
+  "exportedAt": "2026-12-26T05:17:35.4040834Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000011",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "ProductCatalogModule",
+  "moduleName": "ProductCatalogModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": 1,
+  "lastGeneratedAt": "2026-04-27T14:25:00",
+  "sourceProjectAnalysisId": "a2000001-0000-4000-8000-000000000001",
+  "sourceModuleAnalysisId": "b2000001-0000-4000-8000-000000000001",
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-12-23T08:45:43",
+  "payload": {
+    "module": {
+      "id": "ProductCatalogModule",
+      "moduleName": "ProductCatalogModule",
+      "moduleKind": "GENERATED",
+      "platformModuleKey": "",
+      "description": "Products, categories, brands, variants for the marketplace catalog.",
+      "oneLiner": "Catalog browse: products, categories, brands, variants.",
+      "boundedContext": "ProductCatalog",
+      "domainConceptIds": [
+        "dc_0_products",
+        "dc_0_product_variants",
+        "dc_0_categories",
+        "dc_0_product_categories",
+        "dc_0_brands",
+        "dc_0_attribute_definitions",
+        "dc_0_attribute_values",
+        "dc_0_product_variant_attributes"
+      ],
+      "capabilityIds": [
+        "feat_4b765627a5d4",
+        "feat_fcb7720f85ee",
+        "feat_829684ca02bb",
+        "feat_21ff1f1b4b52",
+        "feat_11cb0a5100d6"
+      ],
+      "processIds": [
+        "jny_brand",
+        "jny_category",
+        "jny_stores",
+        "jny_buyer_order",
+        "jny_stock",
+        "jny_price",
+        "jny_photo",
+        "jny_admin_catalog",
+        "jny_admin_catalog_reject"
+      ],
+      "dependsOnModuleIds": [
+        "SellerManagementModule"
+      ],
+      "crossModuleRefs": [],
+      "suggestedTables": [
+        "PRODUCTS",
+        "PRODUCT_VARIANTS",
+        "CATEGORIES",
+        "PRODUCT_CATEGORIES",
+        "BRANDS",
+        "ATTRIBUTE_DEFINITIONS",
+        "ATTRIBUTE_VALUES",
+        "PRODUCT_VARIANT_ATTRIBUTES"
+      ],
+      "documentModuleNames": [],
+      "screens": [
+        {
+          "screenId": "ShopHome",
+          "schemaVersion": 2,
+          "title": "Shop",
+          "screenType": "dashboard",
+          "name": "Shop",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on cards for the catalog, brands, categories, the buyer\u0027s orders, and checkout. Each card opens that screen.",
+          "purpose": "Buyer home with shortcuts including store locator map.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [],
+          "endpoints": [],
+          "template": "dashboard",
+          "journeyIds": [
+            "jny_brand",
+            "jny_stores"
+          ],
+          "journeyStepIds": [
+            "stp_brand_1",
+            "stp_stores_1"
+          ],
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [],
+          "localState": {
+            "selectedShortcuts": "products,orders,brands"
+          },
+          "sections": [
+            {
+              "id": "welcome",
+              "type": "summaryCard",
+              "title": "Shop",
+              "subtitle": "Browse catalog, find stores, and track orders",
+              "accent": "primary"
+            },
+            {
+              "id": "shortcuts",
+              "type": "shortcutGrid",
+              "columns": 3,
+              "children": [
+                {
+                  "id": "scProducts",
+                  "type": "button",
+                  "title": "Products",
+                  "icon": "bag",
+                  "action": "openProducts"
+                },
+                {
+                  "id": "scBrands",
+                  "type": "button",
+                  "title": "Brands",
+                  "icon": "tag",
+                  "action": "openBrands"
+                },
+                {
+                  "id": "scCategories",
+                  "type": "button",
+                  "title": "Categories",
+                  "icon": "square.grid.2x2",
+                  "action": "openCategories"
+                },
+                {
+                  "id": "scMyorders",
+                  "type": "button",
+                  "title": "My orders",
+                  "icon": "list.bullet",
+                  "action": "openMyorders"
+                },
+                {
+                  "id": "scFindstores",
+                  "type": "button",
+                  "title": "Find stores",
+                  "icon": "map",
+                  "action": "openFindstores"
+                }
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "id": "openProducts",
+              "type": "navigate",
+              "title": "Products",
+              "target": "ProductBrowse"
+            },
+            {
+              "id": "openBrands",
+              "type": "navigate",
+              "title": "Brands",
+              "target": "BrandBrowse"
+            },
+            {
+              "id": "openCategories",
+              "type": "navigate",
+              "title": "Categories",
+              "target": "CategoryBrowse"
+            },
+            {
+              "id": "openMyorders",
+              "type": "navigate",
+              "title": "My orders",
+              "target": "MyOrders"
+            },
+            {
+              "id": "openFindstores",
+              "type": "navigate",
+              "title": "Find stores",
+              "target": "StoreLocator"
+            }
+          ],
+          "face": "storefront",
+          "cards": [
+            {
+              "name": "Products",
+              "screen": "Products"
+            },
+            {
+              "name": "Brands",
+              "screen": "Brands"
+            },
+            {
+              "name": "Categories",
+              "screen": "Categories"
+            },
+            {
+              "name": "My orders",
+              "screen": "My orders"
+            },
+            {
+              "name": "Checkout",
+              "screen": "Checkout"
+            },
+            {
+              "name": "Find stores",
+              "screen": "Find stores"
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "ProductBrowse",
+          "schemaVersion": 2,
+          "title": "Products",
+          "screenType": "list",
+          "name": "Products",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on featured products, each row showing the photo, name, and SKU. Rows are ordered by name. The buyer types a name and the loaded rows narrow. On a wide screen the product stays beside the list.",
+          "purpose": "Added because the buyer browses featured products, sorts them by name, and opens one product beside the list.",
+          "filters": [
+            "NAME"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "NAME",
+            "SKU",
+            "PHOTO",
+            "STATUS"
+          ],
+          "endpoints": [
+            {
+              "name": "SEARCH_PRODUCTS",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "fixed": [
+                "STATUS[ACTIVE]"
+              ],
+              "parameters": [
+                "NAME[Contains]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "PHOTO",
+                "VIDEO"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_FEATURED",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "fixed": [
+                "IS_FEATURED[true]",
+                "STATUS[ACTIVE]"
+              ],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "PHOTO",
+                "VIDEO"
+              ],
+              "role": "primary",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_brand",
+            "jny_category",
+            "jny_buyer_order"
+          ],
+          "journeyStepIds": [
+            "stp_brand_3",
+            "stp_category_2",
+            "stp_buyer_order_1"
+          ],
+          "ctas": [
+            {
+              "name": "Search",
+              "endpoint": "SEARCH_PRODUCTS"
+            }
+          ],
+          "sort": "NAME",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "featured",
+              "endpoint": "GET_FEATURED",
+              "strategy": "CacheFirst",
+              "storage": "Memory",
+              "cacheDuration": 15
+            },
+            {
+              "id": "results",
+              "endpoint": "SEARCH_PRODUCTS",
+              "parameters": {
+                "name": "{state.query}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search products",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "featuredList",
+              "type": "cardList",
+              "title": "Featured",
+              "source": "featured",
+              "accent": "primary",
+              "action": "openProduct"
+            },
+            {
+              "id": "resultList",
+              "type": "cardList",
+              "title": "Results",
+              "source": "results",
+              "action": "openProduct"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No products match",
+              "subtitle": "Clear search to see featured items.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.query",
+                "notEquals": ""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear search",
+              "parameters": {
+                "field": "state.query",
+                "value": ""
+              }
+            },
+            {
+              "id": "openProduct",
+              "type": "navigate",
+              "title": "Open product",
+              "target": "ProductDetail",
+              "parameters": {
+                "sku": "{results.sku}"
+              }
+            }
+          ],
+          "face": "storefront",
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "ProductDetail",
+          "schemaVersion": 2,
+          "title": "Product",
+          "screenType": "detail",
+          "name": "Product",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on one product: name, SKU, description, photo, and status. Active variants for that product are listed with price and stock. The buyer reads the listing before ordering.",
+          "purpose": "Compare available offers for the selected product and continue with a variant.",
+          "filters": [
+            "SKU"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "NAME",
+            "SKU",
+            "DESCRIPTION",
+            "PHOTO",
+            "STATUS"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SKU",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "fixed": [],
+              "parameters": [
+                "SKU"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "STATUS",
+                "SELLER_ID",
+                "PHOTO",
+                "VIDEO",
+                "DATASHEET"
+              ],
+              "role": "primary",
+              "label": ""
+            },
+            {
+              "name": "GET_ACTIVE_BY_PRODUCT_ID",
+              "kind": "Query",
+              "table": "PRODUCT_VARIANTS",
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "parameters": [
+                "PRODUCT_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "PRICE",
+                "STOCK_QUANTITY"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "Products",
+              "via": "row"
+            }
+          ],
+          "journeyIds": [
+            "jny_brand",
+            "jny_category",
+            "jny_buyer_order",
+            "jny_admin_catalog"
+          ],
+          "journeyStepIds": [
+            "stp_brand_4",
+            "stp_category_3",
+            "stp_buyer_order_2",
+            "stp_admin_catalog_1",
+            "stp_admin_catalog_2"
+          ],
+          "ctas": [],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "sku",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [
+            {
+              "id": "product",
+              "endpoint": "GET_BY_SKU",
+              "parameters": {
+                "sku": "{route.sku}"
+              },
+              "strategy": "CacheFirst",
+              "storage": "Memory",
+              "cacheDuration": 120
+            },
+            {
+              "id": "variants",
+              "endpoint": "GET_ACTIVE_BY_PRODUCT_ID",
+              "parameters": {
+                "productId": "{product.id}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {},
+          "sections": [
+            {
+              "id": "summary",
+              "type": "summaryCard",
+              "title": "{product.name}",
+              "subtitle": "{product.sku}",
+              "badge": "{product.status}",
+              "source": "product",
+              "accent": "info"
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "shareProduct",
+                "copySku"
+              ]
+            },
+            {
+              "id": "seller",
+              "type": "entityCard",
+              "title": "Seller",
+              "value": "{product.sellerId}"
+            },
+            {
+              "id": "details",
+              "type": "keyValueList",
+              "source": "product",
+              "fields": [
+                "name",
+                "sku",
+                "status",
+                "sellerId",
+                "description"
+              ]
+            },
+            {
+              "id": "variantList",
+              "type": "relatedList",
+              "title": "Active variants",
+              "source": "variants"
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "checkout"
+            ]
+          },
+          "actions": [
+            {
+              "id": "shareProduct",
+              "type": "share",
+              "title": "Share",
+              "parameters": {
+                "text": "{product.name}",
+                "url": "{product.sku}"
+              }
+            },
+            {
+              "id": "copySku",
+              "type": "writeClipboard",
+              "title": "Copy SKU",
+              "parameters": {
+                "text": "{product.sku}"
+              }
+            },
+            {
+              "id": "checkout",
+              "type": "navigate",
+              "title": "Buy now",
+              "target": "CheckoutShipping",
+              "parameters": {
+                "sellerId": "{product.sellerId}",
+                "variantId": "{variants.id}",
+                "amount": "{variants.price}",
+                "sku": "{variants.sku}"
+              }
+            }
+          ],
+          "related": [
+            {
+              "name": "Variants",
+              "endpoint": "GET_ACTIVE_BY_PRODUCT_ID"
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "SellerProducts",
+          "schemaVersion": 2,
+          "title": "Seller products",
+          "screenType": "list",
+          "name": "Seller products",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the seller\u0027s active products, with SKU, name, status, and photo. The seller picks a variant and changes its stock or its price. The row updates to the new stock or price.",
+          "purpose": "Seller listings with stock/price sheets and camera listing photo capture.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "SKU",
+            "NAME",
+            "STATUS",
+            "PHOTO"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE_BY_SELLER",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "fixed": [
+                "STATUS[ACTIVE]"
+              ],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "STATUS",
+                "PHOTO",
+                "VIDEO"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "UPDATE_STOCK",
+              "kind": "Update",
+              "table": "PRODUCT_VARIANTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STOCK_QUANTITY"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Update stock",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "UPDATE_PRICE",
+              "kind": "Update",
+              "table": "PRODUCT_VARIANTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "PRICE"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Update price",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "UPDATE_PHOTO",
+              "kind": "Update",
+              "table": "PRODUCTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "PHOTO"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Save photo",
+              "confirm": false,
+              "destructive": false
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_stock",
+            "jny_price",
+            "jny_photo"
+          ],
+          "journeyStepIds": [
+            "stp_stock_1",
+            "stp_price_1",
+            "stp_photo_1"
+          ],
+          "ctas": [
+            {
+              "name": "Update stock",
+              "endpoint": "UPDATE_STOCK"
+            },
+            {
+              "name": "Update price",
+              "endpoint": "UPDATE_PRICE"
+            },
+            {
+              "name": "Save photo",
+              "endpoint": "UPDATE_PHOTO"
+            }
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "products",
+              "endpoint": "GET_ACTIVE_BY_SELLER",
+              "strategy": "LocalFirst",
+              "storage": "SQLite",
+              "refreshOnReconnect": true
+            }
+          ],
+          "localState": {
+            "query": "",
+            "stock": "",
+            "price": "",
+            "listingPhoto": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search my products",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Active products",
+              "source": "products",
+              "action": "openPrice"
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "openPhoto"
+              ]
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No products yet",
+              "subtitle": "Active listings appear here.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.query",
+                "equals": "__never__"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "openStock",
+              "openPrice"
+            ]
+          },
+          "actions": [
+            {
+              "id": "openStock",
+              "type": "openSheet",
+              "title": "Update stock",
+              "target": "stockSheet"
+            },
+            {
+              "id": "openPrice",
+              "type": "openSheet",
+              "title": "Update price",
+              "target": "priceSheet"
+            },
+            {
+              "id": "saveStock",
+              "type": "execute",
+              "title": "Save stock",
+              "style": "primary",
+              "endpoint": "UPDATE_STOCK",
+              "parameters": {
+                "id": "{products.id}",
+                "stockQuantity": "{state.stock}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Update stock for this variant?"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "products"
+                },
+                {
+                  "type": "notify",
+                  "message": "Save stock completed."
+                }
+              ]
+            },
+            {
+              "id": "savePrice",
+              "type": "execute",
+              "title": "Save price",
+              "style": "primary",
+              "endpoint": "UPDATE_PRICE",
+              "parameters": {
+                "id": "{products.id}",
+                "price": "{state.price}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Update price for this variant?"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "products"
+                },
+                {
+                  "type": "notify",
+                  "message": "Save price completed."
+                }
+              ]
+            },
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear search",
+              "parameters": {
+                "field": "state.query",
+                "value": ""
+              }
+            },
+            {
+              "id": "openPhoto",
+              "type": "openSheet",
+              "title": "Photo",
+              "target": "photoSheet"
+            },
+            {
+              "id": "uploadListingPhoto",
+              "type": "execute",
+              "title": "Upload",
+              "endpoint": "UPDATE_PHOTO",
+              "parameters": {
+                "id": "{products.id}",
+                "photo": "{state.listingPhoto}"
+              }
+            },
+            {
+              "id": "saveListingPhoto",
+              "type": "execute",
+              "title": "Save photo",
+              "endpoint": "UPDATE_PHOTO",
+              "parameters": {
+                "id": "{products.id}",
+                "photo": "{state.listingPhoto}"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "products"
+                }
+              ],
+              "message": "Listing photo captured."
+            }
+          ],
+          "sheets": [
+            {
+              "id": "stockSheet",
+              "type": "bottomSheet",
+              "title": "Update stock",
+              "components": [
+                {
+                  "id": "stockField",
+                  "type": "numberField",
+                  "title": "Stock quantity",
+                  "binding": "{state.stock}",
+                  "required": true
+                },
+                {
+                  "id": "stockSave",
+                  "type": "button",
+                  "title": "Save stock",
+                  "action": "saveStock"
+                }
+              ]
+            },
+            {
+              "id": "priceSheet",
+              "type": "bottomSheet",
+              "title": "Update price",
+              "components": [
+                {
+                  "id": "priceField",
+                  "type": "numberField",
+                  "title": "Price",
+                  "binding": "{state.price}",
+                  "format": "currency",
+                  "required": true
+                },
+                {
+                  "id": "priceSave",
+                  "type": "button",
+                  "title": "Save price",
+                  "action": "savePrice"
+                }
+              ]
+            },
+            {
+              "id": "photoSheet",
+              "type": "bottomSheet",
+              "title": "Listing photo",
+              "components": [
+                {
+                  "id": "listingCam",
+                  "type": "camera",
+                  "title": "Take listing photo",
+                  "binding": "{state.listingPhoto}"
+                },
+                {
+                  "id": "listingAttach",
+                  "type": "attachmentPanel",
+                  "title": "Or pick from gallery",
+                  "action": "uploadListingPhoto",
+                  "sources": [
+                    "camera",
+                    "gallery"
+                  ]
+                },
+                {
+                  "id": "photoSave",
+                  "type": "button",
+                  "title": "Save photo",
+                  "action": "saveListingPhoto"
+                }
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "ProductApproval",
+          "schemaVersion": 2,
+          "title": "Product approval",
+          "screenType": "list",
+          "name": "Product approval",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on products waiting for approval, with SKU, name, seller, and photo. The admin selects rows and approves them together, or rejects one row.",
+          "purpose": "Added because the admin approves several pending products at once, and can still reject one row.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [
+            "SKU",
+            "NAME",
+            "SELLER_ID",
+            "STATUS",
+            "PHOTO"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_PENDING_APPROVAL",
+              "kind": "Query",
+              "table": "PRODUCTS",
+              "fixed": [
+                "STATUS[PENDING_APPROVAL]"
+              ],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SKU",
+                "NAME",
+                "SELLER_ID",
+                "PHOTO",
+                "VIDEO",
+                "DATASHEET"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "PRODUCTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[ACTIVE]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "PRODUCTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[INACTIVE]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_admin_catalog",
+            "jny_admin_catalog_reject"
+          ],
+          "journeyStepIds": [
+            "stp_admin_catalog_1",
+            "stp_admin_catalog_reject_1"
+          ],
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            }
+          ],
+          "selection": "multiple",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "pending",
+              "endpoint": "GET_PENDING_APPROVAL",
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {},
+          "sections": [
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Pending approval",
+              "source": "pending",
+              "accent": "warning"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No pending products",
+              "subtitle": "Nothing waiting for approval.",
+              "icon": "tray"
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "rejectProduct",
+              "approveProduct"
+            ]
+          },
+          "actions": [
+            {
+              "id": "approveProduct",
+              "type": "execute",
+              "title": "Approve",
+              "style": "primary",
+              "endpoint": "APPROVE",
+              "parameters": {
+                "id": "{pending.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Approve selected products?"
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "Biometric"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "pending"
+                },
+                {
+                  "type": "notify",
+                  "message": "Approve completed."
+                }
+              ]
+            },
+            {
+              "id": "rejectProduct",
+              "type": "execute",
+              "title": "Reject",
+              "endpoint": "REJECT",
+              "parameters": {
+                "id": "{pending.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Reject? This changes the record immediately."
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "pending"
+                },
+                {
+                  "type": "notify",
+                  "message": "Reject completed."
+                }
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "BrandBrowse",
+          "schemaVersion": 2,
+          "title": "Brands",
+          "screenType": "list",
+          "name": "Brands",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on active brands, ordered by name, each row showing the name and logo. The buyer types a name and the loaded rows narrow.",
+          "purpose": "Added because catalog browse lists active brands in name order and narrows them in the search field.",
+          "filters": [
+            "NAME"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "NAME",
+            "LOGO",
+            "PHOTO"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE",
+              "kind": "Query",
+              "table": "BRANDS",
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "LOGO",
+                "PHOTO",
+                "BRAND_VIDEO",
+                "CATALOG_PDF"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "SEARCH_BY_NAME",
+              "kind": "Query",
+              "table": "BRANDS",
+              "fixed": [],
+              "parameters": [
+                "NAME[Contains]"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "LOGO",
+                "PHOTO",
+                "BRAND_VIDEO",
+                "CATALOG_PDF"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_brand"
+          ],
+          "journeyStepIds": [
+            "stp_brand_2"
+          ],
+          "ctas": [
+            {
+              "name": "Search",
+              "endpoint": "SEARCH_BY_NAME"
+            }
+          ],
+          "sort": "NAME",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "brands",
+              "endpoint": "GET_ACTIVE",
+              "strategy": "LocalOnly",
+              "storage": "Database"
+            },
+            {
+              "id": "results",
+              "endpoint": "SEARCH_BY_NAME",
+              "parameters": {
+                "name": "{state.query}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search brands",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Active brands",
+              "source": "brands",
+              "action": "openProducts"
+            },
+            {
+              "id": "results",
+              "type": "cardList",
+              "title": "Matches",
+              "source": "results",
+              "action": "openProducts"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No brands match",
+              "subtitle": "Clear search to see all brands.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.query",
+                "notEquals": ""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear search",
+              "parameters": {
+                "field": "state.query",
+                "value": ""
+              }
+            },
+            {
+              "id": "openProducts",
+              "type": "navigate",
+              "title": "Browse products",
+              "target": "ProductBrowse"
+            }
+          ],
+          "face": "storefront",
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "CategoryBrowse",
+          "schemaVersion": 2,
+          "title": "Categories",
+          "screenType": "list",
+          "name": "Categories",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on active categories on one page. Rows with the same parent sit under that parent as a heading. The buyer reads the tree without leaving the list.",
+          "purpose": "Added because catalog browse groups categories by their parent on one page.",
+          "filters": [
+            "PARENT_CATEGORY_ID"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "NAME",
+            "SLUG",
+            "ICON",
+            "PARENT_CATEGORY_ID"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE",
+              "kind": "Query",
+              "table": "CATEGORIES",
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "SLUG",
+                "ICON",
+                "BANNER",
+                "INTRO_VIDEO",
+                "PARENT_CATEGORY_ID"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_SUB_CATEGORIES",
+              "kind": "Query",
+              "table": "CATEGORIES",
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "parameters": [
+                "PARENT_CATEGORY_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "SLUG",
+                "ICON",
+                "BANNER",
+                "INTRO_VIDEO"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_category"
+          ],
+          "journeyStepIds": [
+            "stp_category_1"
+          ],
+          "groupBy": "PARENT_CATEGORY_ID",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "categories",
+              "endpoint": "GET_ACTIVE",
+              "strategy": "LocalOnly",
+              "storage": "SwiftData"
+            },
+            {
+              "id": "children",
+              "endpoint": "GET_SUB_CATEGORIES",
+              "parameters": {
+                "parentCategoryId": "{state.parentId}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {
+            "parentId": "",
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search categories",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "roots",
+              "type": "cardList",
+              "title": "Categories",
+              "source": "categories",
+              "action": "openProducts"
+            },
+            {
+              "id": "subs",
+              "type": "cardList",
+              "title": "Subcategories",
+              "source": "children",
+              "action": "openProducts"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No categories",
+              "subtitle": "Active categories appear here.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.query",
+                "equals": "__never__"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Reset",
+              "parameters": {
+                "field": "state.parentId",
+                "value": ""
+              }
+            },
+            {
+              "id": "openProducts",
+              "type": "navigate",
+              "title": "Browse products",
+              "target": "ProductBrowse"
+            }
+          ],
+          "face": "storefront",
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        }
+      ],
+      "generationStatus": "PENDING",
+      "generationErrors": [],
+      "moduleAnalysisId": "ma_demo_catalog_001",
+      "moduleAnalysisStatus": "APPROVED",
+      "dbTypeKey": "mssql",
+      "architecturalPatternKey": "Service",
+      "targetStackKey": "rust185",
+      "sourceRefs": [
+        {
+          "documentId": "doc_prompt",
+          "sectionId": "Approved marketplace scope"
+        }
+      ],
+      "moduleId": "ProductCatalogModule"
+    },
+    "domainConcepts": [
+      {
+        "id": "dc_0_products",
+        "name": "Products",
+        "description": "Marketplace product listings owned by a seller",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "BRAND_ID",
+          "PRIMARY_CATEGORY_ID",
+          "SKU",
+          "NAME",
+          "DESCRIPTION",
+          "PHOTO",
+          "VIDEO",
+          "DATASHEET",
+          "STATUS",
+          "IS_FEATURED",
+          "CREATED_DATE"
+        ],
+        "relationshipsMentioned": [
+          "BRANDS",
+          "CATEGORIES"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_0_product_variants",
+        "name": "Product Variants",
+        "description": "Sellable SKU variants of a product",
+        "attributesMentioned": [
+          "ID",
+          "PRODUCT_ID",
+          "SKU",
+          "PRICE",
+          "STOCK_QUANTITY",
+          "IS_ACTIVE"
+        ],
+        "relationshipsMentioned": [
+          "PRODUCTS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_0_categories",
+        "name": "Categories",
+        "description": "Catalog taxonomy",
+        "attributesMentioned": [
+          "ID",
+          "PARENT_CATEGORY_ID",
+          "NAME",
+          "SLUG",
+          "ICON",
+          "BANNER",
+          "INTRO_VIDEO",
+          "IS_ACTIVE"
+        ],
+        "relationshipsMentioned": [
+          "CATEGORIES"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_0_product_categories",
+        "name": "Product Categories",
+        "description": "Many-to-many product/category membership",
+        "attributesMentioned": [
+          "PRODUCT_ID",
+          "CATEGORY_ID"
+        ],
+        "relationshipsMentioned": [
+          "PRODUCTS",
+          "CATEGORIES"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_0_brands",
+        "name": "Brands",
+        "description": "Product brands",
+        "attributesMentioned": [
+          "ID",
+          "NAME",
+          "LOGO",
+          "PHOTO",
+          "BRAND_VIDEO",
+          "CATALOG_PDF",
+          "IS_ACTIVE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_0_attribute_definitions",
+        "name": "Attribute Definitions",
+        "description": "Variant attribute definitions (size, color)",
+        "attributesMentioned": [
+          "ID",
+          "NAME",
+          "CODE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_0_attribute_values",
+        "name": "Attribute Values",
+        "description": "Allowed values for an attribute",
+        "attributesMentioned": [
+          "ID",
+          "ATTRIBUTE_ID",
+          "VALUE"
+        ],
+        "relationshipsMentioned": [
+          "ATTRIBUTE_DEFINITIONS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_0_product_variant_attributes",
+        "name": "Product Variant Attributes",
+        "description": "Attribute values assigned to a variant",
+        "attributesMentioned": [
+          "VARIANT_ID",
+          "ATTRIBUTE_VALUE_ID"
+        ],
+        "relationshipsMentioned": [
+          "PRODUCT_VARIANTS",
+          "ATTRIBUTE_VALUES"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "acceptanceCriteria": [
+          "Only active listings appear to buyers.",
+          "An empty result lets the buyer clear filters without losing the current section."
+        ],
+        "processIds": [
+          "jny_brand",
+          "jny_category"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "C79790C1C896C447BFBEABB3CB8DB4FF417B5E41F14303C69E70A2F5DA71BFC9",
+        "id": "feat_4b765627a5d4",
+        "name": "Product discovery",
+        "description": "Browse available products by brand or category and compare in-stock variants.",
+        "actors": [
+          "Buyer"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Inactive stores are excluded.",
+          "Denying location permission must still allow manual browsing."
+        ],
+        "processIds": [
+          "jny_stores"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "69A525172DB6928E6D557996E49AC3F1830B824BD1944402EE1DF8245DF5FB08",
+        "id": "feat_fcb7720f85ee",
+        "name": "Store discovery",
+        "description": "Locate an active store and inspect its location.",
+        "actors": [
+          "Buyer"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "An unavailable variant cannot be ordered.",
+          "Require an active delivery method and a valid address.",
+          "Recheck price and stock before accepting the order. Never show a paid state on submission."
+        ],
+        "processIds": [
+          "jny_buyer_order"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "C3EE722A51221A24460E97D38B745D1CE8C0CCECA49A8095DCA397CBB34D81CE",
+        "id": "feat_829684ca02bb",
+        "name": "Direct checkout",
+        "description": "Choose an offer and delivery method, then confirm a single-seller order.",
+        "actors": [
+          "Buyer"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Stock cannot fall below zero.",
+          "A buyer cannot change a product photo."
+        ],
+        "processIds": [
+          "jny_stock",
+          "jny_price",
+          "jny_photo"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "98C2CB672B01399BAB76CAE67235488FC9D00DCED7ABD7B573C0EF26C08B5FD3",
+        "id": "feat_21ff1f1b4b52",
+        "name": "Listing maintenance",
+        "description": "Update stock, price and photos for seller-owned listings.",
+        "actors": [
+          "Seller"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Approved listings become eligible for discovery.",
+          "Rejected listings stay hidden."
+        ],
+        "processIds": [
+          "jny_admin_catalog",
+          "jny_admin_catalog_reject"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "DA5AAA44303DF57BFC34EC0B86F3EAB427E1EAE5FBE60B59E39C094BD568F570",
+        "id": "feat_11cb0a5100d6",
+        "name": "Catalog moderation",
+        "description": "Approve or reject pending listings before publication.",
+        "actors": [
+          "Platform Admin"
+        ]
+      }
+    ],
+    "processes": [
+      {
+        "id": "jny_brand",
+        "name": "Find products by brand",
+        "description": "The buyer can compare variants of a product from the selected brand.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_brand_1",
+            "order": 1,
+            "action": "Open the shop",
+            "condition": "",
+            "result": "Product discovery options appear.",
+            "ui": "screen",
+            "screenId": "ShopHome"
+          },
+          {
+            "id": "stp_brand_2",
+            "order": 2,
+            "action": "Choose an active brand",
+            "condition": "",
+            "result": "The brand narrows the catalog.",
+            "ui": "screen",
+            "screenId": "BrandBrowse"
+          },
+          {
+            "id": "stp_brand_3",
+            "order": 3,
+            "action": "Select a matching product",
+            "condition": "",
+            "result": "The selected SKU identifies a listing.",
+            "ui": "screen",
+            "screenId": "ProductBrowse"
+          },
+          {
+            "id": "stp_brand_4",
+            "order": 4,
+            "action": "Compare prices and stock",
+            "condition": "",
+            "result": "The buyer can compare variants of a product from the selected brand.",
+            "ui": "screen",
+            "screenId": "ProductDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_brand",
+        "application": "Customer site",
+        "moduleHints": [
+          "ProductCatalogModule"
+        ]
+      },
+      {
+        "id": "jny_category",
+        "name": "Explore a category",
+        "description": "The buyer sees matching products and can inspect a variant.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_category_1",
+            "order": 1,
+            "action": "Select a category",
+            "condition": "",
+            "result": "Subcategories and relevant products are available.",
+            "ui": "screen",
+            "screenId": "CategoryBrowse"
+          },
+          {
+            "id": "stp_category_2",
+            "order": 2,
+            "action": "Review the results",
+            "condition": "",
+            "result": "The selected listing opens by SKU.",
+            "ui": "screen",
+            "screenId": "ProductBrowse"
+          },
+          {
+            "id": "stp_category_3",
+            "order": 3,
+            "action": "Inspect available variants",
+            "condition": "",
+            "result": "The buyer sees matching products and can inspect a variant.",
+            "ui": "screen",
+            "screenId": "ProductDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_category",
+        "application": "Customer site",
+        "moduleHints": [
+          "ProductCatalogModule"
+        ]
+      },
+      {
+        "id": "jny_stores",
+        "name": "Find a store",
+        "description": "The buyer sees the selected store on the map.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_stores_1",
+            "order": 1,
+            "action": "Choose store finder",
+            "condition": "",
+            "result": "The locator opens.",
+            "ui": "screen",
+            "screenId": "ShopHome"
+          },
+          {
+            "id": "stp_stores_review0",
+            "order": 2,
+            "action": "Choose an area on the map",
+            "condition": "",
+            "result": "Only active stores in that area appear.",
+            "ui": "action",
+            "screenId": "StoreLocator"
+          },
+          {
+            "id": "stp_stores_2",
+            "order": 3,
+            "action": "Inspect an active store",
+            "condition": "",
+            "result": "The buyer sees the selected store on the map.",
+            "ui": "screen",
+            "screenId": "StoreLocator"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_stores",
+        "application": "Customer site",
+        "moduleHints": [
+          "ProductCatalogModule",
+          "SellerManagementModule"
+        ]
+      },
+      {
+        "id": "jny_buyer_order",
+        "name": "Place an order",
+        "description": "An accepted order appears in the buyer\u2019s order history with its reference and total.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_buyer_order_1",
+            "order": 1,
+            "action": "Choose a product",
+            "condition": "",
+            "result": "The catalog resolves the selected SKU.",
+            "ui": "screen",
+            "screenId": "ProductBrowse"
+          },
+          {
+            "id": "stp_buyer_order_2",
+            "order": 2,
+            "action": "Choose an available variant",
+            "condition": "",
+            "result": "The buyer sees the price for the selected offer.",
+            "ui": "screen",
+            "screenId": "ProductDetail"
+          },
+          {
+            "id": "stp_buyer_order_3",
+            "order": 3,
+            "action": "Enter the destination and select delivery",
+            "condition": "",
+            "result": "The buyer reviews the address and delivery method.",
+            "ui": "screen",
+            "screenId": "CheckoutShipping"
+          },
+          {
+            "id": "stp_buyer_order_4",
+            "order": 4,
+            "action": "Confirm the order",
+            "condition": "",
+            "result": "The service returns an order reference or explains why submission failed.",
+            "ui": "action",
+            "screenId": "ReturnQueue"
+          },
+          {
+            "id": "stp_buyer_order_5",
+            "order": 5,
+            "action": "Check the new order",
+            "condition": "",
+            "result": "An accepted order appears in the buyer\u2019s order history with its reference and total.",
+            "ui": "screen",
+            "screenId": "MyOrders"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_buyer_order",
+        "application": "Customer site",
+        "moduleHints": [
+          "ProductCatalogModule",
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_stock",
+        "name": "Adjust stock",
+        "description": "The variant reflects the corrected available quantity.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_stock_1",
+            "order": 1,
+            "action": "Choose a variant",
+            "condition": "",
+            "result": "Its current stock is shown.",
+            "ui": "screen",
+            "screenId": "SellerProducts"
+          },
+          {
+            "id": "stp_stock_review0",
+            "order": 2,
+            "action": "Enter the quantity on hand",
+            "condition": "",
+            "result": "A negative quantity is rejected.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_stock_2",
+            "order": 3,
+            "action": "Save the revised quantity",
+            "condition": "",
+            "result": "The variant reflects the corrected available quantity.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_stock",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "ProductCatalogModule"
+        ]
+      },
+      {
+        "id": "jny_price",
+        "name": "Set a listing price",
+        "description": "The new price is visible on the selected offer.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_price_1",
+            "order": 1,
+            "action": "Review the current price",
+            "condition": "",
+            "result": "The seller can verify the SKU.",
+            "ui": "screen",
+            "screenId": "SellerProducts"
+          },
+          {
+            "id": "stp_price_review0",
+            "order": 2,
+            "action": "Enter the new price",
+            "condition": "",
+            "result": "A valid amount is ready to save.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_price_2",
+            "order": 3,
+            "action": "Confirm the new price",
+            "condition": "",
+            "result": "The new price is visible on the selected offer.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_price",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "ProductCatalogModule"
+        ]
+      },
+      {
+        "id": "jny_photo",
+        "name": "Replace a listing photo",
+        "description": "The chosen listing shows the new photo.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_photo_1",
+            "order": 1,
+            "action": "Select an owned listing",
+            "condition": "",
+            "result": "The seller can preview the proposed image.",
+            "ui": "screen",
+            "screenId": "SellerProducts"
+          },
+          {
+            "id": "stp_photo_review0",
+            "order": 2,
+            "action": "Choose an image",
+            "condition": "",
+            "result": "The seller can inspect the selected photo before upload.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_photo_2",
+            "order": 3,
+            "action": "Upload the photo",
+            "condition": "",
+            "result": "The chosen listing shows the new photo.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_photo",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "ProductCatalogModule"
+        ]
+      },
+      {
+        "id": "jny_admin_catalog",
+        "name": "Approve a listing",
+        "description": "The approved product leaves the review queue.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_catalog_1",
+            "order": 1,
+            "action": "Inspect a pending listing",
+            "condition": "",
+            "result": "The operator sees its seller and product details.",
+            "ui": "screen",
+            "screenId": "ProductDetail"
+          },
+          {
+            "id": "stp_admin_catalog_review0",
+            "order": 2,
+            "action": "Verify the listing description and price",
+            "condition": "",
+            "result": "The listing is eligible for publication.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_admin_catalog_2",
+            "order": 3,
+            "action": "Approve publication",
+            "condition": "",
+            "result": "The approved product leaves the review queue.",
+            "ui": "action",
+            "screenId": "ProductDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_catalog",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "ProductCatalogModule"
+        ]
+      },
+      {
+        "id": "jny_admin_catalog_reject",
+        "name": "Reject a listing",
+        "description": "The listing remains unavailable to buyers.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_catalog_reject_1",
+            "order": 1,
+            "action": "Check the listing against publication rules",
+            "condition": "",
+            "result": "The operator identifies the issue.",
+            "ui": "screen",
+            "screenId": "ProductApproval"
+          },
+          {
+            "id": "stp_admin_catalog_reject_review0",
+            "order": 2,
+            "action": "Check the affected SKU",
+            "condition": "",
+            "result": "The decision applies only to the selected listing.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_admin_catalog_reject_2",
+            "order": 3,
+            "action": "Reject publication",
+            "condition": "",
+            "result": "The listing remains unavailable to buyers.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_catalog_reject",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "ProductCatalogModule"
+        ]
+      }
+    ]
+  }
+}

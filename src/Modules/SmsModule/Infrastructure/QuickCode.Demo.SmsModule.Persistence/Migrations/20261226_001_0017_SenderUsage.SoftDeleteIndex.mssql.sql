@@ -1,0 +1,4 @@
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.SENDER_USAGES', N'U') AND name = N'IX_SENDER_USAGES_IsDeleted')
+BEGIN
+    CREATE INDEX [IX_SENDER_USAGES_IsDeleted] ON [dbo].[SENDER_USAGES] ([IsDeleted]);
+END

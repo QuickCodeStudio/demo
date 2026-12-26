@@ -1,0 +1,70 @@
+{
+  "SHIPMENTS": [
+    {
+      "ORDER_ID": 4,
+      "SHIPPING_METHOD_ID": 8,
+      "TRACKING_NUMBER": "Advanced Region 1",
+      "STATUS": "FailedDelivery",
+      "SHIPPED_DATE": "2024-03-18T14:00:06.8515386Z",
+      "DELIVERED_DATE": "2025-04-28T21:57:23.3777789Z",
+      "COORDINATES": "41.063400,28.989800",
+      "PROOF_PHOTO": "https://picsum.photos/seed/21/400/300",
+      "SIGNATURE": "Ultimate Format 1"
+    },
+    {
+      "ORDER_ID": 3,
+      "SHIPPING_METHOD_ID": 3,
+      "TRACKING_NUMBER": "Recommended Preference 2",
+      "STATUS": "FailedDelivery",
+      "SHIPPED_DATE": "2025-07-23T11:18:46.9525196Z",
+      "DELIVERED_DATE": "2024-02-05T17:59:04.7363991Z",
+      "COORDINATES": "40.986400,29.035500",
+      "PROOF_PHOTO": "https://picsum.photos/seed/87/400/300",
+      "SIGNATURE": "Recommended Profile 2"
+    },
+    {
+      "ORDER_ID": 7,
+      "SHIPPING_METHOD_ID": 4,
+      "TRACKING_NUMBER": "Secondary Lot 3",
+      "STATUS": "InTransit",
+      "SHIPPED_DATE": "2024-08-09T23:36:23.9398466Z",
+      "DELIVERED_DATE": "2024-07-31T23:47:44.207169Z",
+      "COORDINATES": "41.016300,28.942500",
+      "PROOF_PHOTO": "https://picsum.photos/seed/159/400/300",
+      "SIGNATURE": "Express Template 3"
+    },
+    {
+      "ORDER_ID": 4,
+      "SHIPPING_METHOD_ID": 1,
+      "TRACKING_NUMBER": "Express Model 4",
+      "STATUS": "Pending",
+      "SHIPPED_DATE": "2024-09-20T11:27:18.7506289Z",
+      "DELIVERED_DATE": "2024-03-18T09:44:20.1110755Z",
+      "COORDINATES": "41.078300,29.009900",
+      "PROOF_PHOTO": "https://picsum.photos/seed/51/400/300",
+      "SIGNATURE": "Required Item 4"
+    },
+    {
+      "ORDER_ID": 3,
+      "SHIPPING_METHOD_ID": 2,
+      "TRACKING_NUMBER": "Archived Entity 5",
+      "STATUS": "Pending",
+      "SHIPPED_DATE": "2024-05-24T10:16:43.1540074Z",
+      "DELIVERED_DATE": "2025-06-14T18:24:56.9309579Z",
+      "COORDINATES": "41.023200,29.096300",
+      "PROOF_PHOTO": "https://picsum.photos/seed/190/400/300",
+      "SIGNATURE": "Professional Item 5"
+    },
+    {
+      "ORDER_ID": 8,
+      "SHIPPING_METHOD_ID": 8,
+      "TRACKING_NUMBER": "Enterprise Unit 6",
+      "STATUS": "Delivered",
+      "SHIPPED_DATE": "2024-11-24T21:34:21.9620163Z",
+      "DELIVERED_DATE": "2025-11-01T12:54:25.4890485Z",
+      "COORDINATES": "41.047900,28.996200",
+      "PROOF_PHOTO": "https://picsum.photos/seed/11/400/300",
+      "SIGNATURE": "Regional Rule 6"
+    }
+  ]
+}

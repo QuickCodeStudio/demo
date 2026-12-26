@@ -1,0 +1,1604 @@
+﻿{
+  "exportedAt": "2026-12-26T05:17:35.4040834Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000015",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "FinanceSettlementModule",
+  "moduleName": "FinanceSettlementModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": 1,
+  "lastGeneratedAt": "2026-04-27T14:25:00",
+  "sourceProjectAnalysisId": "a2000001-0000-4000-8000-000000000001",
+  "sourceModuleAnalysisId": "b2000005-0000-4000-8000-000000000001",
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-12-23T08:45:43",
+  "payload": {
+    "module": {
+      "id": "FinanceSettlementModule",
+      "moduleName": "FinanceSettlementModule",
+      "moduleKind": "GENERATED",
+      "platformModuleKey": "",
+      "description": "Seller payouts, commission entries, and ledger.",
+      "oneLiner": "Seller payouts, commission entries, and ledger.",
+      "boundedContext": "FinanceSettlement",
+      "domainConceptIds": [
+        "dc_4_payout_periods",
+        "dc_4_commission_models",
+        "dc_4_commission_rules",
+        "dc_4_seller_payouts",
+        "dc_4_payout_line_items",
+        "dc_4_commission_entries",
+        "dc_4_transaction_ledger",
+        "dc_4_financial_adjustments",
+        "dc_4_payout_reports"
+      ],
+      "capabilityIds": [
+        "feat_94ae480263a5",
+        "feat_f9dfe8e1649e"
+      ],
+      "processIds": [
+        "jny_admin_settlement",
+        "jny_approve_payout",
+        "jny_admin_payout_paid",
+        "jny_ledger"
+      ],
+      "dependsOnModuleIds": [
+        "SellerManagementModule",
+        "OrderManagementModule",
+        "PricingEngineModule"
+      ],
+      "crossModuleRefs": [],
+      "suggestedTables": [
+        "PAYOUT_PERIODS",
+        "COMMISSION_MODELS",
+        "COMMISSION_RULES",
+        "SELLER_PAYOUTS",
+        "PAYOUT_LINE_ITEMS",
+        "COMMISSION_ENTRIES",
+        "TRANSACTION_LEDGER",
+        "FINANCIAL_ADJUSTMENTS",
+        "PAYOUT_REPORTS"
+      ],
+      "documentModuleNames": [],
+      "screens": [
+        {
+          "screenId": "SellerPayouts",
+          "schemaVersion": 2,
+          "title": "Payouts",
+          "screenType": "list",
+          "name": "Payouts",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on pending payouts, ordered by the date they were requested. The admin selects rows and approves them together, then marks one payout paid. A separate call lists one seller\u0027s payouts.",
+          "purpose": "Payout queue with signature sign-off before approve.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [
+            "SELLER_ID",
+            "NET_PAYOUT_AMOUNT",
+            "STATUS",
+            "REQUESTED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "SELLER_PAYOUTS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "NET_PAYOUT_AMOUNT",
+                "STATUS",
+                "REQUESTED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_STATUS",
+              "kind": "Query",
+              "table": "SELLER_PAYOUTS",
+              "fixed": [],
+              "parameters": [
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "NET_PAYOUT_AMOUNT",
+                "STATUS",
+                "REQUESTED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "SELLER_PAYOUTS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "NET_PAYOUT_AMOUNT",
+                "STATUS",
+                "REQUESTED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "SELLER_PAYOUTS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NET_PAYOUT_AMOUNT",
+                "STATUS",
+                "REQUESTED_DATE",
+                "CREATED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "SELLER_PAYOUTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[APPROVED]",
+                "APPROVED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "MARK_AS_PAID",
+              "kind": "Update",
+              "table": "SELLER_PAYOUTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[PAID]",
+                "PAID_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Mark as paid",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_approve_payout",
+            "jny_admin_payout_paid",
+            "jny_bank"
+          ],
+          "journeyStepIds": [
+            "stp_approve_payout_1",
+            "stp_admin_payout_paid_1",
+            "stp_bank_review1"
+          ],
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Mark as paid",
+              "endpoint": "MARK_AS_PAID"
+            }
+          ],
+          "sort": "REQUESTED_DATE",
+          "selection": "multiple",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "payouts",
+              "endpoint": "GET_BY_STATUS",
+              "allEndpoint": "LIST",
+              "parameters": {
+                "status": "{state.status}"
+              },
+              "strategy": "RemoteOnly",
+              "storage": "Memory"
+            }
+          ],
+          "secureStorage": [
+            {
+              "id": "refreshToken",
+              "type": "SecureStorage",
+              "key": "auth.refreshToken",
+              "access": {
+                "authentication": "Biometric",
+                "deviceOnly": true
+              }
+            }
+          ],
+          "localState": {
+            "status": "PENDING",
+            "sellerId": "",
+            "query": "",
+            "approverSign": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search payouts",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "PENDING",
+                  "title": "Pending"
+                },
+                {
+                  "value": "APPROVED",
+                  "title": "Approved"
+                },
+                {
+                  "value": "PAID",
+                  "title": "Paid"
+                },
+                {
+                  "value": "FAILED",
+                  "title": "Failed"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "metrics",
+              "type": "grid",
+              "columns": 2,
+              "children": [
+                {
+                  "id": "netMetric",
+                  "type": "metricCard",
+                  "title": "Net payout",
+                  "value": "{payouts.netPayoutAmount}",
+                  "format": "currency"
+                },
+                {
+                  "id": "statusMetric",
+                  "type": "metricCard",
+                  "title": "Status",
+                  "value": "{payouts.status}"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Payouts",
+              "source": "payouts",
+              "accent": "warning"
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "openSign"
+              ]
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No payouts in this status",
+              "subtitle": "Try another status.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "markPaid",
+              "approvePayout"
+            ]
+          },
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show pending",
+              "parameters": {
+                "field": "state.status",
+                "value": "PENDING"
+              }
+            },
+            {
+              "id": "approvePayout",
+              "type": "execute",
+              "title": "Approve",
+              "style": "primary",
+              "endpoint": "APPROVE",
+              "parameters": {
+                "id": "{payouts.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Approve this payout?"
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "Biometric"
+              },
+              "enableIf": {
+                "field": "state.approverSign",
+                "notEmpty": true
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "payouts"
+                },
+                {
+                  "type": "notify",
+                  "message": "Approve completed."
+                }
+              ],
+              "showIf": {
+                "field": "state.status",
+                "equals": "PENDING"
+              }
+            },
+            {
+              "id": "markPaid",
+              "type": "execute",
+              "title": "Mark as paid",
+              "endpoint": "MARK_AS_PAID",
+              "parameters": {
+                "id": "{payouts.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Mark as paid? This changes the record immediately."
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "payouts"
+                },
+                {
+                  "type": "notify",
+                  "message": "Mark as paid completed."
+                }
+              ],
+              "showIf": {
+                "field": "state.status",
+                "equals": "APPROVED"
+              }
+            },
+            {
+              "id": "openSign",
+              "type": "openSheet",
+              "title": "Sign \u0026 approve",
+              "target": "payoutSignSheet",
+              "showIf": {
+                "field": "state.status",
+                "equals": "PENDING"
+              }
+            }
+          ],
+          "sheets": [
+            {
+              "id": "payoutSignSheet",
+              "type": "bottomSheet",
+              "title": "Approve with signature",
+              "components": [
+                {
+                  "id": "sign",
+                  "type": "signaturePad",
+                  "title": "Finance approver signature",
+                  "binding": "{state.approverSign}"
+                },
+                {
+                  "id": "signGo",
+                  "type": "button",
+                  "title": "Confirm approve",
+                  "action": "approvePayout"
+                }
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "CommissionEntries",
+          "schemaVersion": 2,
+          "title": "Commission entries",
+          "screenType": "list",
+          "name": "Commission entries",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on pending commission entries, with seller, order, and amount. A separate call lists entries for one seller.",
+          "purpose": "Added because settlement starts from the pending commission list. One seller\u0027s entries stay a separate call.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [
+            "SELLER_ID",
+            "ORDER_ID",
+            "COMMISSION_AMOUNT",
+            "STATUS"
+          ],
+          "endpoints": [
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "COMMISSION_ENTRIES",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "ORDER_ID",
+                "COMMISSION_AMOUNT",
+                "STATUS"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_STATUS",
+              "kind": "Query",
+              "table": "COMMISSION_ENTRIES",
+              "fixed": [],
+              "parameters": [
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "ORDER_ID",
+                "COMMISSION_AMOUNT",
+                "STATUS"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "COMMISSION_ENTRIES",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "SELLER_ID",
+                "ORDER_ID",
+                "COMMISSION_AMOUNT",
+                "STATUS"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "COMMISSION_ENTRIES",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_ID",
+                "COMMISSION_AMOUNT",
+                "CALCULATED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_admin_settlement"
+          ],
+          "journeyStepIds": [
+            "stp_admin_settlement_1"
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "entries",
+              "endpoint": "GET_BY_STATUS",
+              "allEndpoint": "LIST",
+              "parameters": {
+                "status": "{state.status}"
+              },
+              "strategy": "RemoteOnly",
+              "storage": "Memory"
+            }
+          ],
+          "localState": {
+            "status": "PENDING",
+            "sellerId": "",
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search entries",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "PENDING",
+                  "title": "Pending"
+                },
+                {
+                  "value": "APPLIED",
+                  "title": "Applied"
+                },
+                {
+                  "value": "PAID",
+                  "title": "Paid"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Commission entries",
+              "source": "entries",
+              "accent": "info"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No entries in this status",
+              "subtitle": "Try another status.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show pending",
+              "parameters": {
+                "field": "state.status",
+                "value": "PENDING"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "LedgerList",
+          "schemaVersion": 2,
+          "title": "Ledger",
+          "screenType": "list",
+          "name": "Ledger",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller",
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s ledger. Rows are grouped by transaction type and ordered by date. A separate call limits that ledger to a date range.",
+          "purpose": "Added because the seller reads the ledger in sections by type, ordered by date.",
+          "filters": [
+            "SELLER_ID",
+            "TRANSACTION_DATE"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "TRANSACTION_TYPE",
+            "AMOUNT",
+            "DESCRIPTION",
+            "TRANSACTION_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_AND_TYPE",
+              "kind": "Query",
+              "table": "TRANSACTION_LEDGER",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID",
+                "TRANSACTION_TYPE"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "TRANSACTION_TYPE",
+                "AMOUNT",
+                "DESCRIPTION",
+                "TRANSACTION_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "TRANSACTION_LEDGER",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "TRANSACTION_TYPE",
+                "AMOUNT",
+                "DESCRIPTION",
+                "TRANSACTION_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_TRANSACTIONS_BY_DATE_RANGE",
+              "kind": "Query",
+              "table": "TRANSACTION_LEDGER",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID",
+                "TRANSACTION_DATE_FROM",
+                "TRANSACTION_DATE_TO"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "TRANSACTION_TYPE",
+                "AMOUNT",
+                "DESCRIPTION",
+                "TRANSACTION_DATE"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_admin_settlement",
+            "jny_ledger"
+          ],
+          "journeyStepIds": [
+            "stp_admin_settlement_2",
+            "stp_ledger_1"
+          ],
+          "groupBy": "TRANSACTION_TYPE",
+          "sort": "TRANSACTION_DATE",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "ledger",
+              "endpoint": "GET_BY_SELLER_AND_TYPE",
+              "allEndpoint": "GET_BY_SELLER_ID",
+              "parameters": {
+                "transactionType": "{state.type}"
+              },
+              "strategy": "RemoteOnly",
+              "storage": "Memory"
+            },
+            {
+              "id": "ranged",
+              "endpoint": "GET_TRANSACTIONS_BY_DATE_RANGE",
+              "parameters": {
+                "transactionDateFrom": "{state.transactionDateFrom}",
+                "transactionDateTo": "{state.transactionDateTo}"
+              },
+              "strategy": "RemoteOnly",
+              "storage": "Memory"
+            }
+          ],
+          "localState": {
+            "type": "all",
+            "query": "",
+            "transactionDateFrom": "",
+            "transactionDateTo": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search ledger",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "typeChips",
+              "type": "filterChips",
+              "binding": "{state.type}",
+              "options": [
+                {
+                  "value": "all",
+                  "title": "All"
+                },
+                {
+                  "value": "SALE",
+                  "title": "Sale"
+                },
+                {
+                  "value": "REFUND",
+                  "title": "Refund"
+                },
+                {
+                  "value": "COMMISSION",
+                  "title": "Commission"
+                },
+                {
+                  "value": "PAYOUT",
+                  "title": "Payout"
+                },
+                {
+                  "value": "ADJUSTMENT_CREDIT",
+                  "title": "Credit"
+                },
+                {
+                  "value": "ADJUSTMENT_DEBIT",
+                  "title": "Debit"
+                },
+                {
+                  "value": "CHARGEBACK",
+                  "title": "Chargeback"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Ledger entries",
+              "source": "ledger"
+            },
+            {
+              "id": "transactionDateFrom",
+              "type": "datePicker",
+              "title": "From",
+              "binding": "{state.transactionDateFrom}"
+            },
+            {
+              "id": "transactionDateTo",
+              "type": "datePicker",
+              "title": "Through",
+              "binding": "{state.transactionDateTo}"
+            },
+            {
+              "id": "applyDates",
+              "type": "actionGroup",
+              "actions": [
+                "filterDates"
+              ]
+            },
+            {
+              "id": "rangeResults",
+              "type": "cardList",
+              "title": "Matching dates",
+              "source": "ranged"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No ledger rows",
+              "subtitle": "Clear the type filter to see everything.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.type",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show all",
+              "parameters": {
+                "field": "state.type",
+                "value": "all"
+              }
+            },
+            {
+              "id": "filterDates",
+              "type": "refresh",
+              "title": "Apply dates",
+              "target": "ranged"
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "PayoutPeriods",
+          "schemaVersion": 2,
+          "title": "Payout periods",
+          "screenType": "list",
+          "name": "Payout periods",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on the open payout period, ordered by start date. The admin closes that period and it is no longer the open period.",
+          "purpose": "Added because the admin lists the open period in start-date order and closes it.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [
+            "PERIOD_NAME",
+            "START_DATE",
+            "END_DATE",
+            "IS_CLOSED"
+          ],
+          "endpoints": [
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "PAYOUT_PERIODS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "PERIOD_NAME",
+                "START_DATE",
+                "END_DATE",
+                "IS_CLOSED"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_CLOSED",
+              "kind": "Query",
+              "table": "PAYOUT_PERIODS",
+              "fixed": [],
+              "parameters": [
+                "IS_CLOSED"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "PERIOD_NAME",
+                "START_DATE",
+                "END_DATE",
+                "IS_CLOSED"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "PAYOUT_PERIODS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "PERIOD_NAME",
+                "START_DATE",
+                "END_DATE",
+                "IS_CLOSED"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "CLOSE_PERIOD",
+              "kind": "Update",
+              "table": "PAYOUT_PERIODS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "IS_CLOSED[true]",
+                "CLOSED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Close period",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_admin_settlement"
+          ],
+          "journeyStepIds": [
+            "stp_admin_settlement_3"
+          ],
+          "ctas": [
+            {
+              "name": "Close period",
+              "endpoint": "CLOSE_PERIOD"
+            }
+          ],
+          "sort": "START_DATE",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "periods",
+              "endpoint": "GET_BY_CLOSED",
+              "allEndpoint": "LIST",
+              "parameters": {
+                "isClosed": "{state.status}"
+              },
+              "strategy": "Draft",
+              "storage": "KeyValue"
+            }
+          ],
+          "localState": {
+            "status": "false"
+          },
+          "sections": [
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "false",
+                  "title": "Open"
+                },
+                {
+                  "value": "true",
+                  "title": "Closed"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Payout periods",
+              "source": "periods",
+              "accent": "primary"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No periods in this view",
+              "subtitle": "Try another filter.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "closePeriod"
+            ]
+          },
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show open",
+              "parameters": {
+                "field": "state.status",
+                "value": "false"
+              }
+            },
+            {
+              "id": "closePeriod",
+              "type": "execute",
+              "title": "Close period",
+              "style": "primary",
+              "endpoint": "CLOSE_PERIOD",
+              "parameters": {
+                "id": "{periods.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Close period? This changes the record immediately."
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "Biometric"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "periods"
+                },
+                {
+                  "type": "notify",
+                  "message": "Close period completed."
+                }
+              ],
+              "showIf": {
+                "field": "state.status",
+                "equals": "false"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        }
+      ],
+      "generationStatus": "PENDING",
+      "generationErrors": [],
+      "moduleAnalysisId": "ma_demo_finance_001",
+      "moduleAnalysisStatus": "APPROVED",
+      "dbTypeKey": "mssql",
+      "architecturalPatternKey": "CqrsAndMediator",
+      "targetStackKey": "jdk25",
+      "sourceRefs": [
+        {
+          "documentId": "doc_prompt",
+          "sectionId": "Approved marketplace scope"
+        }
+      ],
+      "moduleId": "FinanceSettlementModule"
+    },
+    "domainConcepts": [
+      {
+        "id": "dc_4_payout_periods",
+        "name": "Payout Periods",
+        "description": "Settlement payout windows",
+        "attributesMentioned": [
+          "ID",
+          "PERIOD_NAME",
+          "START_DATE",
+          "END_DATE",
+          "IS_CLOSED",
+          "CLOSED_DATE",
+          "CREATED_DATE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_commission_models",
+        "name": "Commission Models",
+        "description": "Named commission models",
+        "attributesMentioned": [
+          "ID",
+          "MODEL_NAME",
+          "DESCRIPTION",
+          "COMMISSION_PERCENTAGE",
+          "IS_ACTIVE",
+          "CREATED_DATE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_commission_rules",
+        "name": "Commission Rules",
+        "description": "Scoped commission calculation rules",
+        "attributesMentioned": [
+          "ID",
+          "COMMISSION_MODEL_ID",
+          "RULE_NAME",
+          "MIN_ORDER_VALUE",
+          "MAX_ORDER_VALUE",
+          "OVERRIDE_PERCENTAGE",
+          "IS_ACTIVE",
+          "CREATED_DATE"
+        ],
+        "relationshipsMentioned": [
+          "COMMISSION_MODELS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_seller_payouts",
+        "name": "Seller Payouts",
+        "description": "Seller payout batches",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "PAYOUT_PERIOD_ID",
+          "TOTAL_EARNINGS",
+          "TOTAL_COMMISSION",
+          "TOTAL_ADJUSTMENTS",
+          "NET_PAYOUT_AMOUNT",
+          "STATUS",
+          "REQUESTED_DATE",
+          "APPROVED_DATE",
+          "PROCESSED_DATE",
+          "PAID_DATE",
+          "TRANSACTION_ID",
+          "NOTES",
+          "CREATED_DATE"
+        ],
+        "relationshipsMentioned": [
+          "PAYOUT_PERIODS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_payout_line_items",
+        "name": "Payout Line Items",
+        "description": "Line items inside a payout",
+        "attributesMentioned": [
+          "ID",
+          "PAYOUT_ID",
+          "ORDER_ID",
+          "ORDER_ITEM_ID",
+          "ITEM_AMOUNT",
+          "COMMISSION_AMOUNT",
+          "ADJUSTMENT_AMOUNT",
+          "NET_AMOUNT",
+          "CREATED_DATE"
+        ],
+        "relationshipsMentioned": [
+          "SELLER_PAYOUTS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_commission_entries",
+        "name": "Commission Entries",
+        "description": "Commission charged against a sale",
+        "attributesMentioned": [
+          "ID",
+          "ORDER_ID",
+          "ORDER_ITEM_ID",
+          "SELLER_ID",
+          "COMMISSION_MODEL_ID",
+          "COMMISSION_RULE_ID",
+          "ITEM_PRICE",
+          "COMMISSION_PERCENTAGE",
+          "COMMISSION_AMOUNT",
+          "STATUS",
+          "CALCULATED_DATE",
+          "APPLIED_DATE"
+        ],
+        "relationshipsMentioned": [
+          "COMMISSION_MODELS",
+          "COMMISSION_RULES"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_transaction_ledger",
+        "name": "Transaction Ledger",
+        "description": "Seller financial ledger",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "TRANSACTION_TYPE",
+          "AMOUNT",
+          "REFERENCE_ID",
+          "REFERENCE_TYPE",
+          "DESCRIPTION",
+          "TRANSACTION_DATE",
+          "CREATED_DATE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_financial_adjustments",
+        "name": "Financial Adjustments",
+        "description": "Manual credit/debit adjustments",
+        "attributesMentioned": [
+          "ID",
+          "SELLER_ID",
+          "PAYOUT_ID",
+          "AMOUNT",
+          "REASON",
+          "NOTES",
+          "CREATED_BY_USER_ID",
+          "APPROVED_BY_USER_ID",
+          "CREATED_DATE",
+          "APPROVED_DATE",
+          "IS_ACTIVE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_4_payout_reports",
+        "name": "Payout Reports",
+        "description": "Payout period reports",
+        "attributesMentioned": [
+          "ID",
+          "PAYOUT_PERIOD_ID",
+          "TOTAL_SELLERS",
+          "TOTAL_PAYOUTS",
+          "TOTAL_AMOUNT",
+          "SUCCESSFUL_PAYOUTS",
+          "FAILED_PAYOUTS",
+          "PENDING_PAYOUTS",
+          "GENERATED_DATE"
+        ],
+        "relationshipsMentioned": [
+          "PAYOUT_PERIODS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "acceptanceCriteria": [
+          "Check the payout against its period and commission records.",
+          "Only an approved payout can be marked paid, once."
+        ],
+        "processIds": [
+          "jny_admin_settlement",
+          "jny_approve_payout",
+          "jny_admin_payout_paid"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "10A23F6AE5F9CA3FBCCD194EA8EDB565E64B1D34959EC368C3D7A40AE70D9B4A",
+        "id": "feat_94ae480263a5",
+        "name": "Payout reconciliation",
+        "description": "Reconcile commissions, close a period and approve seller payouts.",
+        "actors": [
+          "Platform Admin"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Seller identity comes from the current account.",
+          "A date filter cannot expand the seller\u2019s access."
+        ],
+        "processIds": [
+          "jny_ledger"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "14BE02C26D390BEF55AA2DE4F9BAC5341DF701628054A6443C23E3D4D464553A",
+        "id": "feat_f9dfe8e1649e",
+        "name": "Seller statement",
+        "description": "Inspect seller ledger entries for a selected period.",
+        "actors": [
+          "Seller"
+        ]
+      }
+    ],
+    "processes": [
+      {
+        "id": "jny_admin_settlement",
+        "name": "Close a settlement period",
+        "description": "The closed period no longer accepts changes.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_settlement_1",
+            "order": 1,
+            "action": "Inspect outstanding commissions",
+            "condition": "",
+            "result": "The operator can reconcile charges.",
+            "ui": "screen",
+            "screenId": "CommissionEntries"
+          },
+          {
+            "id": "stp_admin_settlement_2",
+            "order": 2,
+            "action": "Compare ledger entries",
+            "condition": "",
+            "result": "The period balances are verified.",
+            "ui": "screen",
+            "screenId": "LedgerList"
+          },
+          {
+            "id": "stp_admin_settlement_3",
+            "order": 3,
+            "action": "Select the open period",
+            "condition": "",
+            "result": "The operator reviews its dates.",
+            "ui": "screen",
+            "screenId": "PayoutPeriods"
+          },
+          {
+            "id": "stp_admin_settlement_4",
+            "order": 4,
+            "action": "Confirm period closure",
+            "condition": "",
+            "result": "The closed period no longer accepts changes.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_settlement",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "FinanceSettlementModule"
+        ]
+      },
+      {
+        "id": "jny_approve_payout",
+        "name": "Approve a payout",
+        "description": "The pending payout is approved for recording.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_approve_payout_1",
+            "order": 1,
+            "action": "Inspect the seller and amount",
+            "condition": "",
+            "result": "The operator verifies the payout against its period.",
+            "ui": "screen",
+            "screenId": "SellerPayouts"
+          },
+          {
+            "id": "stp_approve_payout_review0",
+            "order": 2,
+            "action": "Compare the period total with the payable amount",
+            "condition": "",
+            "result": "The reconciled amount agrees.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_approve_payout_2",
+            "order": 3,
+            "action": "Approve the payout",
+            "condition": "",
+            "result": "The pending payout is approved for recording.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_approve_payout",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "FinanceSettlementModule"
+        ]
+      },
+      {
+        "id": "jny_admin_payout_paid",
+        "name": "Mark a payout paid",
+        "description": "The payout is recorded as paid without sending funds.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_payout_paid_1",
+            "order": 1,
+            "action": "Select an approved payout",
+            "condition": "",
+            "result": "The operator checks the payment reference.",
+            "ui": "screen",
+            "screenId": "SellerPayouts"
+          },
+          {
+            "id": "stp_admin_payout_paid_review0",
+            "order": 2,
+            "action": "Verify that the transfer already occurred",
+            "condition": "",
+            "result": "The existing payment can be recorded without moving money.",
+            "ui": "action",
+            "screenId": "CheckoutShipping"
+          },
+          {
+            "id": "stp_admin_payout_paid_2",
+            "order": 3,
+            "action": "Confirm the recorded payment",
+            "condition": "",
+            "result": "The payout is recorded as paid without sending funds.",
+            "ui": "action",
+            "screenId": "CheckoutShipping"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_payout_paid",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "FinanceSettlementModule"
+        ]
+      },
+      {
+        "id": "jny_ledger",
+        "name": "Reconcile earnings",
+        "description": "The seller can reconcile the entries in the chosen period.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_ledger_1",
+            "order": 1,
+            "action": "Open the seller statement",
+            "condition": "",
+            "result": "The seller sees recent ledger entries.",
+            "ui": "screen",
+            "screenId": "LedgerList"
+          },
+          {
+            "id": "stp_ledger_review0",
+            "order": 2,
+            "action": "Set the statement period",
+            "condition": "",
+            "result": "Both dates are selected.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_ledger_review1",
+            "order": 3,
+            "action": "Filter by entry type",
+            "condition": "",
+            "result": "The seller can reconcile the entries in the chosen period.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_ledger",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "FinanceSettlementModule"
+        ]
+      }
+    ]
+  }
+}

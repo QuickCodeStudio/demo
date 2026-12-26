@@ -1,0 +1,298 @@
+name: "EmailModule - Build and Deploy"
+
+on:
+  workflow_call:
+  workflow_dispatch:
+ 
+env:
+  PROJECT_ID: main-quickcode
+  PROJECT_NAME: demo
+  GAR_LOCATION: europe-west1
+  SERVICE: demo-email
+  REGION: europe-west1
+  REPO: main-quickcode-docker-repo
+  DOCKER_IMAGE_NAME: 'demo_email_'
+  DOCKER_REPO_NAME: api
+  DOCKER_FILE_PATH: 'src/Modules/EmailModule/Presentation/QuickCode.Demo.EmailModule.Api/'
+  WIF_PROVIDER: ${{ secrets.WIF_PROVIDER }}
+  WIF_SERVICE_ACCOUNT: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+  QUICKCODE_SESSION_ID: ${{ secrets.QUICKCODE_SESSION_ID }}
+  QUICKCODE_RUN_ID: ${{ secrets.QUICKCODE_RUN_ID }}
+  BUILD_STEP_NAME: BuildAndPushContainerModuleApi
+  DEPLOY_STEP_NAME: DeployToCloudRunModuleApi
+  STEP_PARAMS: EmailModule
+  READ_CONNECTION_STRING: "Data Source=${{ secrets.QUICKCODE_MSSQL_HOST }};Initial Catalog=demo__email;User ID=${{ secrets.QUICKCODE_MSSQL_USER }};Password=${{ secrets.QUICKCODE_MSSQL_PASSWORD }};TrustServerCertificate=True;"
+  WRITE_CONNECTION_STRING: "Data Source=${{ secrets.QUICKCODE_MSSQL_HOST }};Initial Catalog=demo__email;User ID=${{ secrets.QUICKCODE_MSSQL_USER }};Password=${{ secrets.QUICKCODE_MSSQL_PASSWORD }};TrustServerCertificate=True;"
+  ELASTIC_CONNECTION_STRING: ${{ secrets.QUICKCODE_ELASTIC }}
+  QUICKCODE_GATEWAY_JWT_PUBLIC_KEY: ${{secrets.QUICKCODE_GATEWAY_JWT_PUBLIC_KEY}}
+  BLOB_PROVIDER: ${{ secrets.BLOB_PROVIDER }}
+  AZURE_ACCOUNT_NAME: ${{ secrets.AZURE_ACCOUNT_NAME }}
+  AZURE_ACCOUNT_KEY: ${{ secrets.AZURE_ACCOUNT_KEY }}
+  AZURE_BLOB_CONTAINER_NAME: ${{ secrets.AZURE_BLOB_CONTAINER_NAME }}
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  R2_BUCKET: ${{ secrets.R2_BUCKET }}
+  R2_PUBLIC_BASE_URL: ${{ secrets.R2_PUBLIC_BASE_URL }}
+  R2_KEY_PREFIX: ${{ secrets.R2_KEY_PREFIX }}
+  
+jobs:
+  deploy:
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Changes
+        if: github.event_name != 'workflow_dispatch'
+        uses: dorny/paths-filter@v2
+        id: changes
+        with:
+          filters: |
+            src:
+              - '.github/**'
+              - 'src/Shared/**'
+              - 'src/Modules/EmailModule/**'
+
+      - name: Google Auth
+        id: auth
+        uses: 'google-github-actions/auth@v2'
+        with:
+          token_format: 'access_token'
+          workload_identity_provider: '${{ env.WIF_PROVIDER }}' # e.g. - projects/123456789/locations/global/workloadIdentityPools/my-pool/providers/my-provider
+          service_account: '${{ env.WIF_SERVICE_ACCOUNT }}' 
+          
+      - name: Docker Auth
+        id: docker-auth
+        uses: 'docker/login-action@v3'
+        with:
+          username: 'oauth2accesstoken'
+          password: '${{ steps.auth.outputs.access_token }}'
+          registry: '${{ env.GAR_LOCATION }}-docker.pkg.dev'
+      
+      - name: Build and Push Container Started
+        if: always() && github.event_name != 'workflow_dispatch'
+        run: |
+          curl -f -S --connect-timeout 15 --max-time 60 --retry 3 --retry-delay 5 "https://api.quickcode.net/api/GenerateSite/UpdateGeneratorActionByProject?projectName=${{ env.PROJECT_NAME }}&step=${{ env.BUILD_STEP_NAME }}&stepParameters=${{ env.STEP_PARAMS }}&isCompleted=false&message=InProgress&runId=${{ env.QUICKCODE_RUN_ID }}"
+          echo "Build started notification sent"
+
+      # continue-on-error: keep notify steps running and Complete Deployments reachable.
+      # Failure is reported via message=Error:... (IsFailedActionOutput), not via red job alone.
+      - name: Build and Push Container
+        id: build
+        if: steps.changes.outputs.src == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |-
+          docker buildx build \
+            --file ${{ env.DOCKER_FILE_PATH }}Dockerfile \
+            -t "${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO }}/${{ env.DOCKER_REPO_NAME }}:${{ env.DOCKER_IMAGE_NAME }}${{ github.sha }}" \
+            --push \
+             src/
+          
+      - name: Build and Push Container Finished
+        id: notify_build_done
+        if: always() && github.event_name != 'workflow_dispatch'
+        run: |
+          # Backend treats only messages starting with "Error:" as failures.
+          STATUS_MSG="Error: Docker build failed"
+          if [ "${{ steps.build.outcome }}" = "success" ]; then STATUS_MSG="Completed"; fi
+          if [ "${{ steps.build.outcome }}" = "skipped" ]; then STATUS_MSG="Skipped"; fi
+          curl -f -S --connect-timeout 15 --max-time 60 --retry 3 --retry-delay 5 --get \
+            --data-urlencode "projectName=${{ env.PROJECT_NAME }}" \
+            --data-urlencode "step=${{ env.BUILD_STEP_NAME }}" \
+            --data-urlencode "stepParameters=${{ env.STEP_PARAMS }}" \
+            --data-urlencode "isCompleted=true" \
+            --data-urlencode "message=${STATUS_MSG}" \
+            --data-urlencode "runId=${{ env.QUICKCODE_RUN_ID }}" \
+            "https://api.quickcode.net/api/GenerateSite/UpdateGeneratorActionByProject"
+          echo "Build finished notification sent (${STATUS_MSG})"
+
+      - name: Deploy to Cloud Run Started
+        if: always() && github.event_name != 'workflow_dispatch'
+        run: |
+          curl -f -S --connect-timeout 15 --max-time 60 --retry 3 --retry-delay 5 "https://api.quickcode.net/api/GenerateSite/UpdateGeneratorActionByProject?projectName=${{ env.PROJECT_NAME }}&step=${{ env.DEPLOY_STEP_NAME }}&stepParameters=${{ env.STEP_PARAMS }}&isCompleted=false&message=InProgress&runId=${{ env.QUICKCODE_RUN_ID }}"
+          echo "Deploy started notification sent"
+
+      - name: Check EMAIL settings
+        id: messaging
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          EMAIL_PROFILES: ${{ vars.EMAIL_PROFILES }}
+          EMAIL_FAILOVER_ENABLED: ${{ vars.EMAIL_FAILOVER_ENABLED }}
+          EMAIL_MAX_ATTEMPTS: ${{ vars.EMAIL_MAX_ATTEMPTS }}
+          EMAIL_QUEUE_WORKER: ${{ vars.EMAIL_QUEUE_WORKER }}
+          EMAIL_QUEUE_TRIGGER_KEY: ${{ secrets.EMAIL_QUEUE_TRIGGER_KEY }}
+          EMAIL_AWS_REGION: ${{ vars.EMAIL_AWS_REGION }}
+          EMAIL_AWS_AUTH_MODE: ${{ vars.EMAIL_AWS_AUTH_MODE }}
+          EMAIL_AWS_ACCESS_KEY_ID: ${{ secrets.EMAIL_AWS_ACCESS_KEY_ID }}
+          EMAIL_AWS_SECRET_ACCESS_KEY: ${{ secrets.EMAIL_AWS_SECRET_ACCESS_KEY }}
+          EMAIL_AWS_SESSION_TOKEN: ${{ secrets.EMAIL_AWS_SESSION_TOKEN }}
+          EMAIL_AWS_ROLE_ARN: ${{ vars.EMAIL_AWS_ROLE_ARN }}
+          EMAIL_AWS_CONFIGURATION_SET: ${{ vars.EMAIL_AWS_CONFIGURATION_SET }}
+          EMAIL_AWS_FROM: ${{ vars.EMAIL_AWS_FROM }}
+          EMAIL_AWS_2_REGION: ${{ vars.EMAIL_AWS_2_REGION }}
+          EMAIL_AWS_2_AUTH_MODE: ${{ vars.EMAIL_AWS_2_AUTH_MODE }}
+          EMAIL_AWS_2_ACCESS_KEY_ID: ${{ secrets.EMAIL_AWS_2_ACCESS_KEY_ID }}
+          EMAIL_AWS_2_SECRET_ACCESS_KEY: ${{ secrets.EMAIL_AWS_2_SECRET_ACCESS_KEY }}
+          EMAIL_AWS_2_SESSION_TOKEN: ${{ secrets.EMAIL_AWS_2_SESSION_TOKEN }}
+          EMAIL_AWS_2_ROLE_ARN: ${{ vars.EMAIL_AWS_2_ROLE_ARN }}
+          EMAIL_AWS_2_CONFIGURATION_SET: ${{ vars.EMAIL_AWS_2_CONFIGURATION_SET }}
+          EMAIL_AWS_2_FROM: ${{ vars.EMAIL_AWS_2_FROM }}
+          EMAIL_SMTP_HOST: ${{ vars.EMAIL_SMTP_HOST }}
+          EMAIL_SMTP_PORT: ${{ vars.EMAIL_SMTP_PORT }}
+          EMAIL_SMTP_SECURITY: ${{ vars.EMAIL_SMTP_SECURITY }}
+          EMAIL_SMTP_AUTH_MODE: ${{ vars.EMAIL_SMTP_AUTH_MODE }}
+          EMAIL_SMTP_USERNAME: ${{ vars.EMAIL_SMTP_USERNAME }}
+          EMAIL_SMTP_PASSWORD: ${{ secrets.EMAIL_SMTP_PASSWORD }}
+          EMAIL_SMTP_FROM: ${{ vars.EMAIL_SMTP_FROM }}
+          EMAIL_SMTP_2_HOST: ${{ vars.EMAIL_SMTP_2_HOST }}
+          EMAIL_SMTP_2_PORT: ${{ vars.EMAIL_SMTP_2_PORT }}
+          EMAIL_SMTP_2_SECURITY: ${{ vars.EMAIL_SMTP_2_SECURITY }}
+          EMAIL_SMTP_2_AUTH_MODE: ${{ vars.EMAIL_SMTP_2_AUTH_MODE }}
+          EMAIL_SMTP_2_USERNAME: ${{ vars.EMAIL_SMTP_2_USERNAME }}
+          EMAIL_SMTP_2_PASSWORD: ${{ secrets.EMAIL_SMTP_2_PASSWORD }}
+          EMAIL_SMTP_2_FROM: ${{ vars.EMAIL_SMTP_2_FROM }}
+          EMAIL_SENDGRID_API_KEY: ${{ secrets.EMAIL_SENDGRID_API_KEY }}
+          EMAIL_SENDGRID_DATA_REGION: ${{ vars.EMAIL_SENDGRID_DATA_REGION }}
+          EMAIL_SENDGRID_FROM: ${{ vars.EMAIL_SENDGRID_FROM }}
+          EMAIL_SENDGRID_2_API_KEY: ${{ secrets.EMAIL_SENDGRID_2_API_KEY }}
+          EMAIL_SENDGRID_2_DATA_REGION: ${{ vars.EMAIL_SENDGRID_2_DATA_REGION }}
+          EMAIL_SENDGRID_2_FROM: ${{ vars.EMAIL_SENDGRID_2_FROM }}
+          EMAIL_CUSTOM_URL: ${{ vars.EMAIL_CUSTOM_URL }}
+          EMAIL_CUSTOM_ALLOWED_HOSTS: ${{ vars.EMAIL_CUSTOM_ALLOWED_HOSTS }}
+          EMAIL_CUSTOM_AUTH_TYPE: ${{ vars.EMAIL_CUSTOM_AUTH_TYPE }}
+          EMAIL_CUSTOM_TOKEN: ${{ secrets.EMAIL_CUSTOM_TOKEN }}
+          EMAIL_CUSTOM_USERNAME: ${{ vars.EMAIL_CUSTOM_USERNAME }}
+          EMAIL_CUSTOM_HEADER_NAME: ${{ vars.EMAIL_CUSTOM_HEADER_NAME }}
+          EMAIL_CUSTOM_FIELD_MAP: ${{ vars.EMAIL_CUSTOM_FIELD_MAP }}
+          EMAIL_CUSTOM_ID_PATH: ${{ vars.EMAIL_CUSTOM_ID_PATH }}
+          EMAIL_CUSTOM_FROM: ${{ vars.EMAIL_CUSTOM_FROM }}
+          EMAIL_CUSTOM_2_URL: ${{ vars.EMAIL_CUSTOM_2_URL }}
+          EMAIL_CUSTOM_2_ALLOWED_HOSTS: ${{ vars.EMAIL_CUSTOM_2_ALLOWED_HOSTS }}
+          EMAIL_CUSTOM_2_AUTH_TYPE: ${{ vars.EMAIL_CUSTOM_2_AUTH_TYPE }}
+          EMAIL_CUSTOM_2_TOKEN: ${{ secrets.EMAIL_CUSTOM_2_TOKEN }}
+          EMAIL_CUSTOM_2_USERNAME: ${{ vars.EMAIL_CUSTOM_2_USERNAME }}
+          EMAIL_CUSTOM_2_HEADER_NAME: ${{ vars.EMAIL_CUSTOM_2_HEADER_NAME }}
+          EMAIL_CUSTOM_2_FIELD_MAP: ${{ vars.EMAIL_CUSTOM_2_FIELD_MAP }}
+          EMAIL_CUSTOM_2_ID_PATH: ${{ vars.EMAIL_CUSTOM_2_ID_PATH }}
+          EMAIL_CUSTOM_2_FROM: ${{ vars.EMAIL_CUSTOM_2_FROM }}
+        run: python3 .github/scripts/messaging-env.py 'src/Modules/EmailModule/Presentation/QuickCode.Demo.EmailModule.Api/secrets.json'
+
+      - name: Deploy to Cloud Run
+        id: deploy
+        if: steps.build.outcome == 'success' && steps.messaging.outcome == 'success'
+        continue-on-error: true
+        uses: google-github-actions/deploy-cloudrun@v1
+        with:
+          service: ${{ env.SERVICE }}
+          region: ${{ env.REGION }}
+          env_vars: |
+            ASPNETCORE_ENVIRONMENT=CloudRun 
+            ASPNETCORE_URLS=http://+
+            READ_CONNECTION_STRING=${{env.READ_CONNECTION_STRING}}
+            WRITE_CONNECTION_STRING=${{env.WRITE_CONNECTION_STRING}}
+            DB_TYPE=mssql
+            DB_HOST=${{ secrets.QUICKCODE_MSSQL_HOST }}
+            DB_PORT=1433
+            DB_USERNAME=${{ secrets.QUICKCODE_MSSQL_USER }}
+            DB_PASSWORD=${{ secrets.QUICKCODE_MSSQL_PASSWORD }}
+            DB_DATABASE=demo__email
+            MODULE_NAME=EmailModule
+            QC_SERVICE_NAME=EmailModule
+            QC_GATEWAY_URL=https://demo-gateway-821209474183.europe-west1.run.app
+            GATEWAY_INTERNAL_TOKEN_KEY=${{ secrets.QC_SERVICE_EMAILMODULE }}
+            ELASTIC_CONNECTION_STRING=${{env.ELASTIC_CONNECTION_STRING}}
+            DOTNET_SYSTEM_NET_HTTP_SOCKETSHTTPHANDLER_HTTP3SUPPORT=false 
+            QUICKCODE_PROJECT_KEY=${{env.PROJECT_NAME}}
+            QUICKCODE_PORTAL_URL=https://${{env.PROJECT_NAME}}-portal.quickcode.net
+            QUICKCODE_GATEWAY_JWT_PUBLIC_KEY=${{env.QUICKCODE_GATEWAY_JWT_PUBLIC_KEY}}
+            BLOB_PROVIDER=${{env.BLOB_PROVIDER}}
+            AZURE_ACCOUNT_NAME=${{env.AZURE_ACCOUNT_NAME}}
+            AZURE_ACCOUNT_KEY=${{env.AZURE_ACCOUNT_KEY}}
+            AZURE_BLOB_CONTAINER_NAME=${{env.AZURE_BLOB_CONTAINER_NAME}}
+            R2_ACCOUNT_ID=${{env.R2_ACCOUNT_ID}}
+            R2_ACCESS_KEY_ID=${{env.R2_ACCESS_KEY_ID}}
+            R2_SECRET_ACCESS_KEY=${{env.R2_SECRET_ACCESS_KEY}}
+            R2_BUCKET=${{env.R2_BUCKET}}
+            R2_PUBLIC_BASE_URL=${{env.R2_PUBLIC_BASE_URL}}
+            R2_KEY_PREFIX=${{env.R2_KEY_PREFIX}}
+            ${{ steps.messaging.outputs.env }}
+            
+          image: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO }}/${{ env.DOCKER_REPO_NAME }}:${{ env.DOCKER_IMAGE_NAME }}${{ github.sha }}
+          flags: |
+            --port=80
+            --allow-unauthenticated
+            --min=0
+            --max=1
+            --min-instances=0
+            --max-instances=1
+            --cpu=1
+            --memory=512Mi
+            --timeout=300
+      - name: Deploy to Cloud Run Finished
+        id: notify_deploy_done
+        env:
+          MESSAGING_STATUS: ${{ steps.messaging.outputs.status }}
+        if: always() && github.event_name != 'workflow_dispatch'
+        run: |
+          # Backend treats only messages starting with "Error:" as failures.
+          STATUS_MSG="Error: Cloud Run deploy failed"
+          if [ "${{ steps.deploy.outcome }}" = "success" ]; then STATUS_MSG="${MESSAGING_STATUS:-Deployed}"; fi
+          if [ "${{ steps.messaging.outcome }}" = "failure" ]; then STATUS_MSG="${MESSAGING_STATUS:-Error: Messaging settings could not be checked}"; fi
+          if [ "${{ steps.deploy.outcome }}" = "skipped" ]; then
+            if [ "${{ steps.build.outcome }}" = "failure" ]; then
+              STATUS_MSG="Error: Skipped because build failed"
+            elif [ "${{ steps.build.outcome }}" = "skipped" ]; then
+              STATUS_MSG="Skipped"
+            else
+              STATUS_MSG="${MESSAGING_STATUS:-Error: Skipped because build did not succeed}"
+            fi
+          fi
+          curl -f -S --connect-timeout 15 --max-time 60 --retry 3 --retry-delay 5 --get \
+            --data-urlencode "projectName=${{ env.PROJECT_NAME }}" \
+            --data-urlencode "step=${{ env.DEPLOY_STEP_NAME }}" \
+            --data-urlencode "stepParameters=${{ env.STEP_PARAMS }}" \
+            --data-urlencode "isCompleted=true" \
+            --data-urlencode "message=${STATUS_MSG}" \
+            --data-urlencode "runId=${{ env.QUICKCODE_RUN_ID }}" \
+            "https://api.quickcode.net/api/GenerateSite/UpdateGeneratorActionByProject"
+          echo "Deploy finished notification sent (${STATUS_MSG})"
+
+      - name: Notify job completed (fallback)
+        if: always() && (steps.notify_build_done.outcome == 'failure' || steps.notify_deploy_done.outcome == 'failure')
+        run: |
+          for i in 1 2 3; do
+            curl -f -S --connect-timeout 15 --max-time 30 --retry 2 --retry-delay 3 --get \
+              --data-urlencode "projectName=${{ env.PROJECT_NAME }}" \
+              --data-urlencode "step=${{ env.BUILD_STEP_NAME }}" \
+              --data-urlencode "stepParameters=${{ env.STEP_PARAMS }}" \
+              --data-urlencode "isCompleted=true" \
+              --data-urlencode "message=Error: Build notification failed" \
+              --data-urlencode "runId=${{ env.QUICKCODE_RUN_ID }}" \
+              "https://api.quickcode.net/api/GenerateSite/UpdateGeneratorActionByProject" && \
+            curl -f -S --connect-timeout 15 --max-time 30 --retry 2 --retry-delay 3 --get \
+              --data-urlencode "projectName=${{ env.PROJECT_NAME }}" \
+              --data-urlencode "step=${{ env.DEPLOY_STEP_NAME }}" \
+              --data-urlencode "stepParameters=${{ env.STEP_PARAMS }}" \
+              --data-urlencode "isCompleted=true" \
+              --data-urlencode "message=Error: Deploy notification failed" \
+              --data-urlencode "runId=${{ env.QUICKCODE_RUN_ID }}" \
+              "https://api.quickcode.net/api/GenerateSite/UpdateGeneratorActionByProject" && break
+            sleep 5
+          done
+        continue-on-error: true
+          
+      - name: Report failed manual deploy
+        if: github.event_name == 'workflow_dispatch' && steps.deploy.outcome != 'success'
+        run: |
+          echo "::error::The service was not deployed. See the build, settings and deploy steps."
+          exit 1
+
+      - name: Show Output
+        run: echo ${{ steps.deploy.outputs.url }}
+

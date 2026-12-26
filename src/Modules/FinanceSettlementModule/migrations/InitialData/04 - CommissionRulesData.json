@@ -1,0 +1,58 @@
+{
+  "COMMISSION_RULES": [
+    {
+      "COMMISSION_MODEL_ID": 6,
+      "RULE_NAME": "Extended Role 1",
+      "MIN_ORDER_VALUE": 207.85,
+      "MAX_ORDER_VALUE": 268.20,
+      "OVERRIDE_PERCENTAGE": 22.92744714,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2022-12-26T01:34:12.4403553Z"
+    },
+    {
+      "COMMISSION_MODEL_ID": 5,
+      "RULE_NAME": "Popular Option 2",
+      "MIN_ORDER_VALUE": 990.50,
+      "MAX_ORDER_VALUE": 512.54,
+      "OVERRIDE_PERCENTAGE": 96.21475069,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2024-08-31T22:19:57.2881184Z"
+    },
+    {
+      "COMMISSION_MODEL_ID": 7,
+      "RULE_NAME": "Local Level 3",
+      "MIN_ORDER_VALUE": 839.60,
+      "MAX_ORDER_VALUE": 542.25,
+      "OVERRIDE_PERCENTAGE": 79.75440797,
+      "IS_ACTIVE": false,
+      "CREATED_DATE": "2024-07-27T06:48:01.741854Z"
+    },
+    {
+      "COMMISSION_MODEL_ID": 8,
+      "RULE_NAME": "General Channel 4",
+      "MIN_ORDER_VALUE": 950.29,
+      "MAX_ORDER_VALUE": 62.74,
+      "OVERRIDE_PERCENTAGE": 5.01077310,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2023-09-09T22:42:01.5058006Z"
+    },
+    {
+      "COMMISSION_MODEL_ID": 3,
+      "RULE_NAME": "Modern Schema 5",
+      "MIN_ORDER_VALUE": 174.63,
+      "MAX_ORDER_VALUE": 14.74,
+      "OVERRIDE_PERCENTAGE": 65.13169276,
+      "IS_ACTIVE": true,
+      "CREATED_DATE": "2024-08-30T20:14:57.681519Z"
+    },
+    {
+      "COMMISSION_MODEL_ID": 1,
+      "RULE_NAME": "Premium Format 6",
+      "MIN_ORDER_VALUE": 610.11,
+      "MAX_ORDER_VALUE": 316.38,
+      "OVERRIDE_PERCENTAGE": 38.44121678,
+      "IS_ACTIVE": false,
+      "CREATED_DATE": "2023-10-23T06:41:46.7847647Z"
+    }
+  ]
+}

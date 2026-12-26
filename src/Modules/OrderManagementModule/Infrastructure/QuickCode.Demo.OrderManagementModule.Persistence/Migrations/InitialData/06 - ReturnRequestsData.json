@@ -1,0 +1,70 @@
+{
+  "RETURN_REQUESTS": [
+    {
+      "ORDER_ID": 5,
+      "ORDER_ITEM_ID": 4,
+      "REASON": "Basic Profile 1",
+      "STATUS": "Completed",
+      "REQUESTED_DATE": "2025-02-09T07:06:44.2566672Z",
+      "UPDATED_DATE": "2025-02-14T02:20:58.1090653Z",
+      "EVIDENCE_PHOTO": "https://picsum.photos/seed/728/400/300",
+      "SIGNATURE": "Default Schema 1",
+      "VOICE_NOTE": "Agreement contract template retention budget panel funnel coupon."
+    },
+    {
+      "ORDER_ID": 2,
+      "ORDER_ITEM_ID": 3,
+      "REASON": "Legacy Entity 2",
+      "STATUS": "Approved",
+      "REQUESTED_DATE": "2025-09-06T21:16:27.382087Z",
+      "UPDATED_DATE": "2024-12-14T20:02:50.0496979Z",
+      "EVIDENCE_PHOTO": "https://picsum.photos/seed/650/400/300",
+      "SIGNATURE": "Preferred Tier 2",
+      "VOICE_NOTE": "Reject ticket notes session cost agenda."
+    },
+    {
+      "ORDER_ID": 2,
+      "ORDER_ITEM_ID": 5,
+      "REASON": "Internal Protocol 3",
+      "STATUS": "ShippedByCustomer",
+      "REQUESTED_DATE": "2025-08-25T07:23:55.8841841Z",
+      "UPDATED_DATE": "2025-01-15T22:56:43.512403Z",
+      "EVIDENCE_PHOTO": "https://picsum.photos/seed/453/400/300",
+      "SIGNATURE": "Lite Status 3",
+      "VOICE_NOTE": "Alpha archive review document request account invoice."
+    },
+    {
+      "ORDER_ID": 3,
+      "ORDER_ITEM_ID": 6,
+      "REASON": "Recommended Preference 4",
+      "STATUS": "Requested",
+      "REQUESTED_DATE": "2025-01-03T06:13:41.6580763Z",
+      "UPDATED_DATE": "2025-10-23T07:47:03.0706658Z",
+      "EVIDENCE_PHOTO": "https://picsum.photos/seed/688/400/300",
+      "SIGNATURE": "Legacy Theme 4",
+      "VOICE_NOTE": "System alert account workflow catalog inventory notification reminder milestone notification meeting."
+    },
+    {
+      "ORDER_ID": 1,
+      "ORDER_ITEM_ID": 1,
+      "REASON": "Professional Batch 5",
+      "STATUS": "Requested",
+      "REQUESTED_DATE": "2025-04-17T23:03:35.5316933Z",
+      "UPDATED_DATE": "2024-09-25T19:03:55.8927644Z",
+      "EVIDENCE_PHOTO": "https://picsum.photos/seed/602/400/300",
+      "SIGNATURE": "Local Source 5",
+      "VOICE_NOTE": "Export balance system pipeline customer cycle ledger."
+    },
+    {
+      "ORDER_ID": 5,
+      "ORDER_ITEM_ID": 6,
+      "REASON": "Priority Entity 6",
+      "STATUS": "Rejected",
+      "REQUESTED_DATE": "2025-04-07T15:09:08.1041938Z",
+      "UPDATED_DATE": "2025-02-21T04:29:40.2008793Z",
+      "EVIDENCE_PHOTO": "https://picsum.photos/seed/178/400/300",
+      "SIGNATURE": "Optional State 6",
+      "VOICE_NOTE": "Service archive batch notification notes audience balance."
+    }
+  ]
+}

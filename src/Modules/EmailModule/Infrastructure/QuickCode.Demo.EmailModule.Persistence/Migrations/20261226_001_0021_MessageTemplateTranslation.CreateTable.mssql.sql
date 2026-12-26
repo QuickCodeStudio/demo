@@ -1,0 +1,13 @@
+IF OBJECT_ID(N'dbo.MESSAGE_TEMPLATE_TRANSLATIONS', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[MESSAGE_TEMPLATE_TRANSLATIONS] (
+        [ID] int IDENTITY(1,1) NOT NULL,
+        [TEMPLATE_NAME] nvarchar(250) NOT NULL,
+        [LANGUAGE] nvarchar(250) NOT NULL,
+        [SUBJECT] nvarchar(250) NOT NULL,
+        [CONTENT] nvarchar(max) NOT NULL,
+        [IsDeleted] bit NOT NULL DEFAULT 0,
+        [DeletedOnUtc] datetime2(7) NULL,
+        CONSTRAINT [PK_MESSAGE_TEMPLATE_TRANSLATIONS] PRIMARY KEY ([ID])
+    );
+END;

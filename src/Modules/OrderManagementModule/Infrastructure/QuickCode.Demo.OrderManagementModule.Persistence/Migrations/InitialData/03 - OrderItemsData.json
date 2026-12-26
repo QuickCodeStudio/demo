@@ -1,0 +1,58 @@
+{
+  "ORDER_ITEMS": [
+    {
+      "ORDER_ID": 7,
+      "PRODUCT_VARIANT_ID": 88,
+      "PRODUCT_NAME": "Orbit Bluetooth Speaker",
+      "SKU": "ULT-0001",
+      "QUANTITY": 9,
+      "UNIT_PRICE": 4777.13,
+      "TOTAL_PRICE": 2611.95
+    },
+    {
+      "ORDER_ID": 6,
+      "PRODUCT_VARIANT_ID": 60,
+      "PRODUCT_NAME": "Harbor Ceramic Mug",
+      "SKU": "EXP-0002",
+      "QUANTITY": 68,
+      "UNIT_PRICE": 826.52,
+      "TOTAL_PRICE": 315.62
+    },
+    {
+      "ORDER_ID": 3,
+      "PRODUCT_VARIANT_ID": 482,
+      "PRODUCT_NAME": "Skyline Laptop Sleeve",
+      "SKU": "PRE-0003",
+      "QUANTITY": 90,
+      "UNIT_PRICE": 3851.30,
+      "TOTAL_PRICE": 3554.62
+    },
+    {
+      "ORDER_ID": 4,
+      "PRODUCT_VARIANT_ID": 60,
+      "PRODUCT_NAME": "Aurora Desk Lamp",
+      "SKU": "VER-0004",
+      "QUANTITY": 64,
+      "UNIT_PRICE": 1063.23,
+      "TOTAL_PRICE": 1905.73
+    },
+    {
+      "ORDER_ID": 5,
+      "PRODUCT_VARIANT_ID": 225,
+      "PRODUCT_NAME": "Nimbus Wireless Mouse",
+      "SKU": "SPE-0005",
+      "QUANTITY": 95,
+      "UNIT_PRICE": 321.59,
+      "TOTAL_PRICE": 3546.74
+    },
+    {
+      "ORDER_ID": 3,
+      "PRODUCT_VARIANT_ID": 158,
+      "PRODUCT_NAME": "Ember Candle Trio",
+      "SKU": "ENT-0006",
+      "QUANTITY": 33,
+      "UNIT_PRICE": 1336.18,
+      "TOTAL_PRICE": 1950.82
+    }
+  ]
+}

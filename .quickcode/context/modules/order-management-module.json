@@ -1,0 +1,3063 @@
+﻿{
+  "exportedAt": "2026-12-26T05:17:35.4040834Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000013",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "OrderManagementModule",
+  "moduleName": "OrderManagementModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": 1,
+  "lastGeneratedAt": "2026-04-27T14:25:00",
+  "sourceProjectAnalysisId": "a2000001-0000-4000-8000-000000000001",
+  "sourceModuleAnalysisId": "b2000003-0000-4000-8000-000000000001",
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-12-23T08:45:43",
+  "payload": {
+    "module": {
+      "id": "OrderManagementModule",
+      "moduleName": "OrderManagementModule",
+      "moduleKind": "GENERATED",
+      "platformModuleKey": "",
+      "description": "Customer orders, items, shipments, and returns.",
+      "oneLiner": "Orders, line items, shipments, and returns.",
+      "boundedContext": "OrderManagement",
+      "domainConceptIds": [
+        "dc_2_orders",
+        "dc_2_order_items",
+        "dc_2_shipments",
+        "dc_2_shipping_methods",
+        "dc_2_order_status_history",
+        "dc_2_order_status_manager",
+        "dc_2_return_requests"
+      ],
+      "capabilityIds": [
+        "feat_829684ca02bb",
+        "feat_ce757de981b3",
+        "feat_fe34edea8af5",
+        "feat_15dc68b8a8b1",
+        "feat_abad13cd31d0"
+      ],
+      "processIds": [
+        "jny_buyer_order",
+        "jny_track",
+        "jny_buyer_cancel",
+        "jny_audit_orders",
+        "jny_seller_fulfill",
+        "jny_deliver",
+        "jny_evidence",
+        "jny_seller_return_approve",
+        "jny_seller_return_reject",
+        "jny_return_item",
+        "jny_follow_return"
+      ],
+      "dependsOnModuleIds": [
+        "ProductCatalogModule",
+        "SellerManagementModule"
+      ],
+      "crossModuleRefs": [],
+      "suggestedTables": [
+        "ORDERS",
+        "ORDER_ITEMS",
+        "SHIPMENTS",
+        "SHIPPING_METHODS",
+        "ORDER_STATUS_HISTORY",
+        "ORDER_STATUS_MANAGER",
+        "RETURN_REQUESTS"
+      ],
+      "documentModuleNames": [],
+      "screens": [
+        {
+          "screenId": "MyOrders",
+          "schemaVersion": 2,
+          "title": "My orders",
+          "screenType": "list",
+          "name": "My orders",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on the signed-in buyer\u0027s orders, ordered by date, with order number, status, total, and date. On a wide screen the order stays beside the list.",
+          "purpose": "Added because the buyer tracks their own orders, sorted by date, and opens one beside the list.",
+          "filters": [
+            "CUSTOMER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "CUSTOMER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT",
+            "ORDER_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_CUSTOMER_AND_STATUS",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "CUSTOMER_ID",
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_CUSTOMER_ID",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "CUSTOMER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_buyer_order",
+            "jny_track",
+            "jny_buyer_cancel",
+            "jny_return_item",
+            "jny_follow_return"
+          ],
+          "journeyStepIds": [
+            "stp_buyer_order_5",
+            "stp_track_1",
+            "stp_buyer_cancel_1",
+            "stp_return_item_1",
+            "stp_follow_return_1"
+          ],
+          "sort": "ORDER_DATE",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "orders",
+              "endpoint": "GET_BY_CUSTOMER_AND_STATUS",
+              "allEndpoint": "GET_BY_CUSTOMER_ID",
+              "parameters": {
+                "status": "{state.status}"
+              },
+              "strategy": "CacheFirst",
+              "storage": "Memory",
+              "cacheDuration": 5
+            }
+          ],
+          "localState": {
+            "status": "all",
+            "query": ""
+          },
+          "computedFields": {
+            "visibleCount": {
+              "type": "count",
+              "source": "orders"
+            }
+          },
+          "appearance": {
+            "density": "comfortable",
+            "cardStyle": "elevated",
+            "cornerRadius": "md"
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search orders",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "all",
+                  "title": "All"
+                },
+                {
+                  "value": "PENDING_PAYMENT",
+                  "title": "Awaiting payment"
+                },
+                {
+                  "value": "PROCESSING",
+                  "title": "Processing"
+                },
+                {
+                  "value": "SHIPPED",
+                  "title": "Shipped"
+                },
+                {
+                  "value": "DELIVERED",
+                  "title": "Delivered"
+                },
+                {
+                  "value": "COMPLETED",
+                  "title": "Completed"
+                },
+                {
+                  "value": "CANCELLED",
+                  "title": "Cancelled"
+                },
+                {
+                  "value": "RETURN_REQUESTED",
+                  "title": "Return requested"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "My orders",
+              "source": "orders",
+              "action": "openOrder",
+              "itemTemplate": {
+                "title": "{item.orderNumber}",
+                "subtitle": "{item.orderDate}",
+                "description": "{item.status}",
+                "badge": "{item.status}",
+                "trailing": "{item.totalAmount}",
+                "trailingFormat": "currency",
+                "currency": "USD",
+                "tapAction": "openOrder",
+                "styleWhen": [
+                  {
+                    "when": {
+                      "field": "item.status",
+                      "equals": "CANCELLED"
+                    },
+                    "accent": "danger"
+                  },
+                  {
+                    "when": {
+                      "field": "item.status",
+                      "equals": "DELIVERED"
+                    },
+                    "accent": "success"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No orders match",
+              "subtitle": "Clear filters to see every order.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear filters",
+              "parameters": {
+                "field": "state.status",
+                "value": "all"
+              }
+            },
+            {
+              "id": "openOrder",
+              "type": "navigate",
+              "title": "Open order",
+              "target": "OrderDetail",
+              "parameters": {
+                "orderNumber": "{orders.orderNumber}"
+              }
+            }
+          ],
+          "events": {
+            "onAppear": [
+              {
+                "type": "refresh",
+                "target": "orders"
+              }
+            ],
+            "onChange": [
+              {
+                "watch": "state.status",
+                "steps": [
+                  {
+                    "type": "refresh",
+                    "target": "orders"
+                  }
+                ]
+              }
+            ]
+          },
+          "noSearchResults": {
+            "title": "No matching orders",
+            "action": "clearFilters"
+          },
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "AllOrders",
+          "schemaVersion": 2,
+          "title": "All orders",
+          "screenType": "list",
+          "name": "All orders",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens with a customer picker. Choosing a customer reloads that customer\u0027s orders, ordered by date. On a wide screen the order stays beside the list.",
+          "purpose": "Investigate purchases by customer across the marketplace.",
+          "filters": [
+            "CUSTOMER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "CUSTOMER_ID",
+              "source": "picker",
+              "options": {
+                "name": "LIST",
+                "kind": "Query",
+                "table": "ORDERS",
+                "parameters": [],
+                "fixed": [],
+                "select": [
+                  "CUSTOMER_ID"
+                ],
+                "value": "CUSTOMER_ID",
+                "label": "CUSTOMER_ID"
+              }
+            }
+          ],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT",
+            "ORDER_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_CUSTOMER_AND_STATUS",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "CUSTOMER_ID",
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_CUSTOMER_ID",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "CUSTOMER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ],
+              "role": "primary",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "CUSTOMER_ID"
+              ],
+              "role": "lookup",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_audit_orders"
+          ],
+          "journeyStepIds": [
+            "stp_audit_orders_1"
+          ],
+          "sort": "ORDER_DATE",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "orders",
+              "endpoint": "GET_BY_CUSTOMER_AND_STATUS",
+              "allEndpoint": "GET_BY_CUSTOMER_ID",
+              "parameters": {
+                "customerId": "{state.customerId}",
+                "status": "{state.status}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {
+            "customerId": "",
+            "status": "all",
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "customerPick",
+              "type": "entityPicker",
+              "title": "Customer",
+              "binding": "{state.customerId}",
+              "endpoint": "LIST",
+              "displayField": "customerId",
+              "valueField": "customerId",
+              "minSearchLength": 1
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "all",
+                  "title": "All"
+                },
+                {
+                  "value": "PENDING_PAYMENT",
+                  "title": "Awaiting payment"
+                },
+                {
+                  "value": "PROCESSING",
+                  "title": "Processing"
+                },
+                {
+                  "value": "SHIPPED",
+                  "title": "Shipped"
+                },
+                {
+                  "value": "DELIVERED",
+                  "title": "Delivered"
+                },
+                {
+                  "value": "COMPLETED",
+                  "title": "Completed"
+                },
+                {
+                  "value": "CANCELLED",
+                  "title": "Cancelled"
+                },
+                {
+                  "value": "RETURN_REQUESTED",
+                  "title": "Return requested"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Orders",
+              "source": "orders"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "Pick a customer",
+              "subtitle": "Choose a customer to load orders.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.customerId",
+                "equals": ""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear customer",
+              "parameters": {
+                "field": "state.customerId",
+                "value": ""
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "SellerOrders",
+          "schemaVersion": 2,
+          "title": "Seller orders",
+          "screenType": "list",
+          "name": "Seller orders",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The screen opens on the signed-in seller\u0027s orders, ordered by date. On a wide screen the order stays beside the list. The seller uses this list to start fulfillment.",
+          "purpose": "Added because the seller fulfills their own orders, sorted by date, and opens one beside the list.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT",
+            "ORDER_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_AND_STATUS",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID",
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_NUMBER",
+                "STATUS",
+                "TOTAL_AMOUNT",
+                "ORDER_DATE"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_seller_fulfill",
+            "jny_deliver"
+          ],
+          "journeyStepIds": [
+            "stp_seller_fulfill_1",
+            "stp_deliver_1"
+          ],
+          "sort": "ORDER_DATE",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "orders",
+              "endpoint": "GET_BY_SELLER_AND_STATUS",
+              "allEndpoint": "GET_BY_SELLER_ID",
+              "parameters": {
+                "status": "{state.status}"
+              },
+              "strategy": "OfflineSync",
+              "storage": "SQLite",
+              "refreshOnReconnect": true,
+              "conflictPolicy": "ManualReview"
+            }
+          ],
+          "localState": {
+            "status": "all",
+            "query": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search seller orders",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "all",
+                  "title": "All"
+                },
+                {
+                  "value": "PENDING_PAYMENT",
+                  "title": "Awaiting payment"
+                },
+                {
+                  "value": "PROCESSING",
+                  "title": "Processing"
+                },
+                {
+                  "value": "SHIPPED",
+                  "title": "Shipped"
+                },
+                {
+                  "value": "DELIVERED",
+                  "title": "Delivered"
+                },
+                {
+                  "value": "COMPLETED",
+                  "title": "Completed"
+                },
+                {
+                  "value": "CANCELLED",
+                  "title": "Cancelled"
+                },
+                {
+                  "value": "RETURN_REQUESTED",
+                  "title": "Return requested"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Seller orders",
+              "source": "orders",
+              "accent": "info",
+              "action": "openShipment"
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "openShipment"
+              ]
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No orders match",
+              "subtitle": "Clear filters to see every order.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear filters",
+              "parameters": {
+                "field": "state.status",
+                "value": "all"
+              }
+            },
+            {
+              "id": "openShipment",
+              "type": "navigate",
+              "title": "Shipment",
+              "target": "ShipmentDetail",
+              "parameters": {
+                "orderId": "{orders.id}"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "OrderDetail",
+          "schemaVersion": 2,
+          "title": "Order",
+          "screenType": "detail",
+          "name": "Order",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "Inspect the items in a personal order, cancel an eligible purchase or follow a return.",
+          "purpose": "Order detail with shipment link, map, and call shortcuts.",
+          "filters": [
+            "ORDER_NUMBER"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "ORDER_NUMBER",
+            "STATUS",
+            "TOTAL_AMOUNT"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_ORDER_NUMBER",
+              "kind": "Query",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "ORDER_NUMBER"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "STATUS",
+                "TOTAL_AMOUNT"
+              ],
+              "role": "primary",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_ORDER_ID",
+              "kind": "Query",
+              "table": "ORDER_ITEMS",
+              "fixed": [],
+              "parameters": [
+                "ORDER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "PRODUCT_NAME",
+                "SKU",
+                "QUANTITY",
+                "UNIT_PRICE",
+                "TOTAL_PRICE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "CANCEL_ORDER",
+              "kind": "Update",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[CANCELLED]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Cancel order",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "My orders",
+              "via": "row"
+            }
+          ],
+          "journeyIds": [
+            "jny_track",
+            "jny_buyer_cancel",
+            "jny_return_item",
+            "jny_follow_return",
+            "jny_audit_orders",
+            "jny_admin_seller_suspend"
+          ],
+          "journeyStepIds": [
+            "stp_track_2",
+            "stp_buyer_cancel_2",
+            "stp_return_item_2",
+            "stp_follow_return_2",
+            "stp_track_review0",
+            "stp_buyer_cancel_3",
+            "stp_audit_orders_review1",
+            "stp_admin_seller_suspend_review0"
+          ],
+          "ctas": [
+            {
+              "name": "Cancel order",
+              "endpoint": "CANCEL_ORDER"
+            }
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "orderNumber",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [
+            {
+              "id": "order",
+              "endpoint": "GET_BY_ORDER_NUMBER",
+              "parameters": {
+                "orderNumber": "{route.orderNumber}"
+              },
+              "strategy": "RemoteOnly",
+              "refreshOnAppear": true
+            },
+            {
+              "id": "items",
+              "endpoint": "GET_BY_ORDER_ID",
+              "parameters": {
+                "orderId": "{order.id}"
+              },
+              "strategy": "CacheFirst",
+              "storage": "Memory",
+              "cacheDuration": 60
+            }
+          ],
+          "localState": {
+            "view": "items"
+          },
+          "sections": [
+            {
+              "id": "summary",
+              "type": "summaryCard",
+              "title": "{order.orderNumber}",
+              "subtitle": "{order.orderDate}",
+              "badge": "{order.status}",
+              "source": "order",
+              "accent": "info"
+            },
+            {
+              "id": "metrics",
+              "type": "grid",
+              "columns": 2,
+              "children": [
+                {
+                  "id": "totalMetric",
+                  "type": "metricCard",
+                  "title": "Total",
+                  "value": "{order.totalAmount}",
+                  "format": "currency"
+                },
+                {
+                  "id": "statusMetric",
+                  "type": "metricCard",
+                  "title": "Status",
+                  "value": "{order.status}"
+                }
+              ]
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "openMap",
+                "callSupport",
+                "copyOrderNumber"
+              ]
+            },
+            {
+              "id": "tabs",
+              "type": "segmentedControl",
+              "binding": "{state.view}",
+              "options": [
+                {
+                  "value": "items",
+                  "title": "Items"
+                },
+                {
+                  "value": "overview",
+                  "title": "Overview"
+                }
+              ]
+            },
+            {
+              "id": "lineItems",
+              "type": "relatedList",
+              "title": "Order items",
+              "source": "items",
+              "showIf": {
+                "field": "state.view",
+                "equals": "items"
+              }
+            },
+            {
+              "id": "returnOptions",
+              "type": "actionGroup",
+              "actions": [
+                "newReturn",
+                "myReturns"
+              ]
+            },
+            {
+              "id": "overviewFields",
+              "type": "keyValueList",
+              "source": "order",
+              "fields": [
+                "orderNumber",
+                "status",
+                "totalAmount",
+                "orderDate"
+              ],
+              "showIf": {
+                "field": "state.view",
+                "equals": "overview"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "cancelOrder"
+            ]
+          },
+          "actions": [
+            {
+              "id": "cancelOrder",
+              "type": "execute",
+              "title": "Cancel order",
+              "endpoint": "CANCEL_ORDER",
+              "parameters": {
+                "id": "{order.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Cancel order? This changes the record immediately."
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "DeviceCredential"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "order"
+                },
+                {
+                  "type": "notify",
+                  "message": "Cancel order completed."
+                }
+              ]
+            },
+            {
+              "id": "openMap",
+              "type": "openMap",
+              "title": "Map",
+              "parameters": {
+                "address": "{order.shippingAddress}"
+              }
+            },
+            {
+              "id": "callSupport",
+              "type": "makeCall",
+              "title": "Call",
+              "parameters": {
+                "phone": "{order.customerPhone}"
+              }
+            },
+            {
+              "id": "copyOrderNumber",
+              "type": "writeClipboard",
+              "title": "Copy order #",
+              "parameters": {
+                "text": "{order.orderNumber}"
+              }
+            },
+            {
+              "id": "newReturn",
+              "type": "navigate",
+              "title": "Request return",
+              "target": "ReturnForm",
+              "parameters": {
+                "orderId": "{order.id}",
+                "itemId": "{items.id}",
+                "product": "{items.productName}"
+              }
+            },
+            {
+              "id": "myReturns",
+              "type": "navigate",
+              "title": "Track returns",
+              "target": "MyReturns",
+              "parameters": {
+                "orderId": "{order.id}"
+              }
+            }
+          ],
+          "related": [
+            {
+              "name": "Items",
+              "endpoint": "GET_BY_ORDER_ID"
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "CheckoutShipping",
+          "schemaVersion": 2,
+          "title": "Checkout",
+          "screenType": "list",
+          "name": "Checkout",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "The screen opens on active shipping methods, ordered by cost, with name and cost. The buyer picks one method. Creating the order itself is the default create and is not a separate locked call.",
+          "purpose": "Review the selected offer and delivery details before placing an order.",
+          "filters": [],
+          "filterBindings": [
+            {
+              "parameter": "CUSTOMER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "NAME",
+            "COST"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE",
+              "kind": "Query",
+              "table": "SHIPPING_METHODS",
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "COST"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "INSERT",
+              "kind": "Insert",
+              "table": "ORDERS",
+              "fixed": [],
+              "parameters": [],
+              "set": [
+                "SELLER_ID",
+                "TOTAL_AMOUNT",
+                "SHIPPING_ADDRESS",
+                "SHIPPING_METHOD_ID",
+                "DROPOFF_COORDINATES"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Place order",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "template": "form",
+          "openedFrom": [
+            {
+              "screen": "Product",
+              "via": "button"
+            }
+          ],
+          "journeyIds": [
+            "jny_buyer_order",
+            "jny_admin_payout_paid"
+          ],
+          "journeyStepIds": [
+            "stp_buyer_order_3",
+            "stp_admin_payout_paid_review0",
+            "stp_admin_payout_paid_2"
+          ],
+          "ctas": [
+            {
+              "name": "Place order",
+              "endpoint": "INSERT"
+            }
+          ],
+          "sort": "COST",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "amount",
+              "type": "string",
+              "required": true
+            },
+            {
+              "id": "sellerId",
+              "type": "string",
+              "required": true
+            },
+            {
+              "id": "sku",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [
+            {
+              "id": "methods",
+              "endpoint": "GET_ACTIVE",
+              "strategy": "Static",
+              "storage": "Memory"
+            }
+          ],
+          "localState": {
+            "shippingMethodId": "",
+            "dropoffCoord": "",
+            "shippingAddress": ""
+          },
+          "sections": [
+            {
+              "id": "summary",
+              "type": "summaryCard",
+              "title": "Checkout",
+              "subtitle": "{route.sku} \u00B7 {route.amount}",
+              "accent": "primary"
+            },
+            {
+              "id": "address",
+              "type": "textField",
+              "title": "Delivery address",
+              "binding": "{state.shippingAddress}",
+              "required": true
+            },
+            {
+              "id": "methods",
+              "type": "cardList",
+              "title": "Shipping methods",
+              "source": "methods"
+            },
+            {
+              "id": "dropMap",
+              "type": "mapView",
+              "title": "Drop-off map",
+              "binding": "{state.dropoffCoord}"
+            },
+            {
+              "id": "dropPin",
+              "type": "locationPicker",
+              "title": "Use my location",
+              "binding": "{state.dropoffCoord}"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No shipping methods",
+              "subtitle": "Active methods appear when available.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.shippingMethodId",
+                "equals": "__never__"
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "selectMethod",
+              "saveDraft",
+              "placeOrder"
+            ]
+          },
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Reset",
+              "parameters": {
+                "field": "state.shippingMethodId",
+                "value": ""
+              }
+            },
+            {
+              "id": "selectMethod",
+              "type": "setValue",
+              "title": "Use this method",
+              "style": "primary",
+              "parameters": {
+                "field": "state.shippingMethodId",
+                "value": "{methods.id}"
+              }
+            },
+            {
+              "id": "saveDraft",
+              "type": "saveDraft",
+              "title": "Save draft"
+            },
+            {
+              "id": "placeOrder",
+              "type": "execute",
+              "title": "Place order",
+              "style": "primary",
+              "endpoint": "INSERT",
+              "parameters": {
+                "shippingMethodId": "{state.shippingMethodId}",
+                "dropoffCoordinates": "{state.dropoffCoord}",
+                "sellerId": "{route.sellerId}",
+                "totalAmount": "{route.amount}",
+                "shippingAddress": "{state.shippingAddress}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Place this order?"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "ShipmentDetail",
+          "schemaVersion": 2,
+          "title": "Shipment",
+          "screenType": "detail",
+          "name": "Shipment",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The courier scans the parcel QR, confirms the drop-off pin on the map, captures a delivery photo, collects a signature, then marks the shipment delivered.",
+          "purpose": "Operational delivery screen: QR scan, map pin, camera proof, and signature before delivered status.",
+          "filters": [
+            "ORDER_ID"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "TRACKING_NUMBER",
+            "STATUS",
+            "SHIPPED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_ORDER_ID",
+              "kind": "Query",
+              "table": "SHIPMENTS",
+              "fixed": [],
+              "parameters": [
+                "ORDER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "TRACKING_NUMBER",
+                "STATUS",
+                "SHIPPED_DATE",
+                "COORDINATES",
+                "PROOF_PHOTO",
+                "SIGNATURE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "MARK_AS_SHIPPED",
+              "kind": "Update",
+              "table": "SHIPMENTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[IN_TRANSIT]",
+                "SHIPPED_DATE[Now]",
+                "TRACKING_NUMBER"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Mark as shipped",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "MARK_AS_DELIVERED",
+              "kind": "Update",
+              "table": "SHIPMENTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[DELIVERED]",
+                "DELIVERED_DATE[Now]",
+                "COORDINATES",
+                "PROOF_PHOTO",
+                "SIGNATURE"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Mark as delivered",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "Seller orders",
+              "via": "row"
+            }
+          ],
+          "journeyIds": [
+            "jny_seller_fulfill",
+            "jny_deliver"
+          ],
+          "journeyStepIds": [
+            "stp_seller_fulfill_2",
+            "stp_deliver_2",
+            "stp_seller_fulfill_3",
+            "stp_deliver_3"
+          ],
+          "ctas": [
+            {
+              "name": "Mark as shipped",
+              "endpoint": "MARK_AS_SHIPPED",
+              "behavior": "scan",
+              "into": "TRACKING_NUMBER"
+            },
+            {
+              "name": "Mark as delivered",
+              "endpoint": "MARK_AS_DELIVERED"
+            }
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "orderId",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [
+            {
+              "id": "shipment",
+              "endpoint": "GET_BY_ORDER_ID",
+              "parameters": {
+                "orderId": "{route.orderId}"
+              },
+              "strategy": "RemoteOnly",
+              "refreshOnAppear": true
+            }
+          ],
+          "localState": {
+            "trackingCode": "",
+            "deliveryCoord": "41.0082,28.9784",
+            "proofPhoto": "",
+            "signature": ""
+          },
+          "sections": [
+            {
+              "id": "summary",
+              "type": "summaryCard",
+              "title": "{shipment.trackingNumber}",
+              "subtitle": "{shipment.shippedDate}",
+              "badge": "{shipment.status}",
+              "source": "shipment",
+              "accent": "info"
+            },
+            {
+              "id": "details",
+              "type": "keyValueList",
+              "source": "shipment",
+              "fields": [
+                "trackingNumber",
+                "status",
+                "shippedDate",
+                "deliveredDate"
+              ]
+            },
+            {
+              "id": "scanTracking",
+              "type": "qrCodeScanner",
+              "title": "Scan parcel tracking QR",
+              "binding": "{state.trackingCode}"
+            },
+            {
+              "id": "routeMap",
+              "type": "mapView",
+              "title": "Delivery map",
+              "source": "shipment",
+              "binding": "{state.deliveryCoord}"
+            },
+            {
+              "id": "dropPin",
+              "type": "locationPicker",
+              "title": "Confirm drop-off location",
+              "binding": "{state.deliveryCoord}"
+            },
+            {
+              "id": "proofCamera",
+              "type": "camera",
+              "title": "Capture delivery photo",
+              "binding": "{state.proofPhoto}"
+            },
+            {
+              "id": "podSign",
+              "type": "signaturePad",
+              "title": "Recipient signature",
+              "binding": "{state.signature}"
+            },
+            {
+              "id": "deliveryProof",
+              "type": "attachmentPanel",
+              "title": "Delivery proof files",
+              "action": "uploadProof",
+              "sources": [
+                "camera",
+                "gallery",
+                "file"
+              ]
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "markDelivered",
+              "markShipped"
+            ]
+          },
+          "actions": [
+            {
+              "id": "uploadProof",
+              "type": "execute",
+              "title": "Upload proof",
+              "endpoint": "MARK_AS_DELIVERED",
+              "parameters": {
+                "id": "{shipment.id}",
+                "coordinates": "{state.deliveryCoord}",
+                "proofPhoto": "{state.proofPhoto}",
+                "signature": "{state.signature}"
+              }
+            },
+            {
+              "id": "markShipped",
+              "type": "execute",
+              "title": "Mark as shipped",
+              "style": "primary",
+              "endpoint": "MARK_AS_SHIPPED",
+              "parameters": {
+                "id": "{shipment.id}",
+                "trackingNumber": "{state.trackingCode}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Mark shipment as shipped?"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "shipment"
+                }
+              ]
+            },
+            {
+              "id": "markDelivered",
+              "type": "execute",
+              "title": "Mark as delivered",
+              "endpoint": "MARK_AS_DELIVERED",
+              "parameters": {
+                "id": "{shipment.id}",
+                "coordinates": "{state.deliveryCoord}",
+                "proofPhoto": "{state.proofPhoto}",
+                "signature": "{state.signature}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Mark as delivered with photo and signature?"
+              },
+              "enableIf": {
+                "field": "state.signature",
+                "notEmpty": true
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "shipment"
+                }
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "ReturnQueue",
+          "schemaVersion": 2,
+          "title": "Return approval queue",
+          "screenType": "list",
+          "name": "Returns",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "The seller reviews pending returns, attaches photo and signature evidence when needed, then approves or rejects.",
+          "purpose": "Select a pending return for review and attach evidence.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "filterBindings": [
+            {
+              "parameter": "SELLER_ID",
+              "source": "session"
+            }
+          ],
+          "columns": [
+            "ORDER_ID",
+            "REASON",
+            "STATUS",
+            "REQUESTED_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_RETURNS_BY_SELLER_AND_STATUS",
+              "kind": "Query",
+              "table": "RETURN_REQUESTS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID",
+                "STATUS"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_ID",
+                "REASON",
+                "STATUS",
+                "REQUESTED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_RETURNS_BY_SELLER",
+              "kind": "Query",
+              "table": "RETURN_REQUESTS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "ORDER_ID",
+                "REASON",
+                "STATUS",
+                "REQUESTED_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "SAVE_EVIDENCE",
+              "kind": "Update",
+              "table": "RETURN_REQUESTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "EVIDENCE_PHOTO",
+                "SIGNATURE",
+                "VOICE_NOTE"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Save evidence",
+              "confirm": false,
+              "destructive": false
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_evidence",
+            "jny_seller_return_approve",
+            "jny_seller_return_reject",
+            "jny_buyer_order"
+          ],
+          "journeyStepIds": [
+            "stp_evidence_1",
+            "stp_seller_return_approve_1",
+            "stp_seller_return_reject_1",
+            "stp_buyer_order_4"
+          ],
+          "ctas": [
+            {
+              "name": "Save evidence",
+              "endpoint": "SAVE_EVIDENCE"
+            }
+          ],
+          "selection": "multiple",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "returns",
+              "endpoint": "GET_RETURNS_BY_SELLER_AND_STATUS",
+              "allEndpoint": "GET_RETURNS_BY_SELLER",
+              "parameters": {
+                "status": "{state.status}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {
+            "status": "REQUESTED",
+            "evidencePhoto": "",
+            "signature": "",
+            "voiceNote": ""
+          },
+          "sections": [
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "REQUESTED",
+                  "title": "Pending"
+                },
+                {
+                  "value": "APPROVED",
+                  "title": "Approved"
+                },
+                {
+                  "value": "REJECTED",
+                  "title": "Rejected"
+                },
+                {
+                  "value": "COMPLETED",
+                  "title": "Completed"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Return requests",
+              "source": "returns",
+              "accent": "warning",
+              "action": "review"
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "openEvidence"
+              ]
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No returns in this status",
+              "subtitle": "Try another status.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show pending",
+              "parameters": {
+                "field": "state.status",
+                "value": "REQUESTED"
+              }
+            },
+            {
+              "id": "openEvidence",
+              "type": "openSheet",
+              "title": "Evidence",
+              "target": "returnEvidenceSheet"
+            },
+            {
+              "id": "uploadReturnEvidence",
+              "type": "execute",
+              "title": "Upload",
+              "endpoint": "SAVE_EVIDENCE",
+              "parameters": {
+                "id": "{returns.id}",
+                "evidencePhoto": "{state.evidencePhoto}",
+                "signature": "{state.signature}",
+                "voiceNote": "{state.voiceNote}"
+              }
+            },
+            {
+              "id": "saveEvidence",
+              "type": "execute",
+              "title": "Save evidence",
+              "endpoint": "SAVE_EVIDENCE",
+              "parameters": {
+                "id": "{returns.id}",
+                "evidencePhoto": "{state.evidencePhoto}",
+                "signature": "{state.signature}",
+                "voiceNote": "{state.voiceNote}"
+              },
+              "message": "Evidence captured for this return."
+            },
+            {
+              "id": "review",
+              "type": "navigate",
+              "title": "Review request",
+              "target": "ReturnReview",
+              "parameters": {
+                "id": "{returns.id}",
+                "reason": "{returns.reason}",
+                "requestedDate": "{returns.requestedDate}"
+              },
+              "showIf": {
+                "field": "state.status",
+                "equals": "REQUESTED"
+              }
+            }
+          ],
+          "sheets": [
+            {
+              "id": "returnEvidenceSheet",
+              "type": "bottomSheet",
+              "title": "Return evidence",
+              "components": [
+                {
+                  "id": "evCam",
+                  "type": "camera",
+                  "title": "Photo of returned item",
+                  "binding": "{state.evidencePhoto}"
+                },
+                {
+                  "id": "evAttach",
+                  "type": "attachmentPanel",
+                  "title": "Extra files",
+                  "action": "uploadReturnEvidence",
+                  "sources": [
+                    "camera",
+                    "gallery",
+                    "file"
+                  ]
+                },
+                {
+                  "id": "evVoice",
+                  "type": "voiceAction",
+                  "title": "Dictate rejection reason",
+                  "binding": "{state.voiceNote}"
+                },
+                {
+                  "id": "evSign",
+                  "type": "signaturePad",
+                  "title": "Seller acknowledgement",
+                  "binding": "{state.signature}"
+                },
+                {
+                  "id": "evDone",
+                  "type": "button",
+                  "title": "Save evidence",
+                  "action": "saveEvidence"
+                }
+              ]
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "ReturnForm",
+          "schemaVersion": 2,
+          "title": "Return request form",
+          "screenType": "form",
+          "name": "Return request form",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "Identify the selected order item and give a reason for its return.",
+          "purpose": "Identify the selected order item and give a reason for its return.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [],
+          "endpoints": [
+            {
+              "name": "INSERT",
+              "kind": "Insert",
+              "table": "RETURN_REQUESTS",
+              "fixed": [],
+              "parameters": [],
+              "set": [
+                "ORDER_ID",
+                "ORDER_ITEM_ID",
+                "REASON"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Submit request",
+              "confirm": true
+            }
+          ],
+          "template": "form",
+          "openedFrom": [
+            {
+              "screen": "Order",
+              "via": "button"
+            }
+          ],
+          "journeyIds": [
+            "jny_return_item"
+          ],
+          "journeyStepIds": [
+            "stp_return_item_3"
+          ],
+          "ctas": [
+            {
+              "name": "Submit request",
+              "endpoint": "INSERT"
+            }
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "itemId",
+              "type": "string",
+              "required": true
+            },
+            {
+              "id": "orderId",
+              "type": "string",
+              "required": true
+            },
+            {
+              "id": "product",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [],
+          "localState": {
+            "reason": ""
+          },
+          "sections": [
+            {
+              "id": "item",
+              "type": "summaryCard",
+              "title": "Item to return",
+              "subtitle": "{route.product}"
+            },
+            {
+              "id": "reason",
+              "type": "textArea",
+              "title": "Why are you returning this item?",
+              "binding": "{state.reason}",
+              "required": true
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "sendRequest"
+            ]
+          },
+          "actions": [
+            {
+              "id": "sendRequest",
+              "type": "execute",
+              "title": "Submit request",
+              "endpoint": "INSERT",
+              "parameters": {
+                "orderId": "{route.orderId}",
+                "orderItemId": "{route.itemId}",
+                "reason": "{state.reason}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Submit a return request for this item?"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "Marketplace order and return policy"
+        },
+        {
+          "screenId": "MyReturns",
+          "schemaVersion": 2,
+          "title": "My requests",
+          "screenType": "list",
+          "name": "My requests",
+          "application": "Customer site",
+          "roles": [
+            "Buyer"
+          ],
+          "scene": "Check the decision and reason for each return on this purchase.",
+          "purpose": "Check the decision and reason for each return on this purchase.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [],
+          "endpoints": [
+            {
+              "name": "GET_BY_ORDER_ID",
+              "kind": "Query",
+              "table": "RETURN_REQUESTS",
+              "fixed": [],
+              "parameters": [
+                "ORDER_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "STATUS",
+                "REASON",
+                "REQUESTED_DATE"
+              ],
+              "role": "primary",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "openedFrom": [
+            {
+              "screen": "Order",
+              "via": "button"
+            }
+          ],
+          "journeyIds": [
+            "jny_follow_return"
+          ],
+          "journeyStepIds": [
+            "stp_follow_return_3"
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "orderId",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [
+            {
+              "id": "requests",
+              "endpoint": "GET_BY_ORDER_ID",
+              "parameters": {
+                "orderId": "{route.orderId}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {},
+          "sections": [
+            {
+              "id": "returnList",
+              "type": "cardList",
+              "title": "Return status",
+              "source": "requests"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No returns for this order"
+            }
+          ],
+          "actions": [],
+          "origin": "analysis",
+          "count": 0,
+          "source": "Marketplace order and return policy"
+        },
+        {
+          "screenId": "ReturnReview",
+          "schemaVersion": 2,
+          "title": "Return request detail",
+          "screenType": "detail",
+          "name": "Return request detail",
+          "application": "Seller Portal",
+          "roles": [
+            "Seller"
+          ],
+          "scene": "Review the reason and supporting evidence before deciding on the selected request.",
+          "purpose": "Review the reason and supporting evidence before deciding on the selected request.",
+          "filters": [],
+          "filterBindings": [],
+          "columns": [],
+          "endpoints": [
+            {
+              "name": "APPROVE",
+              "kind": "Update",
+              "table": "RETURN_REQUESTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[APPROVED]",
+                "UPDATED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Approve",
+              "confirm": true,
+              "destructive": false
+            },
+            {
+              "name": "REJECT",
+              "kind": "Update",
+              "table": "RETURN_REQUESTS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "STATUS[REJECTED]",
+                "UPDATED_DATE[Now]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Reject",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "Returns",
+              "via": "row"
+            }
+          ],
+          "journeyIds": [
+            "jny_seller_return_approve",
+            "jny_seller_return_reject"
+          ],
+          "journeyStepIds": [
+            "stp_seller_return_approve_review0",
+            "stp_seller_return_reject_review0"
+          ],
+          "ctas": [
+            {
+              "name": "Approve",
+              "endpoint": "APPROVE"
+            },
+            {
+              "name": "Reject",
+              "endpoint": "REJECT"
+            }
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "id": "reason",
+              "type": "string",
+              "required": true
+            },
+            {
+              "id": "requestedDate",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [],
+          "localState": {},
+          "sections": [
+            {
+              "id": "review",
+              "type": "summaryCard",
+              "title": "Reason for return",
+              "subtitle": "{route.reason}"
+            },
+            {
+              "id": "date",
+              "type": "summaryCard",
+              "title": "Requested on",
+              "subtitle": "{route.requestedDate}"
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "rejectReturn",
+              "approveReturn"
+            ]
+          },
+          "actions": [
+            {
+              "id": "approveReturn",
+              "type": "execute",
+              "title": "Approve",
+              "style": "primary",
+              "endpoint": "APPROVE",
+              "parameters": {
+                "id": "{route.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Approve this return?"
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "Biometric"
+              }
+            },
+            {
+              "id": "rejectReturn",
+              "type": "execute",
+              "title": "Reject",
+              "endpoint": "REJECT",
+              "parameters": {
+                "id": "{route.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Reject this return?"
+              },
+              "security": {
+                "requireAuthentication": true,
+                "authenticationType": "Biometric"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "Marketplace order and return policy"
+        }
+      ],
+      "generationStatus": "PENDING",
+      "generationErrors": [],
+      "moduleAnalysisId": "ma_demo_order_001",
+      "moduleAnalysisStatus": "APPROVED",
+      "dbTypeKey": "mssql",
+      "architecturalPatternKey": "CqrsAndMediator",
+      "targetStackKey": "net10",
+      "sourceRefs": [
+        {
+          "documentId": "doc_prompt",
+          "sectionId": "Approved marketplace scope"
+        }
+      ],
+      "moduleId": "OrderManagementModule"
+    },
+    "domainConcepts": [
+      {
+        "id": "dc_2_orders",
+        "name": "Orders",
+        "description": "Customer order headers",
+        "attributesMentioned": [
+          "ID",
+          "CUSTOMER_ID",
+          "SELLER_ID",
+          "ORDER_NUMBER",
+          "TOTAL_AMOUNT",
+          "SHIPPING_ADDRESS",
+          "STATUS",
+          "ORDER_DATE",
+          "SHIPPING_METHOD_ID",
+          "DROPOFF_COORDINATES"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_2_order_items",
+        "name": "Order Items",
+        "description": "Line items on an order",
+        "attributesMentioned": [
+          "ID",
+          "ORDER_ID",
+          "PRODUCT_VARIANT_ID",
+          "PRODUCT_NAME",
+          "SKU",
+          "QUANTITY",
+          "UNIT_PRICE",
+          "TOTAL_PRICE"
+        ],
+        "relationshipsMentioned": [
+          "ORDERS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_2_shipments",
+        "name": "Shipments",
+        "description": "Shipment tracking for an order",
+        "attributesMentioned": [
+          "ID",
+          "ORDER_ID",
+          "SHIPPING_METHOD_ID",
+          "TRACKING_NUMBER",
+          "STATUS",
+          "SHIPPED_DATE",
+          "DELIVERED_DATE",
+          "COORDINATES",
+          "PROOF_PHOTO",
+          "SIGNATURE"
+        ],
+        "relationshipsMentioned": [
+          "ORDERS",
+          "SHIPPING_METHODS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_2_shipping_methods",
+        "name": "Shipping Methods",
+        "description": "Available shipping methods",
+        "attributesMentioned": [
+          "ID",
+          "NAME",
+          "COST",
+          "IS_ACTIVE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_2_order_status_history",
+        "name": "Order Status History",
+        "description": "Order status audit trail",
+        "attributesMentioned": [
+          "ID",
+          "ORDER_ID",
+          "PREVIOUS_STATUS",
+          "NEW_STATUS",
+          "CHANGED_BY_USER_ID",
+          "CHANGE_DATE",
+          "NOTES"
+        ],
+        "relationshipsMentioned": [
+          "ORDERS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_2_order_status_manager",
+        "name": "Order Status Manager",
+        "description": "Allowed order status transitions",
+        "attributesMentioned": [
+          "ID",
+          "ORDER_ID",
+          "PREVIOUS_STATUS",
+          "NEW_STATUS",
+          "CHANGED_BY_USER_ID",
+          "CHANGE_DATE",
+          "NOTES"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_2_return_requests",
+        "name": "Return Requests",
+        "description": "Customer return workflow",
+        "attributesMentioned": [
+          "ID",
+          "ORDER_ID",
+          "ORDER_ITEM_ID",
+          "REASON",
+          "STATUS",
+          "REQUESTED_DATE",
+          "UPDATED_DATE",
+          "EVIDENCE_PHOTO",
+          "SIGNATURE",
+          "VOICE_NOTE"
+        ],
+        "relationshipsMentioned": [
+          "ORDERS",
+          "ORDER_ITEMS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "acceptanceCriteria": [
+          "An unavailable variant cannot be ordered.",
+          "Require an active delivery method and a valid address.",
+          "Recheck price and stock before accepting the order. Never show a paid state on submission."
+        ],
+        "processIds": [
+          "jny_buyer_order"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "C3EE722A51221A24460E97D38B745D1CE8C0CCECA49A8095DCA397CBB34D81CE",
+        "id": "feat_829684ca02bb",
+        "name": "Direct checkout",
+        "description": "Choose an offer and delivery method, then confirm a single-seller order.",
+        "actors": [
+          "Buyer"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Buyers see only their own orders.",
+          "A dispatched order cannot be cancelled as a pending order.",
+          "Only platform operators can search across buyers."
+        ],
+        "processIds": [
+          "jny_track",
+          "jny_buyer_cancel",
+          "jny_audit_orders"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "EB365133BE24756C377F7850A8C33C68BFC6AD5DD80DBDC2D0B2B15B13E5427E",
+        "id": "feat_ce757de981b3",
+        "name": "Order tracking",
+        "description": "Track order contents and status, and cancel an eligible personal order.",
+        "actors": [
+          "Buyer",
+          "Platform Admin"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Only the assigned seller can dispatch an order.",
+          "Delivery requires a shipment in transit."
+        ],
+        "processIds": [
+          "jny_seller_fulfill",
+          "jny_deliver"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "E1F09093875BB4885B418C56E8F480E4AC0BE52085BC16C90771D9C4D80DEEEC",
+        "id": "feat_fe34edea8af5",
+        "name": "Shipment tracking",
+        "description": "Dispatch an order and record its delivery.",
+        "actors": [
+          "Seller"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Evidence remains linked to the selected request.",
+          "A decided request cannot be approved or rejected twice."
+        ],
+        "processIds": [
+          "jny_evidence",
+          "jny_seller_return_approve",
+          "jny_seller_return_reject"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "DE3DF8C646B8CF98052BC34812F33C29D7F15F7655BA7DB2267868A2E7CDCA51",
+        "id": "feat_15dc68b8a8b1",
+        "name": "Returns",
+        "description": "Inspect return evidence and record a decision.",
+        "actors": [
+          "Seller"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Only an item from the current buyer\u2019s order is eligible.",
+          "Require a reason and prevent duplicate open requests for the same item."
+        ],
+        "processIds": [
+          "jny_return_item",
+          "jny_follow_return"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "F9BFE6F53B3E1BEADD81B607EB42858E8E1B68F686F8BE4B73DCAC039174DDF2",
+        "id": "feat_abad13cd31d0",
+        "name": "Buyer returns",
+        "description": "Request a return for a purchased item and check the decision.",
+        "actors": [
+          "Buyer"
+        ]
+      }
+    ],
+    "processes": [
+      {
+        "id": "jny_buyer_order",
+        "name": "Place an order",
+        "description": "An accepted order appears in the buyer\u2019s order history with its reference and total.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_buyer_order_1",
+            "order": 1,
+            "action": "Choose a product",
+            "condition": "",
+            "result": "The catalog resolves the selected SKU.",
+            "ui": "screen",
+            "screenId": "ProductBrowse"
+          },
+          {
+            "id": "stp_buyer_order_2",
+            "order": 2,
+            "action": "Choose an available variant",
+            "condition": "",
+            "result": "The buyer sees the price for the selected offer.",
+            "ui": "screen",
+            "screenId": "ProductDetail"
+          },
+          {
+            "id": "stp_buyer_order_3",
+            "order": 3,
+            "action": "Enter the destination and select delivery",
+            "condition": "",
+            "result": "The buyer reviews the address and delivery method.",
+            "ui": "screen",
+            "screenId": "CheckoutShipping"
+          },
+          {
+            "id": "stp_buyer_order_4",
+            "order": 4,
+            "action": "Confirm the order",
+            "condition": "",
+            "result": "The service returns an order reference or explains why submission failed.",
+            "ui": "action",
+            "screenId": "ReturnQueue"
+          },
+          {
+            "id": "stp_buyer_order_5",
+            "order": 5,
+            "action": "Check the new order",
+            "condition": "",
+            "result": "An accepted order appears in the buyer\u2019s order history with its reference and total.",
+            "ui": "screen",
+            "screenId": "MyOrders"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_buyer_order",
+        "application": "Customer site",
+        "moduleHints": [
+          "ProductCatalogModule",
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_track",
+        "name": "Track an order",
+        "description": "The buyer sees current status, amount and items.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_track_1",
+            "order": 1,
+            "action": "Choose a purchase",
+            "condition": "",
+            "result": "The order reference identifies the purchase.",
+            "ui": "screen",
+            "screenId": "MyOrders"
+          },
+          {
+            "id": "stp_track_review0",
+            "order": 2,
+            "action": "Check the order number",
+            "condition": "",
+            "result": "The correct purchase is selected.",
+            "ui": "action",
+            "screenId": "OrderDetail"
+          },
+          {
+            "id": "stp_track_2",
+            "order": 3,
+            "action": "Inspect the order",
+            "condition": "",
+            "result": "The buyer sees current status, amount and items.",
+            "ui": "screen",
+            "screenId": "OrderDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_track",
+        "application": "Customer site",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_buyer_cancel",
+        "name": "Cancel an order",
+        "description": "The cancelled order remains visible in history.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_buyer_cancel_1",
+            "order": 1,
+            "action": "Select a pending order",
+            "condition": "",
+            "result": "The purchase is available for review.",
+            "ui": "screen",
+            "screenId": "MyOrders"
+          },
+          {
+            "id": "stp_buyer_cancel_2",
+            "order": 2,
+            "action": "Check cancellation eligibility",
+            "condition": "",
+            "result": "The buyer sees whether cancellation is available.",
+            "ui": "screen",
+            "screenId": "OrderDetail"
+          },
+          {
+            "id": "stp_buyer_cancel_3",
+            "order": 3,
+            "action": "Confirm cancellation",
+            "condition": "",
+            "result": "The cancelled order remains visible in history.",
+            "ui": "action",
+            "screenId": "OrderDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_buyer_cancel",
+        "application": "Customer site",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_audit_orders",
+        "name": "Investigate an order",
+        "description": "The operator can identify the relevant purchase by customer and order number.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_audit_orders_1",
+            "order": 1,
+            "action": "Open the order search",
+            "condition": "",
+            "result": "Customer search is available.",
+            "ui": "screen",
+            "screenId": "AllOrders"
+          },
+          {
+            "id": "stp_audit_orders_review0",
+            "order": 2,
+            "action": "Choose a customer",
+            "condition": "",
+            "result": "The list is narrowed to that customer.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_audit_orders_review1",
+            "order": 3,
+            "action": "Match the order number",
+            "condition": "",
+            "result": "The operator can identify the relevant purchase by customer and order number.",
+            "ui": "action",
+            "screenId": "OrderDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_audit_orders",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_seller_fulfill",
+        "name": "Dispatch a shipment",
+        "description": "The shipment enters transit.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_seller_fulfill_1",
+            "order": 1,
+            "action": "Choose a processing order",
+            "condition": "",
+            "result": "The seller sees its shipment reference.",
+            "ui": "screen",
+            "screenId": "SellerOrders"
+          },
+          {
+            "id": "stp_seller_fulfill_2",
+            "order": 2,
+            "action": "Review the destination",
+            "condition": "",
+            "result": "The destination matches the selected order.",
+            "ui": "screen",
+            "screenId": "ShipmentDetail"
+          },
+          {
+            "id": "stp_seller_fulfill_3",
+            "order": 3,
+            "action": "Mark the shipment as shipped",
+            "condition": "",
+            "result": "The shipment enters transit.",
+            "ui": "action",
+            "screenId": "ShipmentDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_seller_fulfill",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_deliver",
+        "name": "Record delivery",
+        "description": "The shipment is marked delivered.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_deliver_1",
+            "order": 1,
+            "action": "Choose an order in transit",
+            "condition": "",
+            "result": "The shipment is available.",
+            "ui": "screen",
+            "screenId": "SellerOrders"
+          },
+          {
+            "id": "stp_deliver_2",
+            "order": 2,
+            "action": "Review delivery evidence",
+            "condition": "",
+            "result": "The seller can confirm receipt.",
+            "ui": "screen",
+            "screenId": "ShipmentDetail"
+          },
+          {
+            "id": "stp_deliver_3",
+            "order": 3,
+            "action": "Mark delivered",
+            "condition": "",
+            "result": "The shipment is marked delivered.",
+            "ui": "action",
+            "screenId": "ShipmentDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_deliver",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_evidence",
+        "name": "Save return evidence",
+        "description": "The request retains the proof for review.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_evidence_1",
+            "order": 1,
+            "action": "Select a pending return",
+            "condition": "",
+            "result": "The seller sees the affected item.",
+            "ui": "screen",
+            "screenId": "ReturnQueue"
+          },
+          {
+            "id": "stp_evidence_review0",
+            "order": 2,
+            "action": "Capture a photo of the returned item",
+            "condition": "",
+            "result": "The photo is attached to this request for review.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_evidence_2",
+            "order": 3,
+            "action": "Attach the evidence",
+            "condition": "",
+            "result": "The request retains the proof for review.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_evidence",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_seller_return_approve",
+        "name": "Approve a return",
+        "description": "The request is approved without initiating a bank transfer.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_seller_return_approve_1",
+            "order": 1,
+            "action": "Check supporting evidence",
+            "condition": "",
+            "result": "The pending return is eligible for a decision.",
+            "ui": "screen",
+            "screenId": "ReturnQueue"
+          },
+          {
+            "id": "stp_seller_return_approve_review0",
+            "order": 2,
+            "action": "Verify the affected order item",
+            "condition": "",
+            "result": "The item matches the evidence.",
+            "ui": "screen",
+            "screenId": "ReturnReview"
+          },
+          {
+            "id": "stp_seller_return_approve_2",
+            "order": 3,
+            "action": "Approve the request",
+            "condition": "",
+            "result": "The request is approved without initiating a bank transfer.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_seller_return_approve",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_seller_return_reject",
+        "name": "Reject a return",
+        "description": "The rejected request leaves the pending list.",
+        "primaryActorId": "act_seller",
+        "trigger": "Actor starts this journey in Seller Portal",
+        "steps": [
+          {
+            "id": "stp_seller_return_reject_1",
+            "order": 1,
+            "action": "Review the return",
+            "condition": "",
+            "result": "The seller can identify unmet conditions.",
+            "ui": "screen",
+            "screenId": "ReturnQueue"
+          },
+          {
+            "id": "stp_seller_return_reject_review0",
+            "order": 2,
+            "action": "Check the claim against the item",
+            "condition": "",
+            "result": "The reviewer identifies why the claim cannot be accepted.",
+            "ui": "screen",
+            "screenId": "ReturnReview"
+          },
+          {
+            "id": "stp_seller_return_reject_2",
+            "order": 3,
+            "action": "Reject the request",
+            "condition": "",
+            "result": "The rejected request leaves the pending list.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_seller_return_reject",
+        "application": "Seller Portal",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_return_item",
+        "name": "Request a return",
+        "description": "A submitted return awaits the seller\u2019s decision.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_return_item_1",
+            "order": 1,
+            "action": "Select a delivered order",
+            "condition": "",
+            "result": "The purchase is identified.",
+            "ui": "screen",
+            "screenId": "MyOrders"
+          },
+          {
+            "id": "stp_return_item_2",
+            "order": 2,
+            "action": "Choose the item",
+            "condition": "",
+            "result": "The selected item belongs to the order.",
+            "ui": "screen",
+            "screenId": "OrderDetail"
+          },
+          {
+            "id": "stp_return_item_3",
+            "order": 3,
+            "action": "Give a return reason",
+            "condition": "",
+            "result": "The buyer can review the request.",
+            "ui": "screen",
+            "screenId": "ReturnForm"
+          },
+          {
+            "id": "stp_return_item_4",
+            "order": 4,
+            "action": "Submit the request",
+            "condition": "",
+            "result": "A submitted return awaits the seller\u2019s decision.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_return_item",
+        "application": "Customer site",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      },
+      {
+        "id": "jny_follow_return",
+        "name": "Check a return decision",
+        "description": "The buyer sees the request status for this order.",
+        "primaryActorId": "act_buyer",
+        "trigger": "Actor starts this journey in Customer site",
+        "steps": [
+          {
+            "id": "stp_follow_return_1",
+            "order": 1,
+            "action": "Select the purchase",
+            "condition": "",
+            "result": "The order opens.",
+            "ui": "screen",
+            "screenId": "MyOrders"
+          },
+          {
+            "id": "stp_follow_return_2",
+            "order": 2,
+            "action": "Choose returns",
+            "condition": "",
+            "result": "The order identifies the relevant requests.",
+            "ui": "screen",
+            "screenId": "OrderDetail"
+          },
+          {
+            "id": "stp_follow_return_3",
+            "order": 3,
+            "action": "Review the decision",
+            "condition": "",
+            "result": "The buyer sees the request status for this order.",
+            "ui": "screen",
+            "screenId": "MyReturns"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_follow_return",
+        "application": "Customer site",
+        "moduleHints": [
+          "OrderManagementModule"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "ORDER_STATUS_MANAGERS": [
+    {
+      "ORDER_ID": 216,
+      "PREVIOUS_STATUS": "Shipped",
+      "NEW_STATUS": "PendingPayment",
+      "CHANGED_BY_USER_ID": 844,
+      "CHANGE_DATE": "2024-09-26T09:27:14.3512395Z",
+      "NOTES": "Forecast budget import ticket refund result config."
+    },
+    {
+      "ORDER_ID": 542,
+      "PREVIOUS_STATUS": "Processing",
+      "NEW_STATUS": "Shipped",
+      "CHANGED_BY_USER_ID": 105,
+      "CHANGE_DATE": "2025-10-02T11:46:26.1110929Z",
+      "NOTES": "Margin customer result phase balance notes coupon agreement refund."
+    },
+    {
+      "ORDER_ID": 599,
+      "PREVIOUS_STATUS": "Completed",
+      "NEW_STATUS": "Cancelled",
+      "CHANGED_BY_USER_ID": 688,
+      "CHANGE_DATE": "2024-06-29T18:41:28.312988Z",
+      "NOTES": "Request segment milestone issue supplier ticket catalog phase query."
+    },
+    {
+      "ORDER_ID": 963,
+      "PREVIOUS_STATUS": "ReturnRequested",
+      "NEW_STATUS": "Processing",
+      "CHANGED_BY_USER_ID": 555,
+      "CHANGE_DATE": "2025-12-08T16:02:30.2765268Z",
+      "NOTES": "Revenue export pending phase promo module."
+    },
+    {
+      "ORDER_ID": 746,
+      "PREVIOUS_STATUS": "Completed",
+      "NEW_STATUS": "Processing",
+      "CHANGED_BY_USER_ID": 160,
+      "CHANGE_DATE": "2024-12-31T13:07:45.3879087Z",
+      "NOTES": "Reject batch queue archive profile invoice publish dashboard ticket alpha phase."
+    },
+    {
+      "ORDER_ID": 576,
+      "PREVIOUS_STATUS": "Processing",
+      "NEW_STATUS": "Completed",
+      "CHANGED_BY_USER_ID": 509,
+      "CHANGE_DATE": "2024-01-12T22:47:21.0952964Z",
+      "NOTES": "Refund review agreement task batch event invoice inventory funnel deadline."
+    },
+    {
+      "ORDER_ID": 456,
+      "PREVIOUS_STATUS": "Shipped",
+      "NEW_STATUS": "Processing",
+      "CHANGED_BY_USER_ID": 99,
+      "CHANGE_DATE": "2024-05-08T13:42:56.3842246Z",
+      "NOTES": "Widget attachment margin meeting query balance conversion value reject template."
+    },
+    {
+      "ORDER_ID": 961,
+      "PREVIOUS_STATUS": "Completed",
+      "NEW_STATUS": "ReturnRequested",
+      "CHANGED_BY_USER_ID": 512,
+      "CHANGE_DATE": "2024-05-01T05:19:55.7884266Z",
+      "NOTES": "Template debit widget alert channel reject cycle profile active."
+    }
+  ]
+}

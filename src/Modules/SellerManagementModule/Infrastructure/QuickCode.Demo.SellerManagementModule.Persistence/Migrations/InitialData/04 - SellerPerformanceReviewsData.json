@@ -1,0 +1,46 @@
+{
+  "SELLER_PERFORMANCE_REVIEWS": [
+    {
+      "SELLER_ID": 3,
+      "REVIEWER_ID": 569,
+      "RATING": 4,
+      "COMMENT": "Credit margin result workflow profit budget audience.",
+      "REVIEW_DATE": "2025-05-27T17:24:52.1629005Z"
+    },
+    {
+      "SELLER_ID": 1,
+      "REVIEWER_ID": 688,
+      "RATING": 5,
+      "COMMENT": "Archived invoice shipment deadline profit pipeline.",
+      "REVIEW_DATE": "2025-12-20T00:02:24.626534Z"
+    },
+    {
+      "SELLER_ID": 3,
+      "REVIEWER_ID": 306,
+      "RATING": 3,
+      "COMMENT": "System profit shipment dashboard issue profile project draft milestone.",
+      "REVIEW_DATE": "2025-12-24T15:47:18.3465301Z"
+    },
+    {
+      "SELLER_ID": 1,
+      "REVIEWER_ID": 782,
+      "RATING": 3,
+      "COMMENT": "Archived dashboard attachment summary comment conversion stage.",
+      "REVIEW_DATE": "2025-02-08T08:16:59.0385554Z"
+    },
+    {
+      "SELLER_ID": 1,
+      "REVIEWER_ID": 328,
+      "RATING": 5,
+      "COMMENT": "Document process template inactive deadline system agreement.",
+      "REVIEW_DATE": "2024-11-20T01:34:10.2943601Z"
+    },
+    {
+      "SELLER_ID": 3,
+      "REVIEWER_ID": 752,
+      "RATING": 4,
+      "COMMENT": "Reject approve phase message inactive system draft panel meeting message budget.",
+      "REVIEW_DATE": "2024-08-25T15:43:20.6759221Z"
+    }
+  ]
+}

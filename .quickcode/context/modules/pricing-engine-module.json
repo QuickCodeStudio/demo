@@ -1,0 +1,1243 @@
+﻿{
+  "exportedAt": "2026-12-26T05:17:35.4040834Z",
+  "notSourceOfTruth": true,
+  "projectId": "019dcfe7-9b31-77ac-b31a-1fc6f2a10832",
+  "projectName": "demo",
+  "contextId": "f2000001-0000-4000-8000-000000000014",
+  "projectContextId": "f2000001-0000-4000-8000-000000000001",
+  "moduleId": "PricingEngineModule",
+  "moduleName": "PricingEngineModule",
+  "moduleKind": "Generated",
+  "version": 1,
+  "status": "Approved",
+  "isActive": true,
+  "lastGeneratedFromVersion": 1,
+  "lastGeneratedAt": "2026-04-27T14:25:00",
+  "sourceProjectAnalysisId": "a2000001-0000-4000-8000-000000000001",
+  "sourceModuleAnalysisId": "b2000004-0000-4000-8000-000000000001",
+  "createdDate": "2026-04-27T13:43:50",
+  "updatedDate": "2026-12-23T08:45:43",
+  "payload": {
+    "module": {
+      "id": "PricingEngineModule",
+      "moduleName": "PricingEngineModule",
+      "moduleKind": "GENERATED",
+      "platformModuleKey": "",
+      "description": "Commission models, rules, and promotional campaigns.",
+      "oneLiner": "Commission models, rules, and campaigns.",
+      "boundedContext": "PricingEngine",
+      "domainConceptIds": [
+        "dc_3_commission_models",
+        "dc_3_commission_rules",
+        "dc_3_seller_commission_assignments",
+        "dc_3_category_commission_overrides",
+        "dc_3_promotional_campaigns",
+        "dc_3_campaign_applicability"
+      ],
+      "capabilityIds": [
+        "feat_54273c34f76b",
+        "feat_2cfa5043253a"
+      ],
+      "processIds": [
+        "jny_admin_pricing",
+        "jny_admin_pricing_deactivate",
+        "jny_campaigns"
+      ],
+      "dependsOnModuleIds": [
+        "SellerManagementModule",
+        "ProductCatalogModule"
+      ],
+      "crossModuleRefs": [],
+      "suggestedTables": [
+        "COMMISSION_MODELS",
+        "COMMISSION_RULES",
+        "SELLER_COMMISSION_ASSIGNMENTS",
+        "CATEGORY_COMMISSION_OVERRIDES",
+        "PROMOTIONAL_CAMPAIGNS",
+        "CAMPAIGN_APPLICABILITY"
+      ],
+      "documentModuleNames": [],
+      "screens": [
+        {
+          "screenId": "CommissionModels",
+          "schemaVersion": 2,
+          "title": "Commission models",
+          "screenType": "list",
+          "name": "Commission models",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on active commission models, ordered by name. On a wide screen the model\u0027s rules stay beside the list. The admin deactivates a model and it leaves the active list.",
+          "purpose": "Added because the admin lists commission models by name and reads one model\u0027s rules beside the list.",
+          "filters": [
+            "NAME"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "NAME",
+            "DESCRIPTION",
+            "IS_ACTIVE"
+          ],
+          "endpoints": [
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "COMMISSION_MODELS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "DESCRIPTION",
+                "IS_ACTIVE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_ACTIVE",
+              "kind": "Query",
+              "table": "COMMISSION_MODELS",
+              "fixed": [],
+              "parameters": [
+                "IS_ACTIVE"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "DESCRIPTION",
+                "IS_ACTIVE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "COMMISSION_MODELS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "DESCRIPTION",
+                "IS_ACTIVE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_NAME",
+              "kind": "Query",
+              "table": "COMMISSION_MODELS",
+              "fixed": [],
+              "parameters": [
+                "NAME"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "IS_ACTIVE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "DEACTIVATE",
+              "kind": "Update",
+              "table": "COMMISSION_MODELS",
+              "fixed": [],
+              "parameters": [
+                "ID"
+              ],
+              "set": [
+                "IS_ACTIVE[false]"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Deactivate",
+              "confirm": true,
+              "destructive": true
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_admin_pricing",
+            "jny_admin_pricing_deactivate"
+          ],
+          "journeyStepIds": [
+            "stp_admin_pricing_1",
+            "stp_admin_pricing_deactivate_1"
+          ],
+          "ctas": [
+            {
+              "name": "Deactivate",
+              "endpoint": "DEACTIVATE"
+            }
+          ],
+          "sort": "NAME",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "models",
+              "endpoint": "GET_BY_ACTIVE",
+              "allEndpoint": "LIST",
+              "parameters": {
+                "isActive": "{state.status}"
+              },
+              "strategy": "Session",
+              "storage": "Memory"
+            }
+          ],
+          "localState": {
+            "query": "",
+            "status": "true"
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search models",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "true",
+                  "title": "Active"
+                },
+                {
+                  "value": "false",
+                  "title": "Inactive"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Commission models",
+              "source": "models",
+              "action": "openRules"
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "openRules"
+              ]
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No models match",
+              "subtitle": "Clear search to see active models.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.query",
+                "notEquals": ""
+              }
+            }
+          ],
+          "footer": {
+            "type": "stickyActionBar",
+            "actions": [
+              "deactivateModel"
+            ]
+          },
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Clear search",
+              "parameters": {
+                "field": "state.query",
+                "value": ""
+              }
+            },
+            {
+              "id": "openRules",
+              "type": "navigate",
+              "title": "Open rules",
+              "target": "CommissionRulesDetail",
+              "parameters": {
+                "commissionModelId": "{models.id}"
+              }
+            },
+            {
+              "id": "deactivateModel",
+              "type": "execute",
+              "title": "Deactivate",
+              "endpoint": "DEACTIVATE",
+              "parameters": {
+                "id": "{models.id}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Deactivate? This changes the record immediately."
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "models"
+                },
+                {
+                  "type": "notify",
+                  "message": "Deactivate completed."
+                }
+              ],
+              "showIf": {
+                "field": "state.status",
+                "equals": "true"
+              }
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "CommissionRulesDetail",
+          "schemaVersion": 2,
+          "title": "Commission rules",
+          "screenType": "detail",
+          "name": "Commission rules",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on the active rules of one commission model, with scope, type, and rate. The admin reads which rule applies before assigning the model to a seller.",
+          "purpose": "Added because a commission model has scoped rules: list the active rules of one model.",
+          "filters": [
+            "COMMISSION_MODEL_ID"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "SCOPE",
+            "SCOPE_ID",
+            "COMMISSION_TYPE",
+            "PERCENTAGE_RATE",
+            "FIXED_AMOUNT"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_ACTIVE_RULES_BY_MODEL",
+              "kind": "Query",
+              "table": "COMMISSION_RULES",
+              "fixed": [
+                "IS_ACTIVE[true]"
+              ],
+              "parameters": [
+                "COMMISSION_MODEL_ID"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "SCOPE",
+                "SCOPE_ID",
+                "COMMISSION_TYPE"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "Commission models",
+              "via": "row"
+            }
+          ],
+          "journeyIds": [
+            "jny_admin_pricing"
+          ],
+          "journeyStepIds": [
+            "stp_admin_pricing_2"
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "commissionModelId",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [
+            {
+              "id": "rules",
+              "endpoint": "GET_ACTIVE_RULES_BY_MODEL",
+              "parameters": {
+                "commissionModelId": "{route.commissionModelId}"
+              },
+              "strategy": "LocalFirst",
+              "storage": "Database"
+            }
+          ],
+          "sections": [
+            {
+              "id": "summary",
+              "type": "summaryCard",
+              "title": "Commission rules",
+              "subtitle": "Model {route.commissionModelId}",
+              "accent": "info"
+            },
+            {
+              "id": "rateChart",
+              "type": "chart",
+              "title": "Commission breakdown",
+              "source": "rules"
+            },
+            {
+              "id": "ruleList",
+              "type": "relatedList",
+              "title": "Active rules",
+              "source": "rules"
+            },
+            {
+              "id": "details",
+              "type": "keyValueList",
+              "source": "rules",
+              "fields": [
+                "scope",
+                "scopeId",
+                "commissionType",
+                "percentageRate",
+                "fixedAmount"
+              ]
+            }
+          ],
+          "actions": [],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "SellerCommissionDetail",
+          "schemaVersion": 2,
+          "title": "Seller commission",
+          "screenType": "detail",
+          "name": "Seller commission",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on the commission model assigned to one seller, with the model and the date it became effective. The admin checks the assignment before settlement.",
+          "purpose": "Added because each seller has a commission assignment: list the assignment for one seller.",
+          "filters": [
+            "SELLER_ID"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "COMMISSION_MODEL_ID",
+            "EFFECTIVE_DATE"
+          ],
+          "endpoints": [
+            {
+              "name": "GET_BY_SELLER_ID",
+              "kind": "Query",
+              "table": "SELLER_COMMISSION_ASSIGNMENTS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [],
+              "select": [
+                "COMMISSION_MODEL_ID",
+                "EFFECTIVE_DATE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "ASSIGN",
+              "kind": "Update",
+              "table": "SELLER_COMMISSION_ASSIGNMENTS",
+              "fixed": [],
+              "parameters": [
+                "SELLER_ID"
+              ],
+              "set": [
+                "COMMISSION_MODEL_ID",
+                "EFFECTIVE_DATE"
+              ],
+              "select": [],
+              "role": "action",
+              "label": "Assign model",
+              "confirm": true,
+              "destructive": false
+            }
+          ],
+          "template": "detail",
+          "openedFrom": [
+            {
+              "screen": "Sellers",
+              "via": "row"
+            }
+          ],
+          "journeyIds": [
+            "jny_admin_pricing"
+          ],
+          "journeyStepIds": [
+            "stp_admin_pricing_3",
+            "stp_admin_pricing_4"
+          ],
+          "ctas": [
+            {
+              "name": "Assign model",
+              "endpoint": "ASSIGN"
+            }
+          ],
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "parameters": [
+            {
+              "id": "sellerId",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "dataSources": [
+            {
+              "id": "assignment",
+              "endpoint": "GET_BY_SELLER_ID",
+              "parameters": {
+                "sellerId": "{route.sellerId}"
+              },
+              "strategy": "RemoteOnly"
+            }
+          ],
+          "localState": {
+            "commissionModelId": ""
+          },
+          "sections": [
+            {
+              "id": "summary",
+              "type": "summaryCard",
+              "title": "{assignment.commissionModelId}",
+              "subtitle": "{assignment.effectiveDate}",
+              "source": "assignment",
+              "accent": "primary"
+            },
+            {
+              "id": "modelCard",
+              "type": "entityCard",
+              "title": "Commission model",
+              "value": "{assignment.commissionModelId}"
+            },
+            {
+              "id": "details",
+              "type": "keyValueList",
+              "source": "assignment",
+              "fields": [
+                "commissionModelId",
+                "effectiveDate"
+              ]
+            },
+            {
+              "id": "tools",
+              "type": "actionGroup",
+              "actions": [
+                "openAssignModel",
+                "showPolicyInfo"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "id": "openAssignModel",
+              "type": "openSheet",
+              "title": "Assign model",
+              "target": "assignCommissionSheet"
+            },
+            {
+              "id": "showPolicyInfo",
+              "type": "openDialog",
+              "title": "Policy",
+              "target": "commissionPolicyDialog"
+            },
+            {
+              "id": "assignModel",
+              "type": "execute",
+              "title": "Assign",
+              "endpoint": "ASSIGN",
+              "parameters": {
+                "sellerId": "{route.sellerId}",
+                "commissionModelId": "{state.commissionModelId}"
+              },
+              "confirmation": {
+                "enabled": true,
+                "message": "Assign this commission model?"
+              },
+              "onSuccess": [
+                {
+                  "type": "refresh",
+                  "target": "assignment"
+                }
+              ],
+              "message": "Persist assignment via PricingEngine when endpoint is available."
+            }
+          ],
+          "sheets": [
+            {
+              "id": "assignCommissionSheet",
+              "type": "bottomSheet",
+              "title": "Assign commission model",
+              "components": [
+                {
+                  "id": "modelIdField",
+                  "type": "textField",
+                  "title": "Commission model id",
+                  "binding": "{state.commissionModelId}",
+                  "required": true
+                },
+                {
+                  "id": "assignBtn",
+                  "type": "button",
+                  "title": "Assign",
+                  "action": "assignModel"
+                }
+              ]
+            }
+          ],
+          "dialogs": [
+            {
+              "id": "commissionPolicyDialog",
+              "type": "dialog",
+              "title": "Commission policy",
+              "message": "Seller commission assignments take effect on the next settlement period."
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        },
+        {
+          "screenId": "CampaignList",
+          "schemaVersion": 2,
+          "title": "Campaigns",
+          "screenType": "list",
+          "name": "Campaigns",
+          "application": "Marketplace Admin",
+          "roles": [
+            "Platform Admin"
+          ],
+          "scene": "The screen opens on active campaigns, ordered by start date. A separate call lists campaigns whose start date falls in a range.",
+          "purpose": "Campaign list with calendar face for start-date scheduling.",
+          "filters": [
+            "START_DATE"
+          ],
+          "filterBindings": [],
+          "columns": [
+            "NAME",
+            "START_DATE",
+            "END_DATE",
+            "DISCOUNT_PERCENTAGE"
+          ],
+          "endpoints": [
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "PROMOTIONAL_CAMPAIGNS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "START_DATE",
+                "END_DATE",
+                "IS_ACTIVE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_BY_ACTIVE",
+              "kind": "Query",
+              "table": "PROMOTIONAL_CAMPAIGNS",
+              "fixed": [],
+              "parameters": [
+                "IS_ACTIVE"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "START_DATE",
+                "END_DATE",
+                "IS_ACTIVE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "LIST",
+              "kind": "Query",
+              "table": "PROMOTIONAL_CAMPAIGNS",
+              "fixed": [],
+              "parameters": [],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "START_DATE",
+                "END_DATE",
+                "IS_ACTIVE"
+              ],
+              "role": "",
+              "label": ""
+            },
+            {
+              "name": "GET_CAMPAIGNS_IN_DATE_RANGE",
+              "kind": "Query",
+              "table": "PROMOTIONAL_CAMPAIGNS",
+              "fixed": [],
+              "parameters": [
+                "START_DATE_FROM",
+                "START_DATE_TO"
+              ],
+              "set": [],
+              "select": [
+                "ID",
+                "NAME",
+                "DISCOUNT_PERCENTAGE"
+              ],
+              "role": "",
+              "label": ""
+            }
+          ],
+          "template": "list",
+          "journeyIds": [
+            "jny_campaigns"
+          ],
+          "journeyStepIds": [
+            "stp_campaigns_1"
+          ],
+          "sort": "START_DATE",
+          "layout": {
+            "type": "scrollable"
+          },
+          "responsive": {
+            "phone": {
+              "columns": 1
+            },
+            "tablet": {
+              "columns": 2
+            }
+          },
+          "dataSources": [
+            {
+              "id": "campaigns",
+              "endpoint": "GET_BY_ACTIVE",
+              "allEndpoint": "LIST",
+              "parameters": {
+                "isActive": "{state.status}"
+              },
+              "strategy": "Preferences",
+              "storage": "Preferences"
+            },
+            {
+              "id": "ranged",
+              "endpoint": "GET_CAMPAIGNS_IN_DATE_RANGE",
+              "parameters": {
+                "startDateFrom": "{state.startDateFrom}",
+                "startDateTo": "{state.startDateTo}"
+              },
+              "strategy": "RemoteOnly",
+              "storage": "Memory"
+            }
+          ],
+          "localState": {
+            "status": "true",
+            "query": "",
+            "view": "list",
+            "selectedDate": "",
+            "startDateFrom": "",
+            "startDateTo": ""
+          },
+          "sections": [
+            {
+              "id": "search",
+              "type": "searchBar",
+              "title": "Search campaigns",
+              "binding": "{state.query}"
+            },
+            {
+              "id": "statusChips",
+              "type": "filterChips",
+              "binding": "{state.status}",
+              "options": [
+                {
+                  "value": "true",
+                  "title": "Active"
+                },
+                {
+                  "value": "false",
+                  "title": "Inactive"
+                },
+                {
+                  "value": "all",
+                  "title": "All"
+                }
+              ]
+            },
+            {
+              "id": "viewTabs",
+              "type": "segmentedControl",
+              "binding": "{state.view}",
+              "options": [
+                {
+                  "value": "list",
+                  "title": "List"
+                },
+                {
+                  "value": "calendar",
+                  "title": "Calendar"
+                }
+              ]
+            },
+            {
+              "id": "cal",
+              "type": "calendarView",
+              "title": "Campaign calendar",
+              "source": "campaigns",
+              "binding": "{state.selectedDate}",
+              "showIf": {
+                "field": "state.view",
+                "equals": "calendar"
+              }
+            },
+            {
+              "id": "list",
+              "type": "cardList",
+              "title": "Campaigns",
+              "source": "campaigns",
+              "accent": "success",
+              "showIf": {
+                "field": "state.view",
+                "equals": "list"
+              }
+            },
+            {
+              "id": "startDateFrom",
+              "type": "datePicker",
+              "title": "From",
+              "binding": "{state.startDateFrom}"
+            },
+            {
+              "id": "startDateTo",
+              "type": "datePicker",
+              "title": "Through",
+              "binding": "{state.startDateTo}"
+            },
+            {
+              "id": "applyDates",
+              "type": "actionGroup",
+              "actions": [
+                "filterDates"
+              ]
+            },
+            {
+              "id": "rangeResults",
+              "type": "cardList",
+              "title": "Matching dates",
+              "source": "ranged"
+            },
+            {
+              "id": "empty",
+              "type": "emptyState",
+              "title": "No campaigns in this view",
+              "subtitle": "Try another filter.",
+              "icon": "tray",
+              "action": "clearFilters",
+              "showIf": {
+                "field": "state.status",
+                "notEquals": "all"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clearFilters",
+              "type": "setValue",
+              "title": "Show active",
+              "parameters": {
+                "field": "state.status",
+                "value": "true"
+              }
+            },
+            {
+              "id": "filterDates",
+              "type": "refresh",
+              "title": "Apply dates",
+              "target": "ranged"
+            }
+          ],
+          "origin": "analysis",
+          "count": 0,
+          "source": "marketplace-brief.txt"
+        }
+      ],
+      "generationStatus": "PENDING",
+      "generationErrors": [],
+      "moduleAnalysisId": "ma_demo_pricing_001",
+      "moduleAnalysisStatus": "APPROVED",
+      "dbTypeKey": "mssql",
+      "architecturalPatternKey": "CqrsAndMediator",
+      "targetStackKey": "node22",
+      "sourceRefs": [
+        {
+          "documentId": "doc_prompt",
+          "sectionId": "Approved marketplace scope"
+        }
+      ],
+      "moduleId": "PricingEngineModule"
+    },
+    "domainConcepts": [
+      {
+        "id": "dc_3_commission_models",
+        "name": "Commission Models",
+        "description": "Named commission models",
+        "attributesMentioned": [
+          "ID",
+          "NAME",
+          "IS_ACTIVE",
+          "DESCRIPTION"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_3_commission_rules",
+        "name": "Commission Rules",
+        "description": "Scoped commission calculation rules",
+        "attributesMentioned": [
+          "ID",
+          "COMMISSION_MODEL_ID",
+          "SCOPE",
+          "SCOPE_ID",
+          "COMMISSION_TYPE",
+          "PERCENTAGE_RATE",
+          "FIXED_AMOUNT",
+          "IS_ACTIVE"
+        ],
+        "relationshipsMentioned": [
+          "COMMISSION_MODELS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_3_seller_commission_assignments",
+        "name": "Seller Commission Assignments",
+        "description": "Seller-to-commission-model assignments",
+        "attributesMentioned": [
+          "SELLER_ID",
+          "COMMISSION_MODEL_ID",
+          "EFFECTIVE_DATE"
+        ],
+        "relationshipsMentioned": [
+          "COMMISSION_MODELS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_3_category_commission_overrides",
+        "name": "Category Commission Overrides",
+        "description": "Category-level commission overrides",
+        "attributesMentioned": [
+          "ID",
+          "CATEGORY_ID",
+          "COMMISSION_MODEL_ID",
+          "EFFECTIVE_DATE"
+        ],
+        "relationshipsMentioned": [
+          "COMMISSION_MODELS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_3_promotional_campaigns",
+        "name": "Promotional Campaigns",
+        "description": "Promotional campaign headers",
+        "attributesMentioned": [
+          "ID",
+          "NAME",
+          "START_DATE",
+          "END_DATE",
+          "DISCOUNT_PERCENTAGE",
+          "IS_ACTIVE"
+        ],
+        "relationshipsMentioned": [],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      },
+      {
+        "id": "dc_3_campaign_applicability",
+        "name": "Campaign Applicability",
+        "description": "Which products/sellers a campaign applies to",
+        "attributesMentioned": [
+          "CAMPAIGN_ID",
+          "SCOPE",
+          "SCOPE_ID"
+        ],
+        "relationshipsMentioned": [
+          "PROMOTIONAL_CAMPAIGNS"
+        ],
+        "origin": "EXPLICIT",
+        "confidence": 1,
+        "sourceRefs": [
+          {
+            "documentId": "doc_prompt",
+            "sectionId": "Approved marketplace scope"
+          }
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "acceptanceCriteria": [
+          "Only an active model may be assigned.",
+          "Retiring a model preserves previous settlement entries."
+        ],
+        "processIds": [
+          "jny_admin_pricing",
+          "jny_admin_pricing_deactivate"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "8A7992993E9E548FB921E2749A3F511CD294DEE04367D18FD55ECE205A8965CF",
+        "id": "feat_54273c34f76b",
+        "name": "Commission policy",
+        "description": "Review rules and assign or retire seller commission models.",
+        "actors": [
+          "Platform Admin"
+        ]
+      },
+      {
+        "acceptanceCriteria": [
+          "Date searches require both bounds.",
+          "A reversed date interval must not return unrelated campaigns."
+        ],
+        "processIds": [
+          "jny_campaigns"
+        ],
+        "version": 1,
+        "lockedAt": "2026-12-23T08:44:22.346254\u002B00:00",
+        "fingerprint": "31AFA0D9E1B7680D24E6478C4696CF32F8BE4C074B5D1DDF9015422A85FFFAFA",
+        "id": "feat_2cfa5043253a",
+        "name": "Campaign calendar",
+        "description": "Review active campaigns and their effective dates.",
+        "actors": [
+          "Platform Admin"
+        ]
+      }
+    ],
+    "processes": [
+      {
+        "id": "jny_admin_pricing",
+        "name": "Assign a commission model",
+        "description": "The seller has an effective commission agreement.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_pricing_1",
+            "order": 1,
+            "action": "Choose an active model",
+            "condition": "",
+            "result": "The model identifies its rules.",
+            "ui": "screen",
+            "screenId": "CommissionModels"
+          },
+          {
+            "id": "stp_admin_pricing_2",
+            "order": 2,
+            "action": "Inspect applicable thresholds",
+            "condition": "",
+            "result": "The operator understands the rate.",
+            "ui": "screen",
+            "screenId": "CommissionRulesDetail"
+          },
+          {
+            "id": "stp_admin_pricing_3",
+            "order": 3,
+            "action": "Review the seller assignment",
+            "condition": "",
+            "result": "The model and effective date are visible.",
+            "ui": "screen",
+            "screenId": "SellerCommissionDetail"
+          },
+          {
+            "id": "stp_admin_pricing_4",
+            "order": 4,
+            "action": "Confirm the assignment",
+            "condition": "",
+            "result": "The seller has an effective commission agreement.",
+            "ui": "action",
+            "screenId": "SellerCommissionDetail"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_pricing",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "PricingEngineModule"
+        ]
+      },
+      {
+        "id": "jny_admin_pricing_deactivate",
+        "name": "Retire a commission model",
+        "description": "The model is unavailable for new assignments.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_admin_pricing_deactivate_1",
+            "order": 1,
+            "action": "Review active models",
+            "condition": "",
+            "result": "The operator verifies the model name.",
+            "ui": "screen",
+            "screenId": "CommissionModels"
+          },
+          {
+            "id": "stp_admin_pricing_deactivate_review0",
+            "order": 2,
+            "action": "Review the effect on new assignments",
+            "condition": "",
+            "result": "Prior earnings remain unchanged.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_admin_pricing_deactivate_2",
+            "order": 3,
+            "action": "Confirm deactivation",
+            "condition": "",
+            "result": "The model is unavailable for new assignments.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_admin_pricing_deactivate",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "PricingEngineModule"
+        ]
+      },
+      {
+        "id": "jny_campaigns",
+        "name": "Review promotions",
+        "description": "The operator sees the matching campaign dates and discounts.",
+        "primaryActorId": "act_admin",
+        "trigger": "Actor starts this journey in Marketplace Admin",
+        "steps": [
+          {
+            "id": "stp_campaigns_1",
+            "order": 1,
+            "action": "Open the campaign calendar",
+            "condition": "",
+            "result": "Active campaigns are visible.",
+            "ui": "screen",
+            "screenId": "CampaignList"
+          },
+          {
+            "id": "stp_campaigns_review0",
+            "order": 2,
+            "action": "Choose the beginning of the date interval",
+            "condition": "",
+            "result": "The lower bound is selected.",
+            "ui": "action"
+          },
+          {
+            "id": "stp_campaigns_review1",
+            "order": 3,
+            "action": "Choose the last day of the interval",
+            "condition": "",
+            "result": "The operator sees the matching campaign dates and discounts.",
+            "ui": "action"
+          }
+        ],
+        "relatedBusinessRuleIds": [],
+        "journeyId": "jny_campaigns",
+        "application": "Marketplace Admin",
+        "moduleHints": [
+          "PricingEngineModule"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.OTP_MESSAGES', N'U') AND name = N'IX_OTP_MESSAGES_IsDeleted')
+BEGIN
+    CREATE INDEX [IX_OTP_MESSAGES_IsDeleted] ON [dbo].[OTP_MESSAGES] ([IsDeleted]);
+END

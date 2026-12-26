@@ -1,0 +1,58 @@
+{
+  "STORES": [
+    {
+      "SELLER_ID": 2,
+      "NAME": "External Item 1",
+      "SLUG": "Ultimate Build 1",
+      "DESCRIPTION": "Discount segment widget value panel agreement batch cycle.",
+      "LOGO_URL": "https://picsum.photos/seed/615/400/300",
+      "IS_ACTIVE": true,
+      "COORDINATES": "41.060300,28.984900"
+    },
+    {
+      "SELLER_ID": 5,
+      "NAME": "Trusted Lot 2",
+      "SLUG": "Mini Format 2",
+      "DESCRIPTION": "Message active margin service ledger pending.",
+      "LOGO_URL": "https://picsum.photos/seed/648/400/300",
+      "IS_ACTIVE": true,
+      "COORDINATES": "40.989000,29.036400"
+    },
+    {
+      "SELLER_ID": 2,
+      "NAME": "Premium Channel 3",
+      "SLUG": "Mini Lot 3",
+      "DESCRIPTION": "Audience discount reject review module filter budget ledger forecast query revenue.",
+      "LOGO_URL": "https://picsum.photos/seed/535/400/300",
+      "IS_ACTIVE": true,
+      "COORDINATES": "41.018900,28.943000"
+    },
+    {
+      "SELLER_ID": 4,
+      "NAME": "Verified Target 4",
+      "SLUG": "Shared Status 4",
+      "DESCRIPTION": "Workflow status discount deadline segment calendar budget export.",
+      "LOGO_URL": "https://picsum.photos/seed/579/400/300",
+      "IS_ACTIVE": true,
+      "COORDINATES": "41.080400,29.010800"
+    },
+    {
+      "SELLER_ID": 5,
+      "NAME": "New Policy 5",
+      "SLUG": "Custom Brand 5",
+      "DESCRIPTION": "Workflow policy message document project archived.",
+      "LOGO_URL": "https://picsum.photos/seed/113/400/300",
+      "IS_ACTIVE": true,
+      "COORDINATES": "41.022100,29.100500"
+    },
+    {
+      "SELLER_ID": 5,
+      "NAME": "Express Theme 6",
+      "SLUG": "External Method 6",
+      "DESCRIPTION": "Profile stage comment profile order queue alpha issue balance.",
+      "LOGO_URL": "https://picsum.photos/seed/792/400/300",
+      "IS_ACTIVE": true,
+      "COORDINATES": "41.047400,29.000200"
+    }
+  ]
+}

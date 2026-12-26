@@ -1,0 +1,100 @@
+{
+  "FINANCIAL_ADJUSTMENTS": [
+    {
+      "SELLER_ID": 881,
+      "PAYOUT_ID": 61,
+      "AMOUNT": 214.98,
+      "REASON": "MarketingBonus",
+      "NOTES": "Archived deadline profit contract cycle reminder.",
+      "CREATED_BY_USER_ID": 243,
+      "APPROVED_BY_USER_ID": 63,
+      "CREATED_DATE": "2022-04-07T05:00:34.562538Z",
+      "APPROVED_DATE": "2024-06-20T14:34:58.0219712Z",
+      "IS_ACTIVE": false
+    },
+    {
+      "SELLER_ID": 686,
+      "PAYOUT_ID": 952,
+      "AMOUNT": 507.30,
+      "REASON": "ShippingFee",
+      "NOTES": "Service retention status contract cohort issue.",
+      "CREATED_BY_USER_ID": 151,
+      "APPROVED_BY_USER_ID": 14,
+      "CREATED_DATE": "2022-06-20T14:53:23.7078674Z",
+      "APPROVED_DATE": "2025-08-15T12:02:49.8340215Z",
+      "IS_ACTIVE": true
+    },
+    {
+      "SELLER_ID": 361,
+      "PAYOUT_ID": 692,
+      "AMOUNT": 3028.59,
+      "REASON": "MarketingBonus",
+      "NOTES": "Retention metric churn session panel invoice event archived payment batch.",
+      "CREATED_BY_USER_ID": 611,
+      "APPROVED_BY_USER_ID": 336,
+      "CREATED_DATE": "2022-05-25T10:06:22.9950695Z",
+      "APPROVED_DATE": "2025-01-07T06:47:32.8150746Z",
+      "IS_ACTIVE": true
+    },
+    {
+      "SELLER_ID": 924,
+      "PAYOUT_ID": 97,
+      "AMOUNT": 880.84,
+      "REASON": "PlatformError",
+      "NOTES": "Retention coupon response catalog payment revenue.",
+      "CREATED_BY_USER_ID": 146,
+      "APPROVED_BY_USER_ID": 965,
+      "CREATED_DATE": "2022-12-06T01:16:12.8923982Z",
+      "APPROVED_DATE": "2025-10-06T14:58:23.3643794Z",
+      "IS_ACTIVE": true
+    },
+    {
+      "SELLER_ID": 483,
+      "PAYOUT_ID": 993,
+      "AMOUNT": 787.71,
+      "REASON": "PlatformError",
+      "NOTES": "Account campaign archived audience contract backup summary response template.",
+      "CREATED_BY_USER_ID": 815,
+      "APPROVED_BY_USER_ID": 881,
+      "CREATED_DATE": "2023-12-09T23:02:07.0560114Z",
+      "APPROVED_DATE": "2025-01-02T21:44:39.170256Z",
+      "IS_ACTIVE": true
+    },
+    {
+      "SELLER_ID": 265,
+      "PAYOUT_ID": 517,
+      "AMOUNT": 4171.55,
+      "REASON": "ShippingFee",
+      "NOTES": "Summary catalog comment conversion export detail agenda vendor task dashboard.",
+      "CREATED_BY_USER_ID": 129,
+      "APPROVED_BY_USER_ID": 343,
+      "CREATED_DATE": "2024-12-03T20:02:54.4860851Z",
+      "APPROVED_DATE": "2025-07-13T18:08:20.3973564Z",
+      "IS_ACTIVE": true
+    },
+    {
+      "SELLER_ID": 782,
+      "PAYOUT_ID": 215,
+      "AMOUNT": 2923.14,
+      "REASON": "Other",
+      "NOTES": "Filter batch alpha approve dashboard config backup result conversion reminder.",
+      "CREATED_BY_USER_ID": 852,
+      "APPROVED_BY_USER_ID": 648,
+      "CREATED_DATE": "2024-08-09T13:42:13.0783641Z",
+      "APPROVED_DATE": "2024-09-20T23:08:31.1531839Z",
+      "IS_ACTIVE": true
+    },
+    {
+      "SELLER_ID": 278,
+      "PAYOUT_ID": 448,
+      "AMOUNT": 4729.75,
+      "REASON": "ShippingFee",
+      "NOTES": "Event order template template archived export segment campaign pipeline archived.",
+      "CREATED_BY_USER_ID": 50,
+      "APPROVED_BY_USER_ID": 932,
+      "CREATED_DATE": "2024-11-17T06:46:52.4128798Z",
+      "APPROVED_DATE": "2024-08-15T20:52:57.5416143Z",
+      "IS_ACTIVE": true
+    }
+  ]
+}

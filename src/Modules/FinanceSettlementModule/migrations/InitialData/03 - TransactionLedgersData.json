@@ -1,0 +1,84 @@
+{
+  "TRANSACTION_LEDGERS": [
+    {
+      "SELLER_ID": 984,
+      "TRANSACTION_TYPE": "Refund",
+      "AMOUNT": 2911.02,
+      "REFERENCE_ID": "EXP-0001",
+      "REFERENCE_TYPE": "NEW-0001",
+      "DESCRIPTION": "Value session event queue cohort notification document export.",
+      "TRANSACTION_DATE": "2024-01-28T20:31:17.8199167Z",
+      "CREATED_DATE": "2024-07-14T14:20:54.5402052Z"
+    },
+    {
+      "SELLER_ID": 727,
+      "TRANSACTION_TYPE": "Payout",
+      "AMOUNT": 3799.02,
+      "REFERENCE_ID": "SHA-0002",
+      "REFERENCE_TYPE": "ADV-0002",
+      "DESCRIPTION": "Debit retention campaign debit result summary.",
+      "TRANSACTION_DATE": "2025-07-28T12:43:01.4677332Z",
+      "CREATED_DATE": "2023-05-09T10:54:41.0023654Z"
+    },
+    {
+      "SELLER_ID": 773,
+      "TRANSACTION_TYPE": "Commission",
+      "AMOUNT": 4447.05,
+      "REFERENCE_ID": "GEN-0003",
+      "REFERENCE_TYPE": "PRE-0003",
+      "DESCRIPTION": "Refund review contract conversion debit debit.",
+      "TRANSACTION_DATE": "2025-01-18T08:15:55.4729779Z",
+      "CREATED_DATE": "2022-12-19T19:21:01.0203367Z"
+    },
+    {
+      "SELLER_ID": 83,
+      "TRANSACTION_TYPE": "AdjustmentDebit",
+      "AMOUNT": 353.38,
+      "REFERENCE_ID": "LIM-0004",
+      "REFERENCE_TYPE": "PRI-0004",
+      "DESCRIPTION": "Pipeline request deadline workflow session coupon deadline event agreement service report.",
+      "TRANSACTION_DATE": "2025-11-21T01:17:45.2051142Z",
+      "CREATED_DATE": "2023-02-18T02:12:59.3901972Z"
+    },
+    {
+      "SELLER_ID": 188,
+      "TRANSACTION_TYPE": "Sale",
+      "AMOUNT": 2453.63,
+      "REFERENCE_ID": "MAX-0005",
+      "REFERENCE_TYPE": "PRO-0005",
+      "DESCRIPTION": "Retention alpha policy export credit approve payment archived.",
+      "TRANSACTION_DATE": "2025-01-08T23:37:23.5448342Z",
+      "CREATED_DATE": "2024-07-30T20:31:36.1368562Z"
+    },
+    {
+      "SELLER_ID": 200,
+      "TRANSACTION_TYPE": "Payout",
+      "AMOUNT": 3363.98,
+      "REFERENCE_ID": "TRU-0006",
+      "REFERENCE_TYPE": "TRU-0006",
+      "DESCRIPTION": "Schedule record profile cost session template order invoice policy segment.",
+      "TRANSACTION_DATE": "2025-10-10T22:30:25.8169164Z",
+      "CREATED_DATE": "2023-05-18T08:17:40.9024604Z"
+    },
+    {
+      "SELLER_ID": 336,
+      "TRANSACTION_TYPE": "Commission",
+      "AMOUNT": 2961.74,
+      "REFERENCE_ID": "UPD-0007",
+      "REFERENCE_TYPE": "ENT-0007",
+      "DESCRIPTION": "Customer conversion approve calendar approve channel retention customer.",
+      "TRANSACTION_DATE": "2025-09-20T01:15:45.4719877Z",
+      "CREATED_DATE": "2024-05-03T09:14:02.391785Z"
+    },
+    {
+      "SELLER_ID": 118,
+      "TRANSACTION_TYPE": "Commission",
+      "AMOUNT": 1792.19,
+      "REFERENCE_ID": "DEF-0008",
+      "REFERENCE_TYPE": "STA-0008",
+      "DESCRIPTION": "Deadline panel pending pending vendor payment ledger profit.",
+      "TRANSACTION_DATE": "2024-07-27T07:25:16.1195164Z",
+      "CREATED_DATE": "2024-10-14T11:29:56.5850173Z"
+    }
+  ]
+}

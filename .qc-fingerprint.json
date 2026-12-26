@@ -1,0 +1,20 @@
+{
+  "ModuleDbmlHashes": {
+    "IdentityModule": "RGXB6QFpw3t4\u002Bk/DVBAe6w==",
+    "EmailModule": "500jEduGt3aVg9GOoZBNiA==",
+    "FinanceSettlementModule": "WMOQqlScoLiaPU51UuW4RQ==",
+    "OrderManagementModule": "u6QxVFiLdj8sDyFOKGgPVQ==",
+    "PricingEngineModule": "L1CBG\u002Br8cmT5yMrg9FH3GQ==",
+    "ProductCatalogModule": "Wd2LKdLSh1HBqmHbFpgx5Q==",
+    "SellerManagementModule": "gEtKeJfAK35c5KZatgJwMQ==",
+    "SmsModule": "23c2ltgQh69EoLFdsOQJNw=="
+  },
+  "TemplateDirHash": "fa2528b2a25c6c57d491e8e80b2851b582b90ec4b6f3255ba9f5667cb5ff265a",
+  "GeneratorHash": "2026-12-26T04:46:33.0000000Z",
+  "EndpointWorkflowHash": "b3db1e75f4ba40ee14f59a62ea9220370c492269b217f8148a987dd53d6028e4",
+  "ScreensHash": "2bf1a9148898d15425118903c0d56f0fc261facbffc55fd7daf88cd2e5245a5d",
+  "GeneratedAt": "2026-12-26T05:14:10.4301081Z",
+  "LastBuildSucceeded": true,
+  "LastBuildAt": "2026-12-26T05:17:34.579269Z",
+  "LastBuildError": ""
+}

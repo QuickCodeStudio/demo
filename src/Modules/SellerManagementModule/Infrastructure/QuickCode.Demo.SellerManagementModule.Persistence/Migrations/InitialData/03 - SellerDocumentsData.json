@@ -1,0 +1,70 @@
+{
+  "SELLER_DOCUMENTS": [
+    {
+      "SELLER_ID": 5,
+      "DOCUMENT_TYPE": "BusinessRegistration",
+      "FILE_URL": "https://www.team.local",
+      "STATUS": "Pending",
+      "UPLOADED_DATE": "2024-10-03T13:55:34.354646Z",
+      "REVIEWED_DATE": "2025-11-01T12:27:17.0045796Z",
+      "REJECTION_REASON": "Recommended Category 1",
+      "REVIEWER_SIGN": "External Package 1",
+      "DOC_PHOTO": "https://picsum.photos/seed/339/400/300"
+    },
+    {
+      "SELLER_ID": 4,
+      "DOCUMENT_TYPE": "TaxId",
+      "FILE_URL": "https://www.test.org",
+      "STATUS": "Pending",
+      "UPLOADED_DATE": "2024-10-22T20:54:24.9890579Z",
+      "REVIEWED_DATE": "2025-11-22T09:57:22.6307904Z",
+      "REJECTION_REASON": "Updated Setting 2",
+      "REVIEWER_SIGN": "General Type 2",
+      "DOC_PHOTO": "https://picsum.photos/seed/774/400/300"
+    },
+    {
+      "SELLER_ID": 6,
+      "DOCUMENT_TYPE": "TaxId",
+      "FILE_URL": "https://www.acme.test",
+      "STATUS": "Rejected",
+      "UPLOADED_DATE": "2025-07-28T03:35:23.4679893Z",
+      "REVIEWED_DATE": "2025-12-29T15:26:08.5622682Z",
+      "REJECTION_REASON": "Verified Build 3",
+      "REVIEWER_SIGN": "Basic Scope 3",
+      "DOC_PHOTO": "https://picsum.photos/seed/149/400/300"
+    },
+    {
+      "SELLER_ID": 1,
+      "DOCUMENT_TYPE": "BusinessRegistration",
+      "FILE_URL": "https://www.acme.test",
+      "STATUS": "Verified",
+      "UPLOADED_DATE": "2025-12-11T04:46:25.1762777Z",
+      "REVIEWED_DATE": "2025-01-07T06:10:52.0920275Z",
+      "REJECTION_REASON": "Primary Package 4",
+      "REVIEWER_SIGN": "Classic Profile 4",
+      "DOC_PHOTO": "https://picsum.photos/seed/251/400/300"
+    },
+    {
+      "SELLER_ID": 3,
+      "DOCUMENT_TYPE": "BankStatement",
+      "FILE_URL": "https://www.tailspin.test",
+      "STATUS": "Rejected",
+      "UPLOADED_DATE": "2024-10-17T15:46:07.2935258Z",
+      "REVIEWED_DATE": "2025-03-23T12:16:51.3675785Z",
+      "REJECTION_REASON": "Professional Lot 5",
+      "REVIEWER_SIGN": "External Channel 5",
+      "DOC_PHOTO": "https://picsum.photos/seed/96/400/300"
+    },
+    {
+      "SELLER_ID": 6,
+      "DOCUMENT_TYPE": "BusinessRegistration",
+      "FILE_URL": "https://www.example.com",
+      "STATUS": "Verified",
+      "UPLOADED_DATE": "2024-12-30T18:02:33.1428728Z",
+      "REVIEWED_DATE": "2024-04-06T08:51:53.5365902Z",
+      "REJECTION_REASON": "Recommended Status 6",
+      "REVIEWER_SIGN": "Professional Level 6",
+      "DOC_PHOTO": "https://picsum.photos/seed/29/400/300"
+    }
+  ]
+}
