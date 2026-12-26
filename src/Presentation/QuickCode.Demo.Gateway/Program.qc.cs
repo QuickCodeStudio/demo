@@ -35,6 +35,7 @@ using QuickCode.Demo.Infrastructure.Web.Auditing;
 using QuickCode.Demo.Infrastructure.Integration.Security;
 using RecordAccessClaims = QuickCode.Demo.Application.Contracts.RecordAccessClaims;
 using QuickCode.Demo.Gateway;
+using QuickCode.Demo.Gateway.Helpers;
 
 using InMemoryConfigProvider = QuickCode.Demo.Gateway.Extensions.InMemoryConfigProvider;
 

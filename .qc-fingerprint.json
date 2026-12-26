@@ -9,12 +9,12 @@
     "SellerManagementModule": "gEtKeJfAK35c5KZatgJwMQ==",
     "SmsModule": "brM7tmJFOxXDBv8cveaYdQ=="
   },
-  "TemplateDirHash": "1c886db98edca93fe43cdee79dc640666752b86f932fdf968172ef9b46d39f85",
-  "GeneratorHash": "2026-12-26T12:09:54.0000000Z",
+  "TemplateDirHash": "5237ca4c201df794874e31771734cd77eb62e3802fc15002211dc871958b05c7",
+  "GeneratorHash": "2026-12-26T13:32:45.0000000Z",
   "EndpointWorkflowHash": "053cd59eafc747ded423c1e4df090cbdedea3dde22c9b617c0d02c4bb005122e",
   "ScreensHash": "2bf1a9148898d15425118903c0d56f0fc261facbffc55fd7daf88cd2e5245a5d",
-  "GeneratedAt": "2026-12-26T13:10:04.8039152Z",
+  "GeneratedAt": "2026-12-26T13:45:27.8940381Z",
   "LastBuildSucceeded": true,
-  "LastBuildAt": "2026-12-26T13:13:46.193914Z",
+  "LastBuildAt": "2026-12-26T13:49:14.7025764Z",
   "LastBuildError": ""
 }
