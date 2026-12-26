@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using QuickCode.Demo.Gateway.Extensions;
 using QuickCode.Demo.Gateway.Helpers.BlobStorage;
 
 namespace QuickCode.Demo.Gateway.Helpers;
