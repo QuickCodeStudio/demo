@@ -36,6 +36,8 @@ using QuickCode.Demo.Infrastructure.Integration.Security;
 using RecordAccessClaims = QuickCode.Demo.Application.Contracts.RecordAccessClaims;
 using QuickCode.Demo.Gateway;
 using QuickCode.Demo.Gateway.Helpers;
+using CloudRunAuthDelegatingHandler = QuickCode.Demo.Infrastructure.Integration.Security.CloudRunAuthDelegatingHandler;
+using CloudRunIdTokenProvider = QuickCode.Demo.Infrastructure.Integration.Security.CloudRunIdTokenProvider;
 
 using InMemoryConfigProvider = QuickCode.Demo.Gateway.Extensions.InMemoryConfigProvider;
 
